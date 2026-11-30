@@ -6,7 +6,7 @@ remain in Git history through commit `536c922`; they describe dated evidence, no
 availability. The original app evidence was read at `d2911d837` on 14 October 2026, the site at
 `bc01126`, and the exchange-rate service at `25010fc`.
 
-Current copy rules are in [AGENTS.md](../AGENTS.md), implementation contracts in
+Current copy rules are in [project-guide.md](project-guide.md), implementation contracts in
 [site-structure.md](./site-structure.md), and translation mechanics in [i18n.md](./i18n.md).
 The code registries below take precedence over the historical research. This is a design reference,
 not a work queue or a release-status record.

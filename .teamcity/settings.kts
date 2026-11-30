@@ -10,7 +10,7 @@ version = "2026.1"
 // browser shards passed. Local acceptance on 23 November: 1,243 unit tests and 185
 // output checks. The complete browser gate must pass here before production ships.
 // Docker and actual-image nginx acceptance run on prod during deployment; the Mac
-// agents neither run Docker nor test live services. No credentials enter test legs.
+// verification legs do not run the image checks or test live services. No credentials enter test legs.
 
 val requireNode = """
     set -eu

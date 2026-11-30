@@ -188,7 +188,4 @@ References checked 2026-10-21:
 - https://developers.openai.com/plugins/build/plugins
 - https://developers.openai.com/plugins/deploy/submission
 
-Recheck these requirements before submission. Never push a branch merely to
-test packaging: a main-branch push deploys the marketing site, and remote writes
-in this repo normally require the human. The owner explicitly authorized the
-package/support-page push and merge on 2026-10-21.
+Recheck these requirements before submission. A main-branch push deploys the marketing site; do not push merely to test packaging.

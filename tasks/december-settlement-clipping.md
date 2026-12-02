@@ -34,4 +34,14 @@ checks passed with one worker. Independent UI review found no substantive
 issues in the fix, tests or diagnostic documentation. Logs are retained in
 `tmp/logs/ci-red-20261202/`.
 
-Status: implementation and local verification complete; push and CI confirmation pending.
+Delivered to `main` as `5178e6945cf59d44b32101bf26bec26643571a83`.
+TeamCity All Checks #22 (6854) passed all seven legs and 4,207 reported tests,
+including 918 tests in each browser shard. The explicit December 390×844
+Japanese cases passed with both engines. Deploy (Production) #13 (6855) also
+succeeded. The checkout and remote matched the tested revision.
+
+- Verification: https://tc.snowmonkey.co.uk/buildConfiguration/SideBadger_AllChecks/6854
+- Deployment: https://tc.snowmonkey.co.uk/buildConfiguration/SideBadger_DeployProduction/6855
+
+Status: dev-complete; no remaining work. Remove this completed task in a separate
+follow-up commit; durable diagnostic guidance is in `docs/ci.md`.

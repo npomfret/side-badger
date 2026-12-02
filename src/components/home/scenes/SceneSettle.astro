@@ -321,6 +321,13 @@ const reactions: [string, number][][] = [[['👍', 2], ['❤️', 1], ['🎉', 3
       --frame-zoom: 0.9;
     }
   }
+  @media (max-width: 599px) and (min-height: 741px) {
+    :global(html[data-home-season='christmas']) .settle {
+      /* At 390×844 December's header leaves a 748px stage; expanded Japanese content needs
+         758px. This saves 24px on the illustration while preserving the copy and link sizes. */
+      --frame-zoom: 0.85;
+    }
+  }
   /* Short phones (360×640): the amount and note fields share a row (the amount as narrow as it
      can be) and the fields are tighter, so the labelled form is about as tall as the unlabelled
      one was */

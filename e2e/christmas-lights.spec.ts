@@ -40,18 +40,24 @@ test('pricing has no lights in December', async ({ page }) => {
   await pricing.expectChristmasLights(false);
 });
 
-test.describe('December small-phone scenes', () => {
-  test.use({ viewport: { width: 320, height: 568 } });
-  for (const locale of ['en', 'ar', 'xx-long', 'xx-ja'] as const) {
-    for (const engine of ['native', 'stages'] as const) {
-      test(`${locale} ${engine}: settle content fits below the lowered header`, async ({ page }) => {
-        await page.clock.setFixedTime(new Date('2026-12-15T12:00:00Z'));
-        const home = await HomePage.navigateTo(page, locale, engine);
-        await home.expectSettleContentFitsStage();
-      });
+for (const viewport of [
+  { width: 320, height: 568 },
+  { width: 360, height: 640 },
+  { width: 390, height: 844 },
+]) {
+  test.describe(`December phone scenes at ${viewport.width}x${viewport.height}`, () => {
+    test.use({ viewport });
+    for (const locale of ['en', 'ar', 'xx-long', 'xx-ja'] as const) {
+      for (const engine of ['native', 'stages'] as const) {
+        test(`${locale} ${engine}: settle content fits below the lowered header`, async ({ page }) => {
+          await page.clock.setFixedTime(new Date('2026-12-15T12:00:00Z'));
+          const home = await HomePage.navigateTo(page, locale, engine);
+          await home.expectSettleContentFitsStage();
+        });
+      }
     }
-  }
-});
+  });
+}
 
 test.describe('December with reduced motion', () => {
   test.use({ reducedMotion: 'reduce', viewport: { width: 320, height: 568 } });

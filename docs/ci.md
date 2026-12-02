@@ -21,3 +21,20 @@ and tests the actual nginx image before replacing the existing container.
 Compose waits for health; failed container or public acceptance restores the
 previous immutable image. Application state is static, and no volume is pruned.
 The successful revision is recorded in `/opt/side-badger-website/DEPLOYED_SHA`.
+
+## Diagnosing failures
+
+Use `python3 scripts/teamcity.py status`, then `chain --build ID` and
+`failures --build ID` to identify the failing leg and tested revision. Collect a
+bounded log excerpt with `log --build ID --grep 'error|Error|clipped' --lines 80`;
+the CLI retains the build log under `tmp/teamcity/`. Browser failure screenshots,
+traces and error context are published as `browser-evidence.zip`: fetch them with
+`artifacts --build ID --get browser-evidence.zip --out-dir tmp/logs/ci-browser-ID`.
+These commands use the same `python3 scripts/teamcity.py` prefix and existing
+authorized SSH access; do not use the SSO browser as an API fallback.
+
+For homepage clipping failures, check the browser's date as well as its viewport
+and locale. December decorations lower the header and reduce pinned scene space.
+The dated phone cases in `e2e/christmas-lights.spec.ts` exercise that layout;
+ordinary settlement-fit cases explicitly use November. Both reuse the stage
+clipping measurement in `HomePage.expectSettleContentFitsStage`.

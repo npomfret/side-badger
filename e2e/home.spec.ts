@@ -23,6 +23,8 @@ for (const viewport of [
     for (const locale of [...SHELL_LOCALES, 'ar'] as const) {
       for (const engine of ['native', 'stages'] as const) {
         test(`${locale} ${engine}: the settle content fits its stage`, async ({ page }) => {
+          // December's lowered header is covered separately at the same phone sizes.
+          await page.clock.setFixedTime(new Date('2026-11-15T12:00:00Z'));
           const home = await HomePage.navigateTo(page, locale, engine);
           await home.expectSettleContentFitsStage();
         });

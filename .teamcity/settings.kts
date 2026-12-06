@@ -66,6 +66,7 @@ fun console(command: String) = """
 """.trimIndent()
 
 fun leg(identifier: String, title: String, command: String, report: String? = null, browser: Boolean = false) = BuildType {
+    paused = true
     id(identifier)
     name = title
     workspace("side-badger-" + identifier.lowercase())
@@ -103,6 +104,7 @@ val browsers = (1..3).map { shard ->
 val verification = listOf(compile, checks, unit, integration) + browsers
 
 val allChecks = BuildType {
+    paused = true
     id("AllChecks")
     name = "All Checks"
     type = BuildTypeSettings.Type.COMPOSITE
@@ -124,6 +126,7 @@ val allChecks = BuildType {
 }
 
 val deploy = BuildType {
+    paused = true
     id("DeployProduction")
     name = "Deploy (Production)"
     type = BuildTypeSettings.Type.DEPLOYMENT

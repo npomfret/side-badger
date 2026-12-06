@@ -60,9 +60,9 @@ snowmonkeyPipeline(legs: [
 ],
 // Ships one revision a green Verify passed to production over SSH; deploy.sh
 // requires the production key in the job's ssh-agent and the checkout at that
-// exact revision. Run by hand while TeamCity still deploys every push. The
-// commit that pauses TeamCity sets `after: 'push'`, so each green Verify a push
-// started deploys, as TeamCity's Deploy (Production) did.
-deploy: [timeoutMinutes: 45, after: 'manual', sshKey: 'side-badger-production',
+// exact revision. TeamCity's configurations are paused in this same commit,
+// so Jenkins owns deployment after each green push-started Verify. Manual
+// and nightly Verifies do not deploy.
+deploy: [timeoutMinutes: 45, after: 'push', sshKey: 'side-badger-production',
          artifacts: ['tmp/logs/deploy-*.log'],
          steps: [[name: 'deploy', command: 'bash scripts/deploy.sh --config deploy/production.conf --revision "$SOURCE_REVISION"']]])

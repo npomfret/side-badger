@@ -1,5 +1,18 @@
 # TeamCity
 
+## Jenkins cutover
+
+The Jenkins replacement is [Side Badger](https://tc.snowmonkey.co.uk/jenkins/job/side-badger/).
+It preserves Compile, Static Checks, Unit Tests, Integration Tests and the three
+serial browser shards, including JUnit and browser evidence. Every leg keeps
+the estate `high_cpu` lock and each test runner uses one worker.
+TeamCity remains the CI of record until the repository pause settings are
+imported. That same commit enables Jenkins deployment after a green
+push-started Verify; manual and nightly Verifies do not deploy.
+
+The operations repository records the green-build and pause acceptance.
+TeamCity configurations and history remain available as the fallback.
+
 All checks run on the estate Mac agents. `python3 scripts/teamcity.py status`
 reports the project; `settings --sync-status` reports Kotlin import errors.
 A push to main queues Deploy (Production), which snapshots All Checks and every

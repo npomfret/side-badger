@@ -1,10 +1,10 @@
 # Side Badger agent guide
 
-This repository is the Astro marketing site; the application is hosted separately at `app.sidebadger.me`. A push to `main` deploys after TeamCity verification.
+This repository is the Astro marketing site; the application is hosted separately at `app.sidebadger.me`. A push to `main` deploys after Jenkins verification.
 
 - Read [project guidance](docs/project-guide.md) before changing site structure, URLs, content, tests or deployment; it records project-specific rules and domain decisions.
 - Read [internationalization](docs/i18n.md), [site structure](docs/site-structure.md), and [CI operations](docs/ci.md) for their respective work.
-- Run the relevant checks locally; CI runs the full verification chain. `python3 scripts/teamcity.py` operates TeamCity.
+- Run the relevant checks locally; CI runs the full verification chain. `python3 scripts/jenkins.py` operates Jenkins.
 
 <!-- agent-standards:begin -->
 ## Operating contract

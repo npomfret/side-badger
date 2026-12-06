@@ -1,53 +1,65 @@
-# TeamCity
+# CI
 
-## Jenkins cutover
+[Jenkins Side Badger](https://tc.snowmonkey.co.uk/jenkins/job/side-badger/)
+verifies `main` and deploys production after each green push-started Verify.
+The clean nightly runs at 22:00 Europe/London and does not deploy; neither
+does a manual Verify. Polling checks every five minutes, builds the newest
+branch head and includes documentation-only changes.
 
-The Jenkins replacement is [Side Badger](https://tc.snowmonkey.co.uk/jenkins/job/side-badger/).
-It preserves Compile, Static Checks, Unit Tests, Integration Tests and the three
-serial browser shards, including JUnit and browser evidence. Every leg keeps
-the estate `high_cpu` lock and each test runner uses one worker.
-TeamCity remains the CI of record until the repository pause settings are
-imported. That same commit enables Jenkins deployment after a green
-push-started Verify; manual and nightly Verifies do not deploy.
+The repository's `Jenkinsfile` defines Compile, Static Checks, Unit Tests,
+Integration Tests and three Browser Tests shards. Verify gathers those jobs;
+Verify commit runs the same chain at an explicit full SHA. Every leg holds the
+estate `high_cpu` lock, and each test runner uses one worker. The migration
+baseline matched TeamCity: 1,266 unit tests, 187 integration/output tests and
+918 tests per browser shard. Production services are not exercised by these
+Mac verification jobs.
 
-The operations repository records the green-build and pause acceptance.
-TeamCity configurations and history remain available as the fallback.
+Each job installs the lockfile in an empty exact-revision workspace, publishes
+JUnit and step logs, then removes the workspace even after failure. Browser
+jobs publish traces, screenshots and output as `browser-evidence.zip`.
+The operations repository owns the controller, shared library, registry and
+credentials; see its [runbook](https://github.com/npomfret/snowmonkey-proxy-common/blob/main/jenkins-pilot/README.md).
 
-All checks run on the estate Mac agents. `python3 scripts/teamcity.py status`
-reports the project; `settings --sync-status` reports Kotlin import errors.
-A push to main queues Deploy (Production), which snapshots All Checks and every
-verification leg at the same revision. The nightly All Checks at 22:00 London
-forces clean dependencies without deploying. Every leg uses the existing estate
-`high_cpu` writer lock to honor the owner's serial test rule; no agent requires
-Docker. Test reports and failure traces/screenshots publish even after failure.
+## Deployment
 
-`npm run deploy` queues the same gated deployment. Its uploaded SSH key is
-`side-badger-prod`, dedicated to this site. Its private file is stored in the
-project's iCloud secrets directory and TeamCity; only the public key and pinned
-prod host key are committed. The separate read-only GitHub key is
-`side-badger-ci`. Neither tests nor repository checkout can use the production
-credential. GitHub Actions no longer tests or deploys this repository.
+`npm run deploy` queues the same Jenkins Deploy job. An omitted revision uses
+the latest completed green Verify; `npm run deploy -- --revision FULL_SHA`
+selects a SHA that Verify or Verify commit already passed. Deploy refuses
+unverified revisions and revisions outside `main`. One deployment runs at a
+time. Only Deploy receives the folder's `side-badger-production` SSH key, in
+its own temporary ssh-agent. It is the existing dedicated production key;
+the read-only `side-badger-ci` GitHub key is separate.
 
 The deploy transports a Git archive of the exact checked revision to prod,
 selecting only the dedicated SSH identity and pinned host key. The host builds
 and tests the actual nginx image before replacing the existing container.
 Compose waits for health; failed container or public acceptance restores the
-previous immutable image. Application state is static, and no volume is pruned.
-The successful revision is recorded in `/opt/side-badger-website/DEPLOYED_SHA`.
+previous immutable image. The successful revision is recorded in
+`/opt/side-badger-website/DEPLOYED_SHA`. No volume is pruned. GitHub Actions
+does not test or deploy this repository.
 
 ## Diagnosing failures
 
-Use `python3 scripts/teamcity.py status`, then `chain --build ID` and
-`failures --build ID` to identify the failing leg and tested revision. Collect a
-bounded log excerpt with `log --build ID --grep 'error|Error|clipped' --lines 80`;
-the CLI retains the build log under `tmp/teamcity/`. Browser failure screenshots,
-traces and error context are published as `browser-evidence.zip`: fetch them with
-`artifacts --build ID --get browser-evidence.zip --out-dir tmp/logs/ci-browser-ID`.
-These commands use the same `python3 scripts/teamcity.py` prefix and existing
-authorized SSH access; do not use the SSO browser as an API fallback.
+Use `python3 scripts/jenkins.py status`, then `chain --job verify --build NUMBER`
+and `failures --job verify --build NUMBER` to identify that composite's exact
+leg builds and revision. Collect a bounded excerpt with
+`log --job JOB --build NUMBER --grep 'error|Error|clipped' --lines 80`;
+the CLI retains logs under `tmp/jenkins/`. Fetch browser evidence with
+`artifacts --job browser-tests-1 --build NUMBER --get browser-evidence.zip --out-dir tmp/logs/ci-browser-NUMBER`.
+All commands use the `python3 scripts/jenkins.py` prefix. The `npm run ci:*`
+shortcuts call that same shared CLI, delivered by agent-standards. Use its
+SSH-authenticated API transport, never the SSO browser as a fallback.
 
 For homepage clipping failures, check the browser's date as well as its viewport
 and locale. December decorations lower the header and reduce pinned scene space.
 The dated phone cases in `e2e/christmas-lights.spec.ts` exercise that layout;
 ordinary settlement-fit cases explicitly use November. Both reuse the stage
 clipping measurement in `HomePage.expectSettleContentFitsStage`.
+
+## TeamCity fallback
+
+All nine configurations in `.teamcity/settings.kts` are paused, including
+DeployProduction. Their IDs, history, triggers and keys remain intact.
+Returning requires a coordinated reversal of the pause and Jenkins tracking,
+using the operations runbook to prevent two deployment schedulers running at
+once. The estate's TeamCity server and agents remain for other projects.

@@ -48,14 +48,24 @@ the archive. The tool inventory is recorded in `docs/chatgpt-plugin.md`.
 Unsupported lifecycle capabilities remain excluded. None of the proposed cases
 has been executed against the refreshed package.
 
-The shared release passed staging and production checks. Next, verify the
-authenticated production tool inventory and install the complete 0.2.2 package
-in the intended ChatGPT account before running the client/reviewer cases.
+The shared release passed staging and production checks. The current package is
+0.2.3, aligning its publisher with the existing verified Pomocorp identity.
+Next, install the refreshed existing private staging plugin for rehearsal and
+refresh its cached tools, then verify actual skill activation/client behavior.
+The complete production package 0.2.3 and authenticated production tool inventory
+still need their own acceptance checks.
 Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
 
-Publisher verification, privacy review, reviewer scenarios/demo and portal work
+The publishing account is already established: **nick-openai@snowmonkey.co.uk**,
+organization **pomo corp**, **Default project**
+(`proj_0LqMWe8YF0D391E28KWZleCW`), developer identity **Pomocorp**. Reuse the
+account that published ffs.guru; do not ask the publisher to choose it again.
+Its live portal setup was verified in Safari on 11 December 2026. Side Badger's
+own saved draft/connection still needs setup and verification.
+
+Privacy review, reviewer scenarios/demo and portal work
 follow the delivery checklist. Keep credentials out of source and packages,
 reuse the existing fixtures, and retain the publisher's separate submission/legal
 declarations and release authorization before publication.
@@ -119,8 +129,12 @@ declarations and release authorization before publication.
   checks pass. Authenticated `tools/list` remains unverified.
 - [ ] Check Side Badger's name, icons, ordinary entry prompts, advertised
   capabilities and website/support/privacy/terms links against actual behavior.
-  Confirm the publisher identity in the intended OpenAI organization rather
-  than assuming the listing's developerName proves verification.
+  Verify the imported publisher on Side Badger's saved draft; the existing
+  Pomocorp identity/account is verified below.
+- [x] Identify and verify the existing publishing account, organization/project
+  and developer identity from the administration record, ffs.guru procedure and
+  live portal. The intended account is company-owned, separate from the
+  Apple-linked personal testing account.
 - [ ] Test the actual installed complete package on ChatGPT web, desktop and
   phone: OAuth, skill activation, reads/search/activity, receipt upload/scan,
   draft confirmation, saved expense with attachment and a recorded completed
@@ -217,12 +231,80 @@ no Side Badger connection. Native ChatGPT automation was refused by the computer
 tool. Version 0.2.2 was not installed and no client cases were run; acceptance
 needs the intended account and existing development connection or a supported
 installation of this exact package. No duplicate private plugin was created.
-The owning OpenAI organization/project was requested from the publisher.
+The earlier account question is resolved by the existing records and live portal
+verification below.
 
 Independent change review found no substantive issues in the metadata, proposed
 cases, source inventory or final deployment evidence. The reviewer independently
 compared all four ZIP entries with current sources and confirmed the archive hash.
 PASS `git diff --check`. No tests or builds were delegated.
+
+### Existing publisher account, 11 December 2026
+
+The user directed reuse of the account that already published ffs.guru.
+`/Users/nickpomfret/projects/google-workspace/docs/administration-history.md`
+identifies `nick-openai@snowmonkey.co.uk` as the company publishing account;
+`/Users/nickpomfret/projects/fantasy-football/plugins/ffs-guru/README.md`
+documents the verified Pomocorp identity and separate Apple-linked private
+testing account. Safari's existing authenticated portal session confirmed that
+email, pomo corp organization, Default project
+(`proj_0LqMWe8YF0D391E28KWZleCW`), and ffs.guru 0.6.40 Published / Listed
+publicly with developer Pomocorp and no metadata/skill findings. The selected
+project's plugin list showed ffs.guru, with no Side Badger draft listed.
+No new login, account, identity or draft was created; no upload or publication
+action was taken. The existing public ffs.guru App and plugin stay unchanged.
+
+Side Badger 0.2.3 sets `author.name` and `developerName` to Pomocorp, preserving
+Side Badger's display name, assets, support/legal URLs, OAuth connection,
+thirteen-tool cases and all-country targeting. Recheck the identity imported
+into its own eventual saved draft. Account discovery does not complete
+Side Badger OAuth, authenticated tools/list, installed-package cases or demo.
+
+PASS from the shared repository:
+`npm run plugin:build -- --tenant-dir /Users/nickpomfret/projects/side-badger/integrations/chatgpt --out tmp/sidebadger-0.2.3.zip`.
+The builder validated metadata/assets and ZIP/source parity: four entries,
+43,575 bytes; log `tmp/logs/plugin-package/build-1797006546025-82343.log`.
+Both archive copies have SHA-256
+`5e3533ae6b7d962dc3853f76816dc66942471208cd77644c2ec84535e242d214`.
+PASS `unzip -t tmp/chatgpt-submission/sidebadger-0.2.3.zip` and
+`git diff --check`. Independent review reported no substantive findings and
+independently compared all four ZIP entries with current source bytes. No tests
+or builds were delegated; no site source/tests changed, so no site suite ran.
+
+### Existing private test plugin, 11 December 2026
+
+Safari's personal ChatGPT session contains **Side Badger Staging**,
+`plugin_asdk_app_6ad8c06a6eb081919651ec7f42035b29`, App
+`asdk_app_6ad8c06a6eb081919651ec7f42035b29`. The personal-plugin listing and
+source reader confirmed USER scope / PRIVATE audience, version 1.0.0, and only
+`.app.json` plus `.codex-plugin/plugin.json`, with no skill. Plugin permission
+inspection and Safari both showed it was not installed. Its App dialog displayed
+six cached tools: `list_groups`, `list_group_members`, `list_group_expenses`,
+`get_group_balances`, `create_expense`, `record_settlement`.
+
+An independent review found no substantive issues in the prepared private
+skill-only overlay. It uses the existing V1 manifest to retain its complete
+App-owned presentation, including `defaultPrompt: null`; only version 1.0.1
+and `skills: ./skills/` change. No new helper was written. The checked ffs.guru
+private-packaging helper assumes root/legacy manifests and a colocated skill
+source absent here, so basic ZIP assembly was used for these two files only.
+The public 0.2.3 ZIP remains separate and contains no App binding.
+
+The guarded Plugin Creator update succeeded from
+`PluginRelease_70541e5fa234819189566423e369b6ab` to
+`pluginrel_6b1c25fbed2881919b0c6baf61b04368`, version 1.0.1. Source readback
+confirmed unchanged `.app.json`, manifest presentation, name, USER/PRIVATE
+scope/audience, and the new skill. `cmp` between the saved skill readback and
+shared source passed. Safari visibly shows one App, one skill and version 1.0.1.
+Ignored evidence is `tmp/chatgpt-submission/sidebadger-private-before.json`,
+`sidebadger-private-after.json`, `sidebadger-private-readback-SKILL.md` and
+`sidebadger-private-1.0.1.zip` in that directory; `unzip -t` passed.
+
+No installation, OAuth grant, refreshed-tool discovery or client scenario has
+been executed. The next browser action is Install plugin on that existing
+private release; any new expense-data access requires the Computer Use tool's
+action-time confirmation. No duplicate private plugin or public draft was
+created, and no account, permission or country setting was changed online.
 
 ### Earlier 0.2.1 package
 

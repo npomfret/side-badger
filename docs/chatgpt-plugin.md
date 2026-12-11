@@ -6,9 +6,21 @@ the hosted MCP server and the reusable procedure in
 `docs/chatgpt-tenant-plugin-delivery.md`, and the shared `manage-shared-expenses`
 skill that the archive bundles. No embedded UI is required.
 
-The tenant owner confirmed publisher name **Side Badger** and support contact
-**support@sidebadger.me** on 2026-10-21. Publisher identity still needs verification
-in the selected OpenAI organization/project.
+The product name is **Side Badger**, with support at **support@sidebadger.me**.
+Publish through the existing company account **nick-openai@snowmonkey.co.uk**
+under the verified **Pomocorp** developer identity used by ffs.guru. On
+11 December 2026, Safari's signed-in OpenAI Platform showed organization
+**pomo corp**, **Default project** (`proj_0LqMWe8YF0D391E28KWZleCW`), and
+ffs.guru 0.6.40 Published / Listed publicly with developer Pomocorp.
+The directory in that selected project showed ffs.guru; no Side Badger draft
+was listed. The Apple-linked personal account is for private testing.
+
+Account ownership is recorded in the Google Workspace
+[`administration-history.md`](../../google-workspace/docs/administration-history.md#openai-accounts);
+the established publication route is in the ffs.guru
+[`README.md`](../../fantasy-football/plugins/ffs-guru/README.md#publication-and-release-checks).
+Reuse that account and identity; Side Badger needs its own connection and review,
+with the production OAuth settings in this package.
 
 ## Files and archive
 
@@ -24,11 +36,11 @@ in the selected OpenAI organization/project.
   `public/images/icons/icon-512.png` (512 by 512 pixels). If branding changes,
   update the package copy too.
 
-The current package source is version 0.2.2. Its archive is
-`tmp/chatgpt-submission/sidebadger-0.2.2.zip`. Its root
+The current package source is version 0.2.3. Its archive is
+`tmp/chatgpt-submission/sidebadger-0.2.3.zip`. Its root
 contains `plugin.json`, `mcp.json`, `skills/manage-shared-expenses/SKILL.md` and
 `assets/icon.png`; neither this guide nor the package README is included. Version
-0.2.2 identifies this package, not an application release.
+0.2.3 identifies this package, not an application release.
 
 The ZIP contains listing metadata, connection settings, the shared skill and the
 icon. The thirteen implemented tools and their schemas are served by the MCP
@@ -38,7 +50,7 @@ installed-client acceptance remain unverified. No credentials, tokens or
 reviewer login details are
 included. The public listing has not yet been submitted or published.
 
-To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.2.zip`
+To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.3.zip`
 in the shared bill-splitter repository. The packager validates the manifests,
 listing limits, review-case counts and icon, adds the shared skill, and checks the
 ZIP against its sources. It only writes under that repository's `tmp/`, so copy the
@@ -50,7 +62,8 @@ not committed. Changes to the source files do not update the ZIP automatically.
 | Setting | Value |
 | --- | --- |
 | Package / display name | `sidebadger` / Side Badger |
-| Publisher | Side Badger; OpenAI identity verification still required |
+| Publisher | Pomocorp; existing publishing identity verified in the live ffs.guru release |
+| Publishing account | `nick-openai@snowmonkey.co.uk`; pomo corp / Default project |
 | Website | https://sidebadger.me/ |
 | Support | https://sidebadger.me/support/; support@sidebadger.me |
 | Privacy | https://sidebadger.me/privacy/ |
@@ -61,7 +74,12 @@ not committed. Changes to the source files do not update the ZIP automatically.
 
 ## Package update, 11 December 2026
 
-Version 0.2.2 bundles the current shared skill and updates the listing, entry
+Version 0.2.3 aligns `author.name` and `developerName` with the existing verified
+Pomocorp publisher. Product branding, support, production OAuth settings and
+all-country targeting remain Side Badger's. No account or identity creation is
+needed. The exact Side Badger draft's imported identity still needs checking.
+
+Version 0.2.2 bundled the current shared skill and updated the listing, entry
 prompts and proposed review cases for `get_group`, `get_expense` and
 `list_group_settlements`. These add current group settings and permissions,
 stored expense detail with attachment metadata, and paginated payment history.
@@ -85,7 +103,7 @@ guidance in `integrations/skills/manage-shared-expenses/SKILL.md`:
 The read tools declare boolean read-only, destructive and open-world annotations;
 the upload and two record-creation tools declare their mutations. This is a
 source inspection, not a hosted-tool scan. The five positive cases below cover
-this inventory. All eight proposed cases remain **Not run** for version 0.2.2.
+this inventory. All eight proposed cases remain **Not run** for version 0.2.3.
 
 Version 0.2.1 supplied explicit OAuth authorization/token URLs, as required by
 the current public-upload guidance, plus a commerce declaration and release
@@ -110,8 +128,24 @@ the published ffs.guru reference while retaining strict input and ZIP/source
 checks. Side Badger's identity, assets, copy and production connection remain
 tenant-owned; no additional tenant implementation is required.
 
-The public submission uses production. The separately connected **Side Badger
-Staging** personal plugin remains for staging use.
+The public submission uses production. The existing **Side Badger Staging**
+personal cloud plugin is
+[`plugin_asdk_app_6ad8c06a6eb081919651ec7f42035b29`](https://chatgpt.com/plugins/plugin_asdk_app_6ad8c06a6eb081919651ec7f42035b29),
+bound to App `asdk_app_6ad8c06a6eb081919651ec7f42035b29`. Its private version
+is separate from the public-upload ZIP's version.
+
+On 11 December 2026, the existing private plugin was updated from 1.0.0 to
+**1.0.1**, release `pluginrel_6b1c25fbed2881919b0c6baf61b04368`, adding the
+current shared `manage-shared-expenses` skill. Guarded update and source readback
+confirmed the original App binding, presentation, USER scope and PRIVATE
+audience were preserved, and the skill matches shared source byte-for-byte.
+Safari shows version 1.0.1, one App and one skill. It is currently **not
+installed** in the personal testing account, and the App dialog still displays
+six older cached tools. Install the existing plugin, refresh/reconnect its
+staging App through the supported management flow and inspect the actual tools
+before acceptance testing. Do not create a duplicate connection or count the
+attached skill alone as successful activation. This staging private release
+does not establish production/public package acceptance.
 
 ## Earlier acceptance and remaining release checks
 
@@ -147,9 +181,10 @@ This draft is **not ready for public submission**:
 3. The live `.me` homepage, privacy and terms pages return HTTP 200. The app's
    configured `.com` legal URLs redirect to those `.me` pages, which this draft
    uses. Reachability is verified; this is not a legal adequacy review.
-4. The owner must select the OpenAI organization/project, verify publishing
-   identity, complete the domain challenge and connect the production MCP. The
-   domain challenge value must come from that draft's dashboard.
+4. Use the existing pomo corp / Default project and Pomocorp publishing identity
+   verified above. Complete Side Badger's own domain challenge and production
+   OAuth connection, then verify its saved developer name. The domain challenge
+   value must come from that draft's dashboard.
 5. Recheck the existing reviewer account and fixtures seeded on 8 November, run
    the cases below, and supply a reviewer-accessible walkthrough video. Do not
    reseed merely to restart the task. Enter credentials and reviewer instructions

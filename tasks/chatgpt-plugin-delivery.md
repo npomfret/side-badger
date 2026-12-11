@@ -58,6 +58,9 @@ exercised in Safari against the documented smoke-test account. Results below
 distinguish app readback from the host's reported tool execution.
 The complete production package 0.2.3 and authenticated production tool inventory
 still need their own acceptance checks.
+The production App-backed development connection now exists with the shared
+skill, but OAuth is pending updated-policy acceptance and consent for the
+dedicated review account. Do not record the staging connection for the final demo.
 Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
@@ -364,6 +367,56 @@ Production review fixtures/cases, native desktop/phone, refresh/revocation,
 recorded demo, portal scans and public submission/publication remain open.
 No duplicate plugin or public draft was created, and no country setting was
 changed online.
+
+### Production development connection, 11 December 2026
+
+The owner's direction is to prepare production before recording. No recording
+was started or claimed complete. Native recorder controls failed to reopen
+through automation; the earlier ffs.guru procedure supports the owner starting
+the recorder while the agent performs the walkthrough. Defer that step until
+production acceptance and presentation checks pass.
+
+The unchanged reviewed 0.2.3 ZIP passed `unzip -t` and retained SHA-256
+`5e3533ae6b7d962dc3853f76816dc66942471208cd77644c2ec84535e242d214`.
+Saving it through Plugin Creator produced private USER plugin
+`plugins_6b1c3a9dc4748191b2d00aff8fd7f92c`, release
+`pluginrel_6b1c3a9f1e6081918d58d6dd4d666bc3`. Source inventory includes the
+four supplied files and generated legacy manifest/MCP overlays. Safari displays
+0.2.3, three ordinary prompts, one MCP server and one skill, but offers only
+**Open in desktop app**. It was not installed or connected; archive saving is
+not ordinary web Chat acceptance.
+
+The supported **Add custom MCP server** flow created production
+App `asdk_app_6b1c3b46889c8191abbba05799228156` and canonical private plugin
+`plugin_asdk_app_6b1c3b46889c8191abbba05799228156` (initial release
+`PluginRelease_68158cb42c448191a8b92f4533ee1063`). Discovery matched the
+production manifest: CIMD, `https://chatgpt.com/oauth/client.json`, production
+authorization/token URLs, resource `https://app.sidebadger.me/api/mcp`, and
+`groups expenses`. No fixed client credentials or secrets were supplied.
+
+An independent change reviewer found no substantive issues in the two-entry
+skill overlay. The guarded update changed only version to 1.0.1 and added the
+canonical shared skill. Readback of release
+`pluginrel_6b1c3be2a4188191b055aa084cf42df7` verified unchanged App binding,
+presentation and USER/PRIVATE audience; `cmp` verified shared skill parity.
+Ignored before/after source snapshots, readback skill and overlay ZIP use the
+`sidebadger-production-*` prefix under `tmp/chatgpt-submission/`.
+
+The documented `prod-test-user-1` production review account signed in successfully;
+Remember me stayed off. It reached **Accept Updated Policies**, with zero of
+three accepted. Public production policy text was retrieved successfully:
+Cookie Policy revised 16 November, Privacy Policy and Terms revised 18 November.
+Captures are `production-cookies-20261211.md`, `production-privacy-20261211.md`
+and `production-terms-20261211.md` in the same ignored directory. No policies
+were accepted and OAuth has not completed. The live production version remains
+`622ca9cd04ae08db827147c3808d464decdd312b`, built at
+`2026-12-11T13:34:29.699Z`.
+
+Next: obtain the required action-time policy/grant confirmation, finish OAuth,
+verify the thirteen hosted tools and review fixtures without reseeding, check
+App-owned branding, and exercise the actual client before recording. No
+production expense or settlement was written. No public draft, submission or
+publication was created. No automated tests or site build ran for this setup.
 
 ### Earlier 0.2.1 package
 

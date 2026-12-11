@@ -172,6 +172,29 @@ acceptance, and is not a recorded reviewer demo.
 
 ## Earlier acceptance and remaining release checks
 
+On 11 December 2026, the production 0.2.3 ZIP was saved privately as
+[`plugins_6b1c3a9dc4748191b2d00aff8fd7f92c`](https://chatgpt.com/plugins/plugins_6b1c3a9dc4748191b2d00aff8fd7f92c),
+release `pluginrel_6b1c3a9f1e6081918d58d6dd4d666bc3`. Safari shows its
+three entry prompts, one MCP server, shared skill and version, but offers only
+**Open in desktop app**. This portable package is not a working web connection.
+
+The supported **Add custom MCP server** flow created the private production
+App `asdk_app_6b1c3b46889c8191abbba05799228156` and its canonical
+[`Side Badger` plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b1c3b46889c8191abbba05799228156).
+It discovered production CIMD, authorization/token URLs, resource and
+`groups expenses` scopes. An independently reviewed overlay added the unchanged
+shared skill and bumped this App-backed plugin to 1.0.1, release
+`pluginrel_6b1c3be2a4188191b055aa084cf42df7`. Source readback confirms the
+App binding, presentation and USER/PRIVATE audience were preserved, and the
+saved skill matches shared source byte-for-byte.
+
+The dedicated production review account signed in successfully with Remember me
+off. OAuth completion is pending acceptance of three updated policies and the
+production grant. No production client cases or recording have run. Verify the
+App-owned icon/presentation before recording; the public package's metadata
+does not establish the App's presentation. Keep the portable package, private
+App rehearsal and eventual public submission acceptance distinct.
+
 The October staging checks covered reads and expense preparation, with an
 owner-reported saved expense. The December web rehearsal above adds observed
 skill activation, receipt/settlement saves, retries and refusal behavior.

@@ -23,8 +23,12 @@ The shared implementation target now covers the complete end-user feature set,
 including group organizers/admins within their own groups (user confirmation,
 11 December 2026). Its staged implementation plan is
 `/Users/nickpomfret/projects/wl-bill-splitter/wl-bill-splitter_1/tasks/chatgpt-mcp-user-feature-coverage.md`.
-The first runtime increment adds group context, expense detail and settlement
-history. The current 0.2.1 package still represents the existing ten-tool baseline;
+The first runtime increment is complete in shared source (`622ca9cd0`):
+`get_group`, `get_expense` and `list_group_settlements` add group context, expense
+detail and settlement history with matching shared skill guidance. Targeted
+serial tests and independent reviews passed; deployment and live-client
+acceptance were not performed. The current 0.2.1 ZIP predates that skill update
+and still represents the earlier ten-tool baseline;
 do not advertise planned capabilities until their tools, skill guidance and
 verification are delivered. Future package releases must reconcile the feature
 inventory, ordinary entry prompts and reviewer cases against the deployed tools.
@@ -55,8 +59,10 @@ no new tenant/onboarding work is required.
   Both icon references point to `assets/icon.png`; it and
   `public/images/icons/icon-512.png` are 512 × 512 and have SHA-256
   `db931b161cf36dc5c472e6f6b0482a63228b35078c7275783865accd3fbec9fa`.
-  The 0.2.1 ZIP's manifest, MCP settings, icon and shared skill bytes match
-  their current sources. Manifest identity is not verified publisher identity:
+  At audit time, before shared commit `622ca9cd0`, the 0.2.1 ZIP's manifest,
+  MCP settings, icon and shared skill bytes matched their sources. The shared
+  skill has since changed; bump and rebuild the package before testing that new
+  workflow. Manifest identity is not verified publisher identity:
   the publisher must verify the intended OpenAI organization in the dashboard.
 - **Copy and prompts:** No source-level mismatch found against the shared
   `integrations/skills/manage-shared-expenses/SKILL.md` for the advertised

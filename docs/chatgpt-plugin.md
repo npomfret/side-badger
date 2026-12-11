@@ -18,22 +18,24 @@ in the selected OpenAI organization/project.
   are described in the listing copy and exercised by the review cases.
 - [`mcp.json`](../integrations/chatgpt/mcp.json): production
   `https://app.sidebadger.me/api/mcp`, Streamable HTTP,
-  OAuth with CIMD; no fixed credentials, headers or discovery overrides.
+  OAuth with CIMD and explicit authorization/token URLs verified against live
+  production discovery; no fixed credentials or headers.
 - [`assets/icon.png`](../integrations/chatgpt/assets/icon.png): unchanged copy of this repo's square
   `public/images/icons/icon-512.png` (512 by 512 pixels). If branding changes,
   update the package copy too.
 
-The prepared archive is `tmp/chatgpt-submission/sidebadger-0.2.0.zip`. Its root
+The current package source is version 0.2.1. Its archive is
+`tmp/chatgpt-submission/sidebadger-0.2.1.zip`. Its root
 contains `plugin.json`, `mcp.json`, `skills/manage-shared-expenses/SKILL.md` and
 `assets/icon.png`; neither this guide nor the package README is included. Version
-0.2.0 identifies this package, not an application release.
+0.2.1 identifies this package, not an application release.
 
 The ZIP contains listing metadata, connection settings, the shared skill and the
 icon. The ten tools and their schemas are served by the deployed MCP endpoint, not
 bundled as application code. No credentials, tokens or reviewer login details are
 included. The public listing has not yet been submitted or published.
 
-To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.0.zip`
+To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.1.zip`
 in the shared bill-splitter repository. The packager validates the manifests,
 listing limits, review-case counts and icon, adds the shared skill, and checks the
 ZIP against its sources. It only writes under that repository's `tmp/`, so copy the
@@ -52,7 +54,22 @@ not committed. Changes to the source files do not update the ZIP automatically.
 | Terms | https://sidebadger.me/terms/ |
 | Production MCP | https://app.sidebadger.me/api/mcp |
 | Staging MCP | https://staging.sidebadger.me/api/mcp |
-| Authentication | OAuth with CIMD and discovered endpoints |
+| Authentication | OAuth with CIMD and explicit authorization/token URLs |
+
+## Package update, 11 December 2026
+
+Version 0.2.1 supplies explicit OAuth authorization/token URLs, as required by
+the current public-upload guidance, plus a commerce declaration and release
+notes. Live production discovery returned the matching endpoints:
+`https://app.sidebadger.me/api/oauth/authorize` and
+`https://app.sidebadger.me/api/oauth/token`. Country targeting and a demo URL
+are intentionally absent pending the publisher's decision and a real recording;
+omission is not evidence that those submission steps are complete.
+
+The shared builder now accepts the optional review/publication metadata used by
+the published ffs.guru reference while retaining strict input and ZIP/source
+checks. Side Badger's identity, assets, copy and production connection remain
+tenant-owned; no additional tenant implementation is required.
 
 The public submission uses production. The separately connected **Side Badger
 Staging** personal plugin remains for staging use.

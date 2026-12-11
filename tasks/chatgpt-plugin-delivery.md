@@ -1,0 +1,89 @@
+# Deliver the Side Badger ChatGPT plugin
+
+Side Badger is the only real tenant. Its ChatGPT plugin must carry Side Badger's
+identity and connect to its own account and application domain. A package exists,
+but installed-client acceptance and public submission are still incomplete.
+
+## Ownership and existing implementation
+
+This project owns `integrations/chatgpt/plugin.json`, `mcp.json`, its icon,
+listing copy, website/support/legal links, publisher and submission details, and
+`docs/chatgpt-plugin.md`. Keep tenant-specific work here.
+
+The shared bill-splitter project owns MCP tools, OAuth and tenant isolation,
+`integrations/skills/manage-shared-expenses/SKILL.md`, the existing
+`npm run plugin:build` command and package validation. Its umbrella task is
+`/Users/nickpomfret/projects/wl-bill-splitter/wl-bill-splitter_1/tasks/chatgpt-claude-mcp-plugins.md`.
+Reuse these sources; do not copy the skill or fork the server here. No additional
+tenant or onboarding framework is required for this release.
+
+## Work
+
+- [x] Refresh the existing tenant package using the shared builder. Current
+  OpenAI guidance requires explicit authorization/token URLs even with CIMD.
+  On 11 December 2026, live production discovery returned
+  `https://app.sidebadger.me/api/oauth/authorize` and
+  `https://app.sidebadger.me/api/oauth/token`. Bump the package version when
+  changing its source and inspect the regenerated archive.
+- [ ] Check Side Badger's name, icons, ordinary entry prompts, advertised
+  capabilities and website/support/privacy/terms links against actual behavior.
+  Confirm the publisher identity in the intended OpenAI organization rather
+  than assuming the listing's developerName proves verification.
+- [ ] Test the actual installed complete package on ChatGPT web, desktop and
+  phone: OAuth, skill activation, reads/search/activity, receipt upload/scan,
+  draft confirmation, saved expense with attachment and a recorded completed
+  payment. Record exact package/server identity and observed results. A direct
+  MCP call or installed skill file is not proof of full plugin acceptance.
+- [ ] Reuse the reviewer fixtures already seeded on 8 November; recheck their
+  current state before use. Keep credentials and private reviewer instructions
+  outside Git and enter them only in secure review details. Run the existing
+  five positive and three negative cases against that account and verify saved
+  writes and balances in the app. Do not reseed merely to restart this task.
+- [ ] Record and host the real reviewer walkthrough; retain the source recording
+  and verify exported playback. Add its verified URL and accurate release notes
+  to package source using the shared metadata validation. Recording settlements
+  records payments already made; the integration does not move money.
+- [ ] Confirm intended availability countries with the publisher; do not inherit
+  ffs.guru's GB-only setting. Omission preserves existing targeting and an empty
+  list removes restrictions, so neither is evidence of a country decision.
+- [ ] Upload the final ZIP with its production MCP connection, complete the
+  draft-specific domain challenge and OAuth, resolve metadata/skill/tool scan
+  findings, and verify the saved package version, review cases, branding,
+  targeting and authentication. Record exact plugin/App/submission IDs.
+- [ ] Have the publisher complete the current legal declarations and submit;
+  track actual In review, approval and publication separately. Publish only
+  with release authorization, then verify the public installation and mobile
+  receipt flow. Existing private acceptance is not public acceptance.
+
+## Reference and evidence
+
+Use `docs/chatgpt-plugin.md` for the tenant procedure and the shared
+`docs/chatgpt-tenant-plugin-delivery.md` for packaging. The published
+`/Users/nickpomfret/projects/fantasy-football/plugins/ffs-guru` and its builder
+provide working reference metadata and release lessons; do not copy its App IDs,
+no-auth configuration, countries or product claims.
+
+Official package/submission references were checked on 11 December 2026:
+- https://developers.openai.com/plugins/build/plugins
+- https://developers.openai.com/plugins/deploy/submission
+
+The source is now version 0.2.1, built with the canonical shared packager:
+
+`npm run plugin:build -- --tenant-dir /Users/nickpomfret/projects/side-badger/integrations/chatgpt --out tmp/sidebadger-0.2.1.zip`
+
+Passed: 4 entries, 42,805 bytes, metadata/assets validated and extracted ZIP
+bytes checked against source. The artifact was copied to this repository's
+ignored `tmp/chatgpt-submission/sidebadger-0.2.1.zip`.
+`unzip -t /Users/nickpomfret/projects/side-badger/tmp/chatgpt-submission/sidebadger-0.2.1.zip`
+passed; `unzip -Z1` confirmed only the two manifests, icon and shared skill.
+`shasum -a 256` on both copies returned
+`6df76b111fa334ee87589ad8bcf1226311e61f3235a6332dbc2b054f555ecb93`.
+`git diff --check` passed. No site build/tests were needed for these package,
+guide and task changes; the shared builder's targeted test/build evidence is in
+its umbrella task. Public OAuth discovery was read; no
+authenticated ChatGPT acceptance, dashboard upload, scan, submission or
+publication has been performed by this task update.
+
+Independent change and test-policy reviews reported No findings; reviewers ran
+no tests or builds. Shared tests ran serially with one worker. Remaining work
+above is tenant delivery, not another MCP server or skill implementation.

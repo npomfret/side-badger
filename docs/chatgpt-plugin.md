@@ -45,8 +45,9 @@ contains `plugin.json`, `mcp.json`, `skills/manage-shared-expenses/SKILL.md` and
 The ZIP contains listing metadata, connection settings, the shared skill and the
 icon. The thirteen implemented tools and their schemas are served by the MCP
 endpoint, not bundled as application code. Staging and production now run
-shared release `622ca9cd04ae`; authenticated production tool discovery and
-installed-client acceptance remain unverified. No credentials, tokens or
+shared release `622ca9cd04ae`. ChatGPT discovered thirteen authenticated tools in
+each environment; private web rehearsals are described below. Saved public-package
+and other client acceptance remain open. No credentials, tokens or
 reviewer login details are
 included. The public listing has not yet been submitted or published.
 
@@ -104,7 +105,8 @@ The read tools declare boolean read-only, destructive and open-world annotations
 the upload and two record-creation tools declare their mutations. This is a
 source inspection, not a hosted-tool scan. The five positive cases below cover
 this inventory. All eight production review cases remain **Not run** for public
-version 0.2.3; the private staging web rehearsal below is separate evidence.
+version 0.2.3; the private staging and production web rehearsals below are
+separate evidence.
 
 Version 0.2.1 supplied explicit OAuth authorization/token URLs, as required by
 the current public-upload guidance, plus a commerce declaration and release
@@ -189,11 +191,39 @@ App binding, presentation and USER/PRIVATE audience were preserved, and the
 saved skill matches shared source byte-for-byte.
 
 The dedicated production review account signed in successfully with Remember me
-off. OAuth completion is pending acceptance of three updated policies and the
-production grant. No production client cases or recording have run. Verify the
-App-owned icon/presentation before recording; the public package's metadata
-does not establish the App's presentation. Keep the portable package, private
-App rehearsal and eventual public submission acceptance distinct.
+off. The policy gate was already cleared when the agent resumed with the owner's
+approval, and the production `groups expenses` OAuth grant completed. Settings
+showed the linked account, production URL, enabled skill and 1.0.1. Refresh tools
+succeeded; the App dialog listed ten read and three write tools, matching the
+inventory above. The server still reported `622ca9cd04ae` after the checks.
+
+The [production test chat](https://chatgpt.com/c/6b1c3d39-cc6c-83eb-954c-45673ce8cd38)
+exercised groups/activity, context/permissions/balances, exact fixture search and
+stored detail, missing-details clarification, deletion refusal, restricted-group
+refusal, receipt scanning and confirmed saving, completed-payment history and
+confirmed recording, and exact write replays. Sources showed
+`manage-shared-expenses` after explicit production-plugin selection. Supplementary
+direct group and settlement-history permission checks returned the generic
+refusal without data; these are separate from the ordinary-prompt case.
+
+The existing production review fixtures were reused without reseeding. Independent
+app inspection confirmed one added receipt expense (8 → 9), one added sample
+settlement (1 → 2), the saved receipt association and three GBP 66.75 shares, and
+no duplicates after replays. Final debts to the owner are Jamie GBP 84.52 / EUR
+14.50 and Robin GBP 98.22 / EUR 91.00. The recent activity feed contains one test
+expense and one test settlement event above the original fixtures. No money moved.
+Raw calls/database state and processed image bytes were not independently
+exported; exact retry inputs, keys, returned IDs and unchanged activity tokens
+were reported by the host. The helper-only group's current existence was not
+independently rechecked, so its generic refusal alone is not proof of that state.
+
+The custom production App's development presentation is Side Badger / Manage
+shared expenses, with personal profile N, category Other, a default icon and no
+website. Its settings expose name/description editing. This does not establish
+the public ZIP's Pomocorp publisher, branded icon, prompts or links; verify those
+on the saved public draft. Keep App-owned presentation out of the skill overlay.
+No recording has been made. Saved public-package, native desktop/phone and token
+refresh/revocation acceptance remain open.
 
 The October staging checks covered reads and expense preparation, with an
 owner-reported saved expense. The December web rehearsal above adds observed

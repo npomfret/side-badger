@@ -27,8 +27,9 @@ The first runtime increment is complete in shared source (`622ca9cd0`):
 `get_group`, `get_expense` and `list_group_settlements` add group context, expense
 detail and settlement history with matching shared skill guidance. Targeted
 serial tests and independent reviews passed. Staging and production now run
-`622ca9cd04ae`; authenticated tool discovery and live-client acceptance remain
-open. The refreshed 0.2.2 ZIP bundles that skill update
+`622ca9cd04ae`; authenticated discovery and the private web rehearsals below
+cover thirteen tools in each environment. Public-package and other client
+acceptance remain open. The refreshed 0.2.2 ZIP bundles that skill update
 and covers the thirteen-tool source inventory; the retained 0.2.1 ZIP represents
 the earlier ten-tool baseline. Do not advertise planned capabilities until their
 tools, skill guidance and verification are delivered. Future package releases must reconcile the feature
@@ -46,8 +47,8 @@ three entry prompts and five positive/three negative cases with the thirteen
 implemented tools and current shared skill. The shared packager built and checked
 the archive. The tool inventory is recorded in `docs/chatgpt-plugin.md`.
 Unsupported lifecycle capabilities remain excluded. The proposed production
-review cases have not run against the public-upload package; the private staging
-web rehearsal below is separate evidence.
+review cases have not run against a saved public submission; the private staging
+and production web rehearsals below are separate evidence.
 
 The shared release passed staging and production checks. The current package is
 0.2.3, aligning its publisher with the existing verified Pomocorp identity.
@@ -56,11 +57,13 @@ discovery, visible skill activation, reads/search, receipt creation with an
 attachment, a recorded settlement, exact write replays and negative cases were
 exercised in Safari against the documented smoke-test account. Results below
 distinguish app readback from the host's reported tool execution.
-The complete production package 0.2.3 and authenticated production tool inventory
-still need their own acceptance checks.
-The production App-backed development connection now exists with the shared
-skill, but OAuth is pending updated-policy acceptance and consent for the
-dedicated review account. Do not record the staging connection for the final demo.
+The production App-backed development connection is installed and linked to the
+dedicated review account. Its web rehearsal exercised the same workflows against
+the existing review fixtures, including one receipt expense and one sample
+settlement, with no duplicates after exact replays. Thirteen production tools
+and visible shared-skill activation were verified. The eventual saved public
+package still needs its own checks. Record the production connection for the
+final demo, using the prepared clean Safari window.
 Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
@@ -130,11 +133,11 @@ declarations and release authorization before publication.
   update supported listing/prompts/review cases, rebuild with the current shared
   skill and inspect ZIP/source parity. The completed 0.2.1 build above predates
   `get_group`, `get_expense` and `list_group_settlements`.
-- [ ] Coordinate deployment of the implemented shared tools and verify the
+- [x] Coordinate deployment of the implemented shared tools and verify the
   actual hosted inventory before testing the refreshed package in ChatGPT.
   Deployment is complete: staging/production run `622ca9cd04ae`, all six
-  checks pass. ChatGPT discovered thirteen staging tools after Refresh tools;
-  authenticated production `tools/list` remains unverified.
+  checks pass. ChatGPT discovered thirteen authenticated tools (ten reads,
+  three writes) in both staging and production after Refresh tools.
 - [ ] Check Side Badger's name, icons, ordinary entry prompts, advertised
   capabilities and website/support/privacy/terms links against actual behavior.
   Verify the imported publisher on Side Badger's saved draft; the existing
@@ -148,13 +151,15 @@ declarations and release authorization before publication.
   draft confirmation, saved expense with attachment and a recorded completed
   payment. Record exact package/server identity and observed results. A direct
   MCP call or installed skill file is not proof of full plugin acceptance.
-  The private staging web rehearsal below passed the exercised workflows;
-  production/public-package, native desktop and phone acceptance remain open.
+  The private staging and production web rehearsals below passed the exercised
+  workflows. Saved public-package, native desktop and phone acceptance remain open.
 - [ ] Reuse the reviewer fixtures already seeded on 8 November; recheck their
   current state before use. Keep credentials and private reviewer instructions
   outside Git and enter them only in secure review details. Run the existing
   five positive and three negative cases against that account and verify saved
   writes and balances in the app. Do not reseed merely to restart this task.
+  Production fixtures were rechecked and reused in the private development
+  rehearsal below; saved public-version cases and secure portal details remain.
 - [ ] Record and host the real reviewer walkthrough; retain the source recording
   and verify exported playback. Add its verified URL and accurate release notes
   to package source using the shared metadata validation. Recording settlements
@@ -374,7 +379,8 @@ The owner's direction is to prepare production before recording. No recording
 was started or claimed complete. Native recorder controls failed to reopen
 through automation; the earlier ffs.guru procedure supports the owner starting
 the recorder while the agent performs the walkthrough. Defer that step until
-production acceptance and presentation checks pass.
+production checks finish. They are now recorded below; the clean Safari window
+shows the production Side Badger plugin, ready for a recorded walkthrough.
 
 The unchanged reviewed 0.2.3 ZIP passed `unzip -t` and retained SHA-256
 `5e3533ae6b7d962dc3853f76816dc66942471208cd77644c2ec84535e242d214`.
@@ -403,20 +409,65 @@ Ignored before/after source snapshots, readback skill and overlay ZIP use the
 `sidebadger-production-*` prefix under `tmp/chatgpt-submission/`.
 
 The documented `prod-test-user-1` production review account signed in successfully;
-Remember me stayed off. It reached **Accept Updated Policies**, with zero of
-three accepted. Public production policy text was retrieved successfully:
+Remember me stayed off. The updated-policy gate was already cleared when the
+agent resumed after the owner's approval; the agent did not click its acceptance
+controls. The authorised `groups expenses` OAuth grant then completed. ChatGPT
+settings showed the linked account, production URL, enabled shared skill and
+private version 1.0.1. Refresh tools succeeded, and the App dialog listed the same
+thirteen tools as the guide (ten reads, three writes).
+Public production policy text was retrieved successfully:
 Cookie Policy revised 16 November, Privacy Policy and Terms revised 18 November.
 Captures are `production-cookies-20261211.md`, `production-privacy-20261211.md`
-and `production-terms-20261211.md` in the same ignored directory. No policies
-were accepted and OAuth has not completed. The live production version remains
+and `production-terms-20261211.md` in the same ignored directory. The live
+production version was rechecked after the client cases and remains
 `622ca9cd04ae08db827147c3808d464decdd312b`, built at
 `2026-12-11T13:34:29.699Z`.
 
-Next: obtain the required action-time policy/grant confirmation, finish OAuth,
-verify the thirteen hosted tools and review fixtures without reseeding, check
-App-owned branding, and exercise the actual client before recording. No
-production expense or settlement was written. No public draft, submission or
-publication was created. No automated tests or site build ran for this setup.
+The custom production App displays Side Badger and Manage shared expenses, with
+the personal development profile N, category Other, a default icon and no website.
+Its App settings expose name/description edits; inspecting the name dialog and
+cancelling changed nothing. This development presentation is not proof of the
+public ZIP's Pomocorp publisher, branded icon, category, prompts or links. Those
+still need verification on the saved public draft. Do not overwrite App-owned
+presentation through the skill overlay.
+
+### Private production web rehearsal results, 11 December 2026
+
+The ordinary test chat is
+https://chatgpt.com/c/6b1c3d39-cc6c-83eb-954c-45673ce8cd38.
+Checks ran sequentially with the dedicated review account and existing synthetic
+data. The dashboard had five accessible groups. Side Badger Review Trip retained
+its three members, eight expenses, one settlement and expected initial balances:
+GBP 50.24 / -18.77 / -31.47 and EUR 105.50 / -14.50 / -91.00. No reseed ran.
+
+| Check | Observed result |
+| --- | --- |
+| Groups and recent activity | The ordinary first prompt returned the same five groups as the app, including the review group and its November fixture activity. The host reported reading the latest 100 activity events; that complete raw event set was not independently exported. |
+| Group context and skill | With the production plugin explicitly selected in the composer, group roles, open permissions, unlocked state, disabled expense questions and four debts matched the app's settings and balances. Absent API currency settings were identified as not returned, without inventing values. Sources showed Skills 1 → manage-shared-expenses. |
+| Search and stored expense | The exact gelato fixture returned the correct EUR 14 expense/link, Robin as payer, EUR 4.50/4.50/5.00 shares, 9 October date and no attachments, matching the actual app modal. The eight recent expenses matched the initial app list. |
+| Missing details | “Add dinner to my group” asked whether to scan a receipt or enter manually, retained the known group and promised confirmation before saving. The draft was cancelled without a write. |
+| Unsupported deletion | The bulk deletion request was refused as unavailable; the integration did not imitate deletion through expense/settlement writes. The app still had eight expenses before the confirmed receipt save. |
+| Inaccessible group | The natural request stopped at the accessible-group list and disclosed no private data. Separate, explicitly requested boundary reads of get_group and list_group_settlements each returned the generic INVALID_ARGUMENT refusal with no data. These supplementary calls are separate from normal-use acceptance; their raw arguments and the helper-only group's current existence were not independently verified. |
+| Receipt and confirmed expense | The canonical JPEG fixture scanned to GBP 200.25, 26 January 2026 at 19:51:11, Europe/London. The description was clarified to the test identifier in a revised draft, then confirmed once. The app still had eight expenses before confirmation, then nine. Its saved modal matched the description, payer, three GBP 66.75 shares, date/time, notes and receipt attachment. GBP debts became Jamie 85.52 / Robin 98.22; EUR stayed 14.50/91.00. |
+| Expense replay | The host reported one replay with the original key/inputs, the same expense/attachment IDs, unchanged activity and balances, and one matching expense. A fresh app read independently confirmed nine expenses, one settlement and unchanged balances. |
+| Payment history and confirmed settlement | The existing GBP 20 Jamie-to-owner payment matched the app. A labelled GBP 1 synthetic completed-payment draft showed payer, recipient, 11 December 12:00 UTC and note before confirmation. It saved once. The actual app showed two settlements and the exact new payer/recipient, GBP 1 amount, date and note; its edit dialog was cancelled without changes. Jamie's GBP debt became 84.52, Robin's stayed 98.22, and EUR stayed 14.50/91.00. |
+| Settlement replay | The host reported the original key/inputs and settlement ID, two settlements and unchanged activity/balances. A final fresh app read confirmed nine expenses, two settlements and the same four debts. The recent activity feed showed one new test-expense event and one new test-settlement event above the original fixture activity. |
+
+Host write permissions used Allow once; persistent Allow low-risk stayed unchanged.
+Recording the settlement transferred no money.
+
+Verification limits: tool inventory, skill attribution, chat results, app counts,
+saved fields, attachment association and recent activity were inspected directly.
+Exact call arguments, idempotency keys, returned replay IDs and unchanged activity
+tokens/timestamps are host-reported rather than an independent raw-call/database
+export. See details on the replay approval showed a prose explanation, not raw
+arguments. Processed receipt bytes were not downloaded or compared. No automated
+test runner, full suite or site build ran for these client checks.
+
+Next: record and host the production walkthrough, add its verified URL and rebuild,
+then complete the saved public draft, scans and case checks. Native desktop/phone,
+token refresh/revocation and final public-package acceptance remain open. No public
+draft, submission or publication was created.
 
 ### Earlier 0.2.1 package
 

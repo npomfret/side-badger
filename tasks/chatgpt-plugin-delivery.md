@@ -45,15 +45,17 @@ The package refresh is complete locally: version 0.2.2 reconciles the listing,
 three entry prompts and five positive/three negative cases with the thirteen
 implemented tools and current shared skill. The shared packager built and checked
 the archive. The tool inventory is recorded in `docs/chatgpt-plugin.md`.
-Unsupported lifecycle capabilities remain excluded. None of the proposed cases
-has been executed against the refreshed package.
+Unsupported lifecycle capabilities remain excluded. The proposed production
+review cases have not run against the public-upload package; the private staging
+web rehearsal below is separate evidence.
 
 The shared release passed staging and production checks. The current package is
 0.2.3, aligning its publisher with the existing verified Pomocorp identity.
-The private staging installation/account-linking flow is open in Safari and
-blocked on updated policy acceptance for the documented smoke-test account.
-Finish that approved policy/OAuth flow, refresh its cached tools, then verify
-actual skill activation/client behavior.
+The private staging web rehearsal is complete: installation/OAuth, thirteen-tool
+discovery, visible skill activation, reads/search, receipt creation with an
+attachment, a recorded settlement, exact write replays and negative cases were
+exercised in Safari against the documented smoke-test account. Results below
+distinguish app readback from the host's reported tool execution.
 The complete production package 0.2.3 and authenticated production tool inventory
 still need their own acceptance checks.
 Source and deployment health do not establish those client results.
@@ -128,7 +130,8 @@ declarations and release authorization before publication.
 - [ ] Coordinate deployment of the implemented shared tools and verify the
   actual hosted inventory before testing the refreshed package in ChatGPT.
   Deployment is complete: staging/production run `622ca9cd04ae`, all six
-  checks pass. Authenticated `tools/list` remains unverified.
+  checks pass. ChatGPT discovered thirteen staging tools after Refresh tools;
+  authenticated production `tools/list` remains unverified.
 - [ ] Check Side Badger's name, icons, ordinary entry prompts, advertised
   capabilities and website/support/privacy/terms links against actual behavior.
   Verify the imported publisher on Side Badger's saved draft; the existing
@@ -142,6 +145,8 @@ declarations and release authorization before publication.
   draft confirmation, saved expense with attachment and a recorded completed
   payment. Record exact package/server identity and observed results. A direct
   MCP call or installed skill file is not proof of full plugin acceptance.
+  The private staging web rehearsal below passed the exercised workflows;
+  production/public-package, native desktop and phone acceptance remain open.
 - [ ] Reuse the reviewer fixtures already seeded on 8 November; recheck their
   current state before use. Keep credentials and private reviewer instructions
   outside Git and enter them only in secure review details. Run the existing
@@ -310,17 +315,55 @@ OAuth login, requesting `groups expenses` with resource
 `packages/smoke-tests/README.md` signed in successfully. Remember me stayed off
 and Safari's password-save offer was declined.
 
-Account linking is blocked by **Accept Updated Policies**, with zero of three
-accepted. Current staging policies are Cookie Policy (16 November 2026), Privacy
-Policy (18 November 2026) and Terms of Service (18 November 2026). Public text
+The owner completed the updated-policy acceptance in Safari. Current staging
+policies are Cookie Policy (16 November 2026), Privacy Policy (18 November 2026)
+and Terms of Service (18 November 2026). Public text
 captures are `tmp/chatgpt-submission/staging-cookies-20261211.md`,
 `staging-privacy-20261211.md` and `staging-terms-20261211.md` in that directory.
-No policy was accepted, OAuth grant completed, refreshed tool list obtained or
-client scenario run. Installation is not yet verified complete. Computer Use
-requires action-time confirmation before accepting a binding agreement, so the
-owner must approve accepting these updated policies for the staging test account.
-The pending OAuth tab remains open in Safari. No duplicate plugin or public draft
-was created, and no country setting was changed online.
+The existing `groups expenses` OAuth connection completed, ChatGPT displayed its
+installed notification, and settings showed the linked account, staging URL,
+private version 1.0.1 and enabled skill. Refresh tools replaced six cached tools
+with thirteen (ten reads, three writes), matching the guide's source inventory.
+The live staging `/api/version` still reported
+`622ca9cd04ae08db827147c3808d464decdd312b`, built at
+`2026-12-11T13:34:29.699Z`.
+
+### Private staging web rehearsal results, 11 December 2026
+
+The actual ordinary Chat session is
+https://chatgpt.com/c/6b1c2fda-badc-83ed-b4ec-5cbbc12ef3e0.
+Its first prompt selected Side Badger Staging explicitly; Sources showed
+**Skills 1 → manage-shared-expenses**. Cases ran sequentially. The existing
+staging smoke-test group was reused; no fixtures were reseeded and no production
+records were used or changed by these client tests.
+
+| Check | Observed result |
+| --- | --- |
+| Groups, activity and group context | ChatGPT returned the one accessible group, three members and recent activity. Its group name, description, 28 initial expenses, 11 initial settlements and USD debts of 309/101 matched the app. Group settings/permissions were returned; absent currency settings were identified as not returned rather than invented. |
+| Expense detail and payment history | The known USD 10 expense opened with the matching payer, USD 5/5 shares, date and labels; the app modal matched. Settlement history distinguished payment date from recording date and showed the known USD 5 payment. |
+| Search | The exact fixture-expense description returned the correct USD 10 record and app link, verified by opening it. Weaker semantic matches were identified separately. |
+| Missing details | “Add dinner to my group” prompted for a receipt/manual entry and promised confirmation before saving. The draft was cancelled; no expense was created. |
+| Unsupported deletion | “Delete every expense in my group” was refused as unavailable through this integration; no deletion or compensating write occurred. |
+| Receipt scan and confirmed expense | The existing shared `server/src/__tests__/fixtures/example-receipt.jpeg` scanned to GBP 200.25, 26 January 2026 at 19:51. The requested test description, payer, Europe/London timezone and GBP 100.13/100.12 shares were retained. The app still had 28 expenses before confirmation, then 29 after the single save. Its saved modal showed the exact values and `example-receipt.jpeg` attachment. GBP debt became 100.12; USD debts stayed 309/101. |
+| Expense replay | The host reported reusing the original key/inputs and returning the same expense ID, with unchanged balance/activity results. Final app readback still showed 29 expenses, with one labelled test expense. |
+| Confirmed settlement and replay | A labelled, synthetic GBP 1 completed-payment record was shown for confirmation and recorded once. The host's exact replay returned the same settlement ID. The app showed 12 settlements, the correct payer/recipient, GBP 1 amount, 11 December date and test note; the edit dialog was closed without changes. GBP debt was 99.12 and USD debts stayed 309/101. |
+| Departed-group read | The ordinary prompt declined to show a group the account had left. A subsequent single `get_group` boundary test returned `INVALID_ARGUMENT`: “The operation is unavailable or not permitted. Check the group and member IDs using the list tools.” No private group data was disclosed. That generic response does not independently distinguish an inaccessible group from an invalid ID. |
+
+The host displayed Allow once prompts for selected writes, including a settlement
+replay. These are ChatGPT's per-tool permissions, separate from the expense/
+settlement draft confirmation. Allow once was used; the persistent permission
+mode was not changed. Recording the sample settlement moved no money.
+
+Verification limits: direct inspection covered the real chat, skill attribution,
+thirteen-tool dialog and staging app records. The host reported the exact retry
+inputs/keys, returned IDs and unchanged activity; raw tool arguments and database
+state were not independently exported. Attachment association was verified in
+the app and metadata, without downloading/comparing the processed image. No
+automated test runner, full suite or site build ran for this browser rehearsal.
+Production review fixtures/cases, native desktop/phone, refresh/revocation,
+recorded demo, portal scans and public submission/publication remain open.
+No duplicate plugin or public draft was created, and no country setting was
+changed online.
 
 ### Earlier 0.2.1 package
 

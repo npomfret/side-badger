@@ -103,7 +103,8 @@ guidance in `integrations/skills/manage-shared-expenses/SKILL.md`:
 The read tools declare boolean read-only, destructive and open-world annotations;
 the upload and two record-creation tools declare their mutations. This is a
 source inspection, not a hosted-tool scan. The five positive cases below cover
-this inventory. All eight proposed cases remain **Not run** for version 0.2.3.
+this inventory. All eight production review cases remain **Not run** for public
+version 0.2.3; the private staging web rehearsal below is separate evidence.
 
 Version 0.2.1 supplied explicit OAuth authorization/token URLs, as required by
 the current public-upload guidance, plus a commerce declaration and release
@@ -139,25 +140,42 @@ On 11 December 2026, the existing private plugin was updated from 1.0.0 to
 current shared `manage-shared-expenses` skill. Guarded update and source readback
 confirmed the original App binding, presentation, USER scope and PRIVATE
 audience were preserved, and the skill matches shared source byte-for-byte.
-Safari shows version 1.0.1, one App and one skill. Its installation/account-linking
-flow was started with the owner's approval, and the documented staging smoke-test
-account signed in successfully. Linking is pending the owner's approval of
-three updated policies (cookie, privacy and Terms of Service); none was accepted.
-Installation and OAuth completion remain unverified. The App dialog previously
-displayed six older cached tools. Complete the pending policy/OAuth flow, then
-refresh/reconnect its staging App through the supported management flow and
-inspect the actual tools before acceptance testing. Do not create a duplicate connection or count the
-attached skill alone as successful activation. This staging private release
-does not establish production/public package acceptance.
+Safari shows version 1.0.1, one App and one skill. The documented staging
+smoke-test account signed in, the owner accepted the updated policies, and OAuth
+completed with `groups expenses`. ChatGPT confirmed installation and settings
+showed the connected account, staging URL and enabled skill. Refresh tools
+replaced six old definitions with thirteen (ten reads, three writes), matching
+the inventory above. Staging still reported shared release `622ca9cd04ae`.
+
+The [staging test chat](https://chatgpt.com/c/6b1c2fda-badc-83ed-b4ec-5cbbc12ef3e0)
+visibly attributes `manage-shared-expenses` in Sources. Sequential web checks
+exercised groups/activity/context, expense detail, payment history, search,
+receipt scanning, confirmation before saving, the saved expense/attachment,
+recording a completed sample payment and exact write replays. Missing-details
+and unsupported-deletion requests caused no writes; a departed-group read was
+refused without private data. The host's generic refusal does not distinguish
+an inaccessible group from an invalid ID.
+
+Independent app readback confirmed one added receipt expense (28 → 29), one
+added settlement (11 → 12), no duplicates after replay, the saved attachment and
+exact shares, and the expected GBP debt (100.12 after expense, 99.12 after the
+GBP 1 sample settlement). Existing USD debts remained 309/101. Exact replay
+arguments/activity were reported by the host; raw calls/database state and
+processed-image bytes were not independently exported or compared.
+
+ChatGPT may request per-tool approval for a write even in staging. These host
+permissions are separate from confirming the concrete expense/payment draft.
+The rehearsal used Allow once and did not change persistent permission settings.
+No money was transferred. This private staging web evidence does not establish
+production/public-package, native desktop, phone or token-refresh/revocation
+acceptance, and is not a recorded reviewer demo.
 
 ## Earlier acceptance and remaining release checks
 
-The ChatGPT web **Side Badger Staging** personal plugin already passes manual
-group/member/expense/balance reads and expense preparation. The owner subsequently
-confirmed an expense was saved and appeared in the web app, and instructed us to
-assume the remaining client flows work and proceed. Settlement, native ordinary
-Chat, identical write retries, refresh/revocation and denied-operation acceptance
-remain unexecuted assumptions, not passing observations.
+The October staging checks covered reads and expense preparation, with an
+owner-reported saved expense. The December web rehearsal above adds observed
+skill activation, receipt/settlement saves, retries and refusal behavior.
+Native desktop/phone and token refresh/revocation remain unexecuted.
 An expense's time is not required: the date is a plain date with an IANA time
 zone, and the time defaults to local noon.
 

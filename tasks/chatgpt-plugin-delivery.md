@@ -33,26 +33,31 @@ do not advertise planned capabilities until their tools, skill guidance and
 verification are delivered. Future package releases must reconcile the feature
 inventory, ordinary entry prompts and reviewer cases against the deployed tools.
 
-### Parallel Terra task: tenant readiness audit
+### Start here
 
-Own only this tenant task and necessary corrections to `docs/chatgpt-plugin.md`.
-Recheck current package branding/copy/assets, endpoint configuration and public
-website/support/privacy/terms links. Use the existing source and shared builder;
-inspect asset equality/dimensions using existing tooling if needed. Record concrete
-findings and source/HTTP evidence, or explicit No findings for each audited area.
-Separate reachable URLs from privacy-content adequacy and identity in a manifest
-from a verified publisher identity. No promise of full user-feature coverage yet.
+Work from `/Users/nickpomfret/projects/side-badger` for this tenant delivery task.
+The readiness audit below is complete; its temporary agent ownership and no-test
+restrictions have ended. The standing rule remains: targeted tests run serially,
+one worker, with no other controlled test run active.
 
-Do not change package version/capability claims during the shared runtime work,
-run tests/builds, modify the marketing site, copy the shared skill, seed data,
-change accounts, access credentials, edit another agent's files or act in the
-submission dashboard. Another Terra task is the sole test executor. If substantive
-copy/config changes are needed, record their exact repair in this task for the
-next package release. Preserve others' changes and commit/push only the owned
-task/guide edits to this repository's main. Side Badger is the only real tenant;
-no new tenant/onboarding work is required.
+The next tenant increment is a package refresh: bump the existing manifest
+version, reconcile listing/prompts/review cases with the thirteen implemented
+tools and current shared skill, then rebuild and inspect the archive using the
+shared packager. Keep unsupported lifecycle capabilities out of the listing.
+The existing 0.2.1 ZIP remains evidence of the earlier package only.
 
-#### Tenant readiness audit, 11 December 2026
+Before installed-client acceptance, coordinate release of shared commit
+`622ca9cd0` through the bill-splitter deployment workflow and verify the actual
+production tool inventory. Source on main does not prove that deployment happened.
+The remaining transaction, group/member, collaboration and account/support
+implementation stays in the shared coverage task; do not implement it here.
+
+Publisher verification, privacy review, reviewer scenarios/demo and portal work
+follow the delivery checklist. Keep credentials out of source and packages,
+reuse the existing fixtures, and retain the publisher's separate submission/legal
+declarations and release authorization before publication.
+
+### Completed tenant readiness audit, 11 December 2026
 
 - **Branding and assets:** No source mismatch found. `plugin.json` uses Side
   Badger for the display and developer names and the confirmed support address.
@@ -101,6 +106,12 @@ no new tenant/onboarding work is required.
   `https://app.sidebadger.me/api/oauth/authorize` and
   `https://app.sidebadger.me/api/oauth/token`. Bump the package version when
   changing its source and inspect the regenerated archive.
+- [ ] Refresh the package after the landed read increment: bump the version,
+  update supported listing/prompts/review cases, rebuild with the current shared
+  skill and inspect ZIP/source parity. The completed 0.2.1 build above predates
+  `get_group`, `get_expense` and `list_group_settlements`.
+- [ ] Coordinate deployment of the implemented shared tools and verify the
+  actual hosted inventory before testing the refreshed package in ChatGPT.
 - [ ] Check Side Badger's name, icons, ordinary entry prompts, advertised
   capabilities and website/support/privacy/terms links against actual behavior.
   Confirm the publisher identity in the intended OpenAI organization rather

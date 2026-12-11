@@ -51,7 +51,8 @@ review cases have not run against a saved public submission; the private staging
 and production web rehearsals below are separate evidence.
 
 The shared release passed staging and production checks. The current package is
-0.2.3, aligning its publisher with the existing verified Pomocorp identity.
+0.2.4, including the verified hosted production walkthrough and the existing
+verified Pomocorp publishing identity.
 The private staging web rehearsal is complete: installation/OAuth, thirteen-tool
 discovery, visible skill activation, reads/search, receipt creation with an
 attachment, a recorded settlement, exact write replays and negative cases were
@@ -63,7 +64,9 @@ the existing review fixtures, including one receipt expense and one sample
 settlement, with no duplicates after exact replays. Thirteen production tools
 and visible shared-skill activation were verified. The eventual saved public
 package still needs its own checks. The production walkthrough has now been
-recorded and cut to 3:28; export review and hosting are in progress.
+recorded and cut to 3:28; export review and hosting checks have passed. The rebuilt
+0.2.4 ZIP includes its real URL. Public portal setup is blocked by unavailable
+Computer/browser access.
 Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
@@ -160,7 +163,7 @@ declarations and release authorization before publication.
   writes and balances in the app. Do not reseed merely to restart this task.
   Production fixtures were rechecked and reused in the private development
   rehearsal below; saved public-version cases and secure portal details remain.
-- [ ] Record and host the real reviewer walkthrough; retain the source recording
+- [x] Record and host the real reviewer walkthrough; retain the source recording
   and verify exported playback. Add its verified URL and accurate release notes
   to package source using the shared metadata validation. Recording settlements
   records payments already made; the integration does not move money.
@@ -464,8 +467,8 @@ export. See details on the replay approval showed a prose explanation, not raw
 arguments. Processed receipt bytes were not downloaded or compared. No automated
 test runner, full suite or site build ran for these client checks.
 
-Next: finish export review and host the production walkthrough, add its verified URL and rebuild,
-then complete the saved public draft, scans and case checks. Native desktop/phone,
+Next: restore Computer/browser access and complete the saved public draft, scans
+and case checks with the prepared 0.2.4 ZIP. Native desktop/phone,
 token refresh/revocation and final public-package acceptance remain open. No public
 draft, submission or publication was created.
 
@@ -489,8 +492,8 @@ recorded in `docs/chatgpt-plugin.md`; exact cut ranges are in ignored
 `tmp/chatgpt-submission/video/edit-decisions.json`. Full-size frame inspection,
 QuickTime playback/seeking and independent review passed for the corrected cut.
 The H.264 1920 × 1184 MP4 is 10,221,513 bytes and is included under
-`public/downloads/` for the normal site deployment. Public hosting must be verified
-before adding the demo URL to the submission package. This is not fresh OAuth, exact
+`public/downloads/` for the normal site deployment. Public hosting was verified
+and the URL added to 0.2.4 as recorded below. This is not fresh OAuth, exact
 replay, desktop/phone or saved public-package video evidence.
 
 Local hosting checks: `npm run build` passed (1,249 pages), and the built
@@ -498,6 +501,38 @@ Local hosting checks: `npm run build` passed (1,249 pages), and the built
 SHA-256. `git diff --check` passed. No new automated tests were added for this
 static asset; Jenkins runs the full existing verification chain serially through
 the estate lock before deployment.
+
+### Hosted walkthrough and final package, 11 December 2026
+
+Jenkins Verify #18 and Deploy #15 passed for
+`6a0cd2c9244bf2fb6077116735781638933d17d8`: all three browser shards passed 918
+tests each, unit tests passed 1,266 and integration tests passed 187; compilation
+and static checks also passed. The public video URL returns HTTP 200,
+`video/mp4`, 10,221,513 bytes, and the downloaded file matches the reviewed
+SHA-256 `b97a8817bbd14b53cb0d7734d1461681d16f6aba60dba92b16cfc4c936a8f1db`.
+The 0–1023 byte request returned HTTP 206, the correct Content-Range and 1,024
+bytes. Local QuickTime playback was checked earlier; direct public-URL Safari
+playback remains unverified because Computer access is unavailable.
+
+Package 0.2.4 adds that verified URL to `review.demo_recording_url` and accurate
+release notes. The canonical shared builder passed: four entries, 43,669 bytes,
+SHA-256 `314bc895742bcc0a6e745e5333928f38b8f2a09ede7ede0b99fd51fcfdedba86`.
+ZIP integrity, exact manifest/icon/shared-skill source parity, no App binding,
+five positive/three negative cases, Pomocorp identity, production OAuth and
+explicit all-country targeting passed. The shared skill is unchanged from the
+rehearsed package; the live production version remains `622ca9cd04ae`.
+The upload artifact is `tmp/chatgpt-submission/sidebadger-0.2.4.zip`.
+Independent review found no substantive issues in the manifest, archive parity,
+hosted evidence or guide/task claims. `git diff --check` passed. The reviewer ran
+no tests or UI actions. No site build or application suite was rerun for this
+metadata-only refresh; the shared builder and explicit archive checks passed.
+
+Portal blocker: `Sky Computer Use native pipe startup failed`, followed by native
+app discovery timeout and `The browser access host is unavailable`. No public
+draft, review submission or publication was created. Restore Computer access,
+verify public-URL playback, then upload this ZIP in the existing company account,
+check saved metadata/connection, complete scans and exact-version cases, and
+have the owner complete the final legal declarations.
 
 ### Earlier 0.2.1 package
 

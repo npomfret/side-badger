@@ -36,11 +36,11 @@ with the production OAuth settings in this package.
   `public/images/icons/icon-512.png` (512 by 512 pixels). If branding changes,
   update the package copy too.
 
-The current package source is version 0.2.3. Its archive is
-`tmp/chatgpt-submission/sidebadger-0.2.3.zip`. Its root
+The current package source is version 0.2.4. Its archive is
+`tmp/chatgpt-submission/sidebadger-0.2.4.zip`. Its root
 contains `plugin.json`, `mcp.json`, `skills/manage-shared-expenses/SKILL.md` and
 `assets/icon.png`; neither this guide nor the package README is included. Version
-0.2.3 identifies this package, not an application release.
+0.2.4 identifies this package, not an application release.
 
 The ZIP contains listing metadata, connection settings, the shared skill and the
 icon. The thirteen implemented tools and their schemas are served by the MCP
@@ -51,7 +51,7 @@ and other client acceptance remain open. No credentials, tokens or
 reviewer login details are
 included. The public listing has not yet been submitted or published.
 
-To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.3.zip`
+To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.4.zip`
 in the shared bill-splitter repository. The packager validates the manifests,
 listing limits, review-case counts and icon, adds the shared skill, and checks the
 ZIP against its sources. It only writes under that repository's `tmp/`, so copy the
@@ -74,6 +74,16 @@ not committed. Changes to the source files do not update the ZIP automatically.
 | Authentication | OAuth with CIMD and explicit authorization/token URLs |
 
 ## Package update, 11 December 2026
+
+Version 0.2.4 adds the verified production walkthrough URL and release notes
+describing its actual coverage and editing. The canonical shared builder produced
+four entries, 43,669 bytes, SHA-256
+`314bc895742bcc0a6e745e5333928f38b8f2a09ede7ede0b99fd51fcfdedba86`.
+Archive integrity, exact inventory and byte parity with both manifests, the icon
+and canonical shared skill passed. The five positive/three negative cases,
+Pomocorp identity, production OAuth and explicit all-country targeting remain
+unchanged. The shared skill still matches the rehearsed 0.2.3 package; live
+production still reports `622ca9cd04ae`.
 
 Version 0.2.3 aligns `author.name` and `developerName` with the existing verified
 Pomocorp publisher. Product branding, support, production OAuth settings and
@@ -105,7 +115,7 @@ The read tools declare boolean read-only, destructive and open-world annotations
 the upload and two record-creation tools declare their mutations. This is a
 source inspection, not a hosted-tool scan. The five positive cases below cover
 this inventory. All eight production review cases remain **Not run** for public
-version 0.2.3; the private staging and production web rehearsals below are
+version 0.2.4; the private staging and production web rehearsals below are
 separate evidence.
 
 Version 0.2.1 supplied explicit OAuth authorization/token URLs, as required by
@@ -115,7 +125,7 @@ notes. Live production discovery returned the matching endpoints:
 `https://app.sidebadger.me/api/oauth/token`. The publisher selected all available
 countries on 11 December 2026: `publication.countries` is explicitly `[]`, which
 removes country restrictions. Verify that targeting in the saved portal draft.
-A demo URL remains absent pending a real, reviewer-accessible recording.
+Version 0.2.4 includes the verified recording URL described below.
 
 The live privacy text and the rendered `/privacy/` page were rechecked on
 11 December 2026. Section 2.3 describes incoming integration data; section 4.5
@@ -271,8 +281,27 @@ issues. QuickTime playback and seeking work; its inspector reports H.264,
 1920 × 1184. The final export is 10,221,513 bytes, SHA-256
 `b97a8817bbd14b53cb0d7734d1461681d16f6aba60dba92b16cfc4c936a8f1db`.
 It is included as `public/downloads/sidebadger-chatgpt-demo-2026-12-11.mp4`
-for normal static-site deployment. Public hosting verification is pending; no
-verified demo URL is in the package yet.
+for normal static-site deployment. Jenkins
+[Verify #18](https://tc.snowmonkey.co.uk/jenkins/job/side-badger/job/verify/18/)
+and [Deploy #15](https://tc.snowmonkey.co.uk/jenkins/job/side-badger/job/deploy/15/)
+passed for `6a0cd2c9244bf2fb6077116735781638933d17d8`. All three browser shards
+passed 918 tests each, unit tests passed 1,266 and integration tests passed 187;
+compilation and static checks also passed.
+
+The [public MP4](https://sidebadger.me/downloads/sidebadger-chatgpt-demo-2026-12-11.mp4)
+returns HTTP 200 with `video/mp4` and the exact size above. An anonymous full
+download matches the reviewed file's SHA-256. A 0–1023 byte request returns 206
+with the correct `Content-Range` and 1,024 bytes. This verifies public access,
+content identity and byte ranges; direct playback of the public URL in Safari
+has not been checked. Version 0.2.4 includes this actual URL in
+`review.demo_recording_url`.
+
+Public portal setup is currently blocked by unavailable Computer access: native
+app discovery timed out and the browser access host is unavailable. No 0.2.4
+public draft has been uploaded or submitted. Resume in the existing company
+publishing account when Computer access returns; verify saved metadata,
+production connection, scans and exact-version cases before the owner's legal
+attestations and submission.
 
 The October staging checks covered reads and expense preparation, with an
 owner-reported saved expense. The December web rehearsal above adds observed

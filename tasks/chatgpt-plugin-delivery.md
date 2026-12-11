@@ -48,6 +48,45 @@ next package release. Preserve others' changes and commit/push only the owned
 task/guide edits to this repository's main. Side Badger is the only real tenant;
 no new tenant/onboarding work is required.
 
+#### Tenant readiness audit, 11 December 2026
+
+- **Branding and assets:** No source mismatch found. `plugin.json` uses Side
+  Badger for the display and developer names and the confirmed support address.
+  Both icon references point to `assets/icon.png`; it and
+  `public/images/icons/icon-512.png` are 512 × 512 and have SHA-256
+  `db931b161cf36dc5c472e6f6b0482a63228b35078c7275783865accd3fbec9fa`.
+  The 0.2.1 ZIP's manifest, MCP settings, icon and shared skill bytes match
+  their current sources. Manifest identity is not verified publisher identity:
+  the publisher must verify the intended OpenAI organization in the dashboard.
+- **Copy and prompts:** No source-level mismatch found against the shared
+  `integrations/skills/manage-shared-expenses/SKILL.md` for the advertised
+  baseline, receipt formats, confirmation and recorded payments. This is not
+  evidence that the deployed tools or installed clients successfully perform
+  those flows. For the next package release, reconcile the listing, three entry
+  prompts and five positive/three negative review cases with the deployed tool
+  inventory and observed client behavior before changing capability claims.
+- **MCP and OAuth:** No configuration mismatch found in public discovery.
+  `mcp.json` names `https://app.sidebadger.me/api/mcp`; GET on that endpoint
+  returned 405, while `/.well-known/oauth-protected-resource/api/mcp` returned
+  200 and named that resource and `https://app.sidebadger.me` authorization
+  server. `/.well-known/oauth-authorization-server` returned 200, matching the
+  manifest's `/api/oauth/authorize` and `/api/oauth/token` endpoints and
+  reporting CIMD support. These probes do not establish authenticated linking,
+  deployed tool inventory, or installed-client behavior.
+- **Website and legal:** The manifest's homepage, `/support/`, `/privacy/` and
+  `/terms/` each returned HTTP 200. `/support/index.md` displays
+  `support@sidebadger.me`; delivery to that address was not tested. The live
+  app policy text endpoints for privacy and terms also returned 200; the site
+  loads their content in the browser. The privacy text describes providers and
+  receipt processing but does not name ChatGPT or OpenAI. Reachability does not
+  establish privacy-content adequacy for connected ChatGPT use. Before release,
+  the policy owner should assess disclosures for the actual integration and
+  update the app-owned policy if needed; verify the rendered policy afterwards.
+- **Verification boundaries:** Read-only HTTP, source and archive inspection;
+  no tests, builds, credentials, account changes, fixtures or dashboard access.
+  Publisher verification, policy adequacy and installed-client acceptance
+  remain open. No package source, version or capability claim was changed.
+
 ### Delivery checklist
 
 - [x] Refresh the existing tenant package using the shared builder. Current

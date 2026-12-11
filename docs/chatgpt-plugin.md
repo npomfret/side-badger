@@ -104,9 +104,10 @@ This draft is **not ready for public submission**:
 4. The owner must select the OpenAI organization/project, verify publishing
    identity, complete the domain challenge and connect the production MCP. The
    domain challenge value must come from that draft's dashboard.
-5. Provision a dedicated reviewer account and representative sample data, run
-   the cases below, and supply a reviewer-accessible walkthrough video. Enter
-   credentials and reviewer instructions only in the secure dashboard form.
+5. Recheck the existing reviewer account and fixtures seeded on 8 November, run
+   the cases below, and supply a reviewer-accessible walkthrough video. Do not
+   reseed merely to restart the task. Enter credentials and reviewer instructions
+   only in the secure dashboard form.
 
 Live HTTP evidence is saved in `tmp/chatgpt-submission/` (uncommitted). Local
 archive checks do not replace OpenAI schema validation, tool scans or review.

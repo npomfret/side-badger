@@ -62,8 +62,8 @@ dedicated review account. Its web rehearsal exercised the same workflows against
 the existing review fixtures, including one receipt expense and one sample
 settlement, with no duplicates after exact replays. Thirteen production tools
 and visible shared-skill activation were verified. The eventual saved public
-package still needs its own checks. Record the production connection for the
-final demo, using the prepared clean Safari window.
+package still needs its own checks. The production walkthrough has now been
+recorded and cut to 3:28; export review and hosting are in progress.
 Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
@@ -464,10 +464,40 @@ export. See details on the replay approval showed a prose explanation, not raw
 arguments. Processed receipt bytes were not downloaded or compared. No automated
 test runner, full suite or site build ran for these client checks.
 
-Next: record and host the production walkthrough, add its verified URL and rebuild,
+Next: finish export review and host the production walkthrough, add its verified URL and rebuild,
 then complete the saved public draft, scans and case checks. Native desktop/phone,
 token refresh/revocation and final public-package acceptance remain open. No public
 draft, submission or publication was created.
+
+### Production demo recording and edit, 11 December 2026
+
+The demo chat is https://chatgpt.com/c/6b1c424a-b624-83eb-b0ad-1e9fc3f05d73,
+using the private production App-backed 1.0.1 connection. It exercises the
+read/search/context and receipt/payment confirmation flows plus clarification and
+refusal cases; app readback confirms the saved results. It intentionally added
+one GBP 200.25 receipt expense and one GBP 2.00 sample completed-payment record.
+The current review fixture now contains ten expenses and three settlements, with
+GBP 314.24 / EUR 105.50 owed to the owner. The earlier preflight counts above
+remain historical evidence. No money moved and no fixtures were reseeded.
+
+The 14:41 source recording remains unchanged on the operator's Desktop. The
+existing ffs.guru AVFoundation media helper produced a 3:28 chronological cut,
+removing pauses, off-task switches, the file picker, loading and trailing idle.
+A 20-source-pixel left crop removes the neighbouring-window strip observed in
+playback. Source hash, chat/record IDs, fixture totals and evidence limits are
+recorded in `docs/chatgpt-plugin.md`; exact cut ranges are in ignored
+`tmp/chatgpt-submission/video/edit-decisions.json`. Full-size frame inspection,
+QuickTime playback/seeking and independent review passed for the corrected cut.
+The H.264 1920 × 1184 MP4 is 10,221,513 bytes and is included under
+`public/downloads/` for the normal site deployment. Public hosting must be verified
+before adding the demo URL to the submission package. This is not fresh OAuth, exact
+replay, desktop/phone or saved public-package video evidence.
+
+Local hosting checks: `npm run build` passed (1,249 pages), and the built
+`dist/downloads/sidebadger-chatgpt-demo-2026-12-11.mp4` matches the source MP4's
+SHA-256. `git diff --check` passed. No new automated tests were added for this
+static asset; Jenkins runs the full existing verification chain serially through
+the estate lock before deployment.
 
 ### Earlier 0.2.1 package
 

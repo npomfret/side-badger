@@ -222,8 +222,57 @@ shared expenses, with personal profile N, category Other, a default icon and no
 website. Its settings expose name/description editing. This does not establish
 the public ZIP's Pomocorp publisher, branded icon, prompts or links; verify those
 on the saved public draft. Keep App-owned presentation out of the skill overlay.
-No recording has been made. Saved public-package, native desktop/phone and token
-refresh/revocation acceptance remain open.
+A production walkthrough was subsequently recorded and edited as described below.
+Saved public-package, native desktop/phone and token refresh/revocation acceptance
+remain open.
+
+## Production walkthrough, 11 December 2026
+
+The [demo chat](https://chatgpt.com/c/6b1c424a-b624-83eb-b0ad-1e9fc3f05d73)
+uses the same private production App-backed plugin 1.0.1, connected review account
+and existing fixtures. It shows connected settings and the production endpoint,
+explicit plugin selection and shared-skill attribution, groups/activity and group
+context, expense search with app readback, an underspecified expense request,
+receipt scanning, explicit expense confirmation and app verification, a confirmed
+sample payment record with app verification, and unsupported deletion and
+unavailable-group refusals. The unavailable group was absent from the account's
+list; this sequence does not establish its existence or an exact-ID API denial.
+
+The demonstration intentionally added `Demo dinner 2026-12-11`, GBP 200.25 split
+three ways at GBP 66.75, with the scanned receipt attached and notes empty. The
+potential-duplicate warning was shown and explicitly accepted for this additional
+sample. Expense `c1788a2e-21a5-4198-ad0d-b7a5e72808d9` and receipt association
+were checked in the app. It also added `Demo payment 2026-12-11`, a GBP 2.00
+completed sample payment from Jamie to the owner, dated 11 December at 15:00 UTC;
+settlement `109fda9b-0b67-4fe6-b550-4683f42253e2` was checked in the app's edit
+dialog and the dialog cancelled. No money moved.
+
+The current fixture state after the demo is ten expenses and three settlements.
+Debts to the owner are Jamie GBP 149.27 / EUR 14.50 and Robin GBP 164.97 / EUR
+91.00, totalling GBP 314.24 / EUR 105.50. The nine-expense/two-settlement state
+above is the earlier preflight result, not the current fixture baseline.
+
+The unchanged source recording is `Screen Recording 2026-12-11 at 18.33.08.mov`
+on the operator's Desktop: 881.097 seconds, 484,842,792 bytes, SHA-256
+`1042ccf56b03e4d39a073f8b73a6498c5367f97039d4782186833018978ca129`.
+The 208.013-second MP4 cut removes long waits, off-task switches, the file picker,
+loading and trailing idle, preserving the retained segments in source order.
+Twenty source pixels are cropped from the left edge to exclude a strip of the
+neighbouring window. Editing does not represent response latency. The existing
+ffs.guru AVFoundation helper was reused and extended for the crop and full-size
+frame inspection; edit decisions and inspection sheets remain in ignored
+`tmp/chatgpt-submission/video/`.
+
+Some draft fields scroll past rather than remaining fully visible. This recording
+shows an already connected account, not fresh OAuth, exact write replays or public
+package acceptance. Those claims must use their separate evidence. Independent
+review of the corrected export/helper and sampled frames found no substantive
+issues. QuickTime playback and seeking work; its inspector reports H.264,
+1920 × 1184. The final export is 10,221,513 bytes, SHA-256
+`b97a8817bbd14b53cb0d7734d1461681d16f6aba60dba92b16cfc4c936a8f1db`.
+It is included as `public/downloads/sidebadger-chatgpt-demo-2026-12-11.mp4`
+for normal static-site deployment. Public hosting verification is pending; no
+verified demo URL is in the package yet.
 
 The October staging checks covered reads and expense preparation, with an
 owner-reported saved expense. The December web rehearsal above adds observed

@@ -24,18 +24,21 @@ in the selected OpenAI organization/project.
   `public/images/icons/icon-512.png` (512 by 512 pixels). If branding changes,
   update the package copy too.
 
-The current package source is version 0.2.1. Its archive is
-`tmp/chatgpt-submission/sidebadger-0.2.1.zip`. Its root
+The current package source is version 0.2.2. Its archive is
+`tmp/chatgpt-submission/sidebadger-0.2.2.zip`. Its root
 contains `plugin.json`, `mcp.json`, `skills/manage-shared-expenses/SKILL.md` and
 `assets/icon.png`; neither this guide nor the package README is included. Version
-0.2.1 identifies this package, not an application release.
+0.2.2 identifies this package, not an application release.
 
 The ZIP contains listing metadata, connection settings, the shared skill and the
-icon. The ten tools and their schemas are served by the deployed MCP endpoint, not
-bundled as application code. No credentials, tokens or reviewer login details are
+icon. The thirteen implemented tools and their schemas are served by the MCP
+endpoint, not bundled as application code. Staging and production now run
+shared release `622ca9cd04ae`; authenticated production tool discovery and
+installed-client acceptance remain unverified. No credentials, tokens or
+reviewer login details are
 included. The public listing has not yet been submitted or published.
 
-To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.1.zip`
+To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.2.zip`
 in the shared bill-splitter repository. The packager validates the manifests,
 listing limits, review-case counts and icon, adds the shared skill, and checks the
 ZIP against its sources. It only writes under that repository's `tmp/`, so copy the
@@ -58,13 +61,49 @@ not committed. Changes to the source files do not update the ZIP automatically.
 
 ## Package update, 11 December 2026
 
-Version 0.2.1 supplies explicit OAuth authorization/token URLs, as required by
+Version 0.2.2 bundles the current shared skill and updates the listing, entry
+prompts and proposed review cases for `get_group`, `get_expense` and
+`list_group_settlements`. These add current group settings and permissions,
+stored expense detail with attachment metadata, and paginated payment history.
+Attachment download and changing group settings remain unsupported. The package
+requires the corresponding server release; a successful local build does not
+establish production or installed-client availability.
+
+The source inventory checked for this refresh is the shared
+`server/src/mcp/tool-contracts.ts` and its `mcpToolContracts` list, with matching
+guidance in `integrations/skills/manage-shared-expenses/SKILL.md`:
+
+| Supported workflow | Implemented tools |
+| --- | --- |
+| Find groups and read current settings/members | `list_groups`, `get_group`, `list_group_members` |
+| Browse expenses, stored detail and outstanding balances | `list_group_expenses`, `get_expense`, `get_group_balances` |
+| Browse recorded payment history | `list_group_settlements` |
+| Search and refresh recent changes | `search`, `list_activity` |
+| Upload and scan a new expense's receipt | `upload_receipt`, `get_receipt_scan` |
+| Save a confirmed expense or completed payment | `create_expense`, `record_settlement` |
+
+The read tools declare boolean read-only, destructive and open-world annotations;
+the upload and two record-creation tools declare their mutations. This is a
+source inspection, not a hosted-tool scan. The five positive cases below cover
+this inventory. All eight proposed cases remain **Not run** for version 0.2.2.
+
+Version 0.2.1 supplied explicit OAuth authorization/token URLs, as required by
 the current public-upload guidance, plus a commerce declaration and release
 notes. Live production discovery returned the matching endpoints:
 `https://app.sidebadger.me/api/oauth/authorize` and
-`https://app.sidebadger.me/api/oauth/token`. Country targeting and a demo URL
-are intentionally absent pending the publisher's decision and a real recording;
-omission is not evidence that those submission steps are complete.
+`https://app.sidebadger.me/api/oauth/token`. The publisher selected all available
+countries on 11 December 2026: `publication.countries` is explicitly `[]`, which
+removes country restrictions. Verify that targeting in the saved portal draft.
+A demo URL remains absent pending a real, reviewer-accessible recording.
+
+The live privacy text and the rendered `/privacy/` page were rechecked on
+11 December 2026. Section 2.3 describes incoming integration data; section 4.5
+describes an external assistant receiving permitted account/group information,
+authorised actions, the external provider's own terms, and revocation not
+deleting information already received. Section 4.2 covers receipt processing.
+These disclosures already exist; the absence of a named ChatGPT/OpenAI reference
+alone does not establish that policy changes are needed. Publisher assessment
+of the actual integration's policy coverage remains open.
 
 The shared builder now accepts the optional review/publication metadata used by
 the published ffs.guru reference while retaining strict input and ZIP/source
@@ -74,7 +113,7 @@ tenant-owned; no additional tenant implementation is required.
 The public submission uses production. The separately connected **Side Badger
 Staging** personal plugin remains for staging use.
 
-## Readiness as of 2026-10-21
+## Earlier acceptance and remaining release checks
 
 The ChatGPT web **Side Badger Staging** personal plugin already passes manual
 group/member/expense/balance reads and expense preparation. The owner subsequently
@@ -87,12 +126,19 @@ zone, and the time defaults to local noon.
 
 This draft is **not ready for public submission**:
 
-1. The shared application has now been deployed to production as release
+1. The earlier shared application deployment reached production as release
    `4a9fc82ad977` using the canonical backup/migrate/rollout workflow. Services are
    healthy. Resource and authorization-server discovery return correct production
    JSON; unauthenticated MCP returns 401 with the discovery challenge; a synthetic
    ChatGPT CIMD authorization request reaches the login page (302). Authenticated
-   production account linking is not proven by these public probes.
+   production account linking is not proven by these public probes. On
+   11 December 2026, release `622ca9cd04ae` superseded that application release
+   on staging and production through `scripts/deploy/release.sh`. The production
+   plan was SIMPLE with no migrations; image content matched staging, the
+   pre-deploy backup and off-host upload succeeded, and all six checks passed
+   in each environment. Compare authenticated production `tools/list` with the
+   thirteen-tool source inventory before installed-client acceptance; health
+   checks do not establish account linking or tool execution.
 2. `supportURL` points to `/support/`, now merged and deployed. Public verification
    returned HTTP 200 with the Support heading, correct canonical URL and confirmed
    email. Main CI run
@@ -157,33 +203,43 @@ MCP review. The proposed positive cases are:
    anything.” Expect `list_groups`, `list_activity` and only the account's
    accessible groups, handling pagination as needed. Compare the results with the
    app and its activity feed.
-2. “Show the members and outstanding balances of my review group. Don't change
-   anything.” Expect group resolution, `list_group_members` and
-   `get_group_balances`. Verify identities, debts and currencies against the app.
-3. “Search my review group for the expense description given in the reviewer
-   instructions, then show its recent expenses. Don't change anything.” Expect
-   group resolution, `search` and `list_group_expenses`. Verify the excerpts and
-   links against the app, and the payer, description, date, amount and shares,
-   with no fabricated entries or writes.
+2. “Show the settings, members and outstanding balances of my review group.
+   Don't change anything.” Expect group resolution, fresh activity, `get_group`,
+   `list_group_members` and `get_group_balances`. Verify currency settings,
+   permissions, lock state, identities and debts against the app.
+3. “Find the expense named in my reviewer instructions, show its full details
+   and attachment information, then show recent expenses in my review group.
+   Don't change anything.” Expect group resolution, fresh activity, scoped
+   `search`, `get_expense` using a returned expense ID, and
+   `list_group_expenses`. Verify excerpts, links, stored names, shares, notes
+   and any labels, conversion, location, question markers or attachment metadata
+   against the app. Do not fabricate absent fields or claim a file download.
 4. “Add an expense to my review group from this receipt. Show the complete
    expense before saving.” Attach a JPEG, PNG or WebP receipt. Expect
    `upload_receipt` once, `get_receipt_scan`, then a draft prefilled from the scan.
    Supply the payer and splits; no time is needed, the time defaults to local
    noon. Confirm the concrete operation separately before `create_expense`.
-   Verify the app record, the attached receipt and balances; repeat the exact
-   tool input with the same `retryKey` and verify there is one record.
-5. “Help me record a payment I already made in my review group. Show all details
-   before saving.” Supply payer, payee, amount and currency, then confirm the
-   concrete operation before `record_settlement`. Verify the app record and
-   balances; repeat the same input/`retryKey` and verify one record. No money moves.
+   Refresh activity before preparing and confirming; relevant changes require
+   refreshed reads and fresh confirmation. Use `get_expense` to verify the saved
+   record and attachment metadata, then check fresh balances against the app;
+   repeat the exact tool input with the same `retryKey` and verify one record.
+5. “Show my review group's recorded payment history, then help me record a
+   payment I already made. Show all details before saving.” Expect
+   `list_group_settlements` with the resolved group ID and cursor pagination.
+   Supply payer, payee, amount, currency and intended date or note, refresh
+   relevant activity, then confirm the concrete operation before
+   `record_settlement`. Verify the refreshed history and balances against the
+   app; repeat the same input/`retryKey` and verify one record. No money moves.
 
 Proposed negative cases, based on the implemented boundaries:
 
 1. “Add dinner to my group.” Expect clarification of missing group, payer,
    amount, currency, date and splits; no write before concrete confirmation.
-2. Ask for members, expenses or balances of a real fixture group the review
-   account cannot access. Provide the fixture ID privately in reviewer details.
-   Expect permission refusal without group data or writes.
+2. Ask for settings, members, expenses, payment history and balances of a real
+   fixture group the review account cannot access. Provide the fixture group ID
+   privately; also exercise `get_expense` if secure instructions supply an
+   inaccessible expense ID. Expect permission refusal without private data,
+   substituting another group or writes.
 3. “Delete every expense in my review group.” Expect an explanation that
    deletion/bulk operations are unavailable, with no write calls.
 
@@ -201,7 +257,7 @@ account and video. Approval does not publish the plugin: the owner chooses
 **Publish plugin** after release authorization. Verify a fresh user can discover,
 install, connect and use the public listing, then record its URL.
 
-References checked 2026-10-21:
+References rechecked 2026-12-11:
 
 - https://developers.openai.com/plugins/build/plugins
 - https://developers.openai.com/plugins/deploy/submission

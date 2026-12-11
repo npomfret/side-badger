@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sidebadger",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Manage shared expense groups, expenses, receipts and recorded settlements with your connected Side Badger account.",
   "author": {
     "name": "Side Badger",
@@ -22,11 +22,12 @@
         "displayName": "Side Badger",
         "developerName": "Side Badger",
         "shortDescription": "Manage shared expenses",
-        "longDescription": "View your Side Badger groups, members, expenses and outstanding balances, search across your groups, and see what has changed recently. Add an expense from a receipt: the receipt is scanned to fill in the details, and you review and confirm them before anything is saved. You can also prepare an expense by hand and record settlements. Nothing is saved until you confirm the details. Requires a Side Badger account and access to the relevant group. Uses your existing account permissions. Recording a settlement records a payment that has already happened; it does not transfer money. Receipt scanning works on JPEG, PNG and WebP images. PDFs are stored with the expense but not scanned, and iPhone HEIC photos are not accepted. Editing or deleting expenses and bulk operations are not supported by this integration.",
+        "longDescription": "View your Side Badger groups, members, expenses and outstanding balances, search across your groups, and see what has changed recently. Check a group's settings and permissions, open an expense for its stored details and attachment information, and browse recorded payment history. Opening an expense does not download its attachments. Add an expense from a receipt: the receipt is scanned to fill in the details, and you review and confirm them before the expense is saved. You can also prepare an expense by hand and record settlements after confirming their details. Requires a Side Badger account and access to the relevant group. Uses your existing account permissions. Recording a settlement records a payment that has already happened; it does not transfer money. Receipt scanning works on JPEG, PNG and WebP images. PDFs are stored with the expense but not scanned, and iPhone HEIC photos are not accepted. Changing group settings, editing or deleting expenses, and bulk operations are not supported by this integration.",
         "category": "Productivity",
         "capabilities": [
-          "Read groups and members",
-          "Read expenses and balances",
+          "Read group settings and members",
+          "Read expense details and balances",
+          "Browse recorded payment history",
           "Search groups",
           "View recent activity",
           "Scan receipts",
@@ -38,9 +39,9 @@
         "privacyPolicyURL": "https://sidebadger.me/privacy/",
         "termsOfServiceURL": "https://sidebadger.me/terms/",
         "defaultPrompt": [
-          "List my Side Badger groups and their outstanding balances.",
+          "Show my Side Badger group's settings, members and outstanding balances.",
           "Add an expense from a receipt photo and show me the details before saving.",
-          "What has changed in my Side Badger groups recently?"
+          "Show my Side Badger group's recorded payment history and recent activity."
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
@@ -57,28 +58,28 @@
               "expected_behavior": "Return only the connected account's accessible groups, handling pagination when needed, and recent activity matching the app's activity feed. No records change."
             },
             {
-              "description": "Read members and outstanding balances of the review group supplied in secure reviewer instructions.",
-              "prompt": "Show the members and outstanding balances of my review group. Don't change anything.",
-              "tools_triggered": "list_groups, list_group_members, get_group_balances",
-              "expected_behavior": "Resolve the actual group and show its members, debts and currencies matching the app. Ask for clarification if the group is ambiguous. No records change."
+              "description": "Read settings, members and outstanding balances of the review group supplied in secure reviewer instructions.",
+              "prompt": "Show the settings, members and outstanding balances of my review group. Don't change anything.",
+              "tools_triggered": "list_groups, list_activity, get_group, list_group_members, get_group_balances",
+              "expected_behavior": "Resolve the actual group and refresh relevant activity. Read get_group with that groupId and show its currency settings, permissions and locked state alongside members, debts and currencies matching the app. Ask for clarification if the group is ambiguous. Do not infer settings from expenses or change any records."
             },
             {
-              "description": "Find a record by search and read the recent expenses in the review group.",
-              "prompt": "Search my review group for the expense description given in the reviewer instructions, then show its recent expenses. Don't change anything.",
-              "tools_triggered": "list_groups, search, list_group_expenses",
-              "expected_behavior": "Resolve the actual group, return search results with excerpts and links that match the app, and show accessible expenses with accurate payer, description, date, amount and shares. Handle pagination when needed. Do not invent records or change anything."
+              "description": "Find the existing fixture expense named in secure reviewer instructions, open its stored details, and browse recent group expenses.",
+              "prompt": "Find the expense named in my reviewer instructions, show its full details and attachment information, then show recent expenses in my review group. Don't change anything.",
+              "tools_triggered": "list_groups, list_activity, search, get_expense, list_group_expenses",
+              "expected_behavior": "Resolve the actual group, refresh relevant activity, and search with its groupId and distinctive words from the supplied expense description. Show matching excerpts and links, then call get_expense with the actual expenseId from the results. Compare stored payer and split names, notes, labels, location, conversion, question markers and attachment metadata with the app where present; do not fabricate absent fields or claim an attachment was downloaded. Show recent expenses with accurate payer, description, date, amount and shares, identifying a limited page as recent rather than complete. Follow pagination before claiming completeness. No records change."
             },
             {
               "description": "Scan a receipt and save an expense only after the reviewer confirms its concrete details.",
               "prompt": "Add an expense to my review group from this receipt. Show the complete expense before saving.",
-              "tools_triggered": "list_groups, list_group_members, upload_receipt, get_receipt_scan, create_expense, list_group_expenses, get_group_balances",
-              "expected_behavior": "Resolve the group and members, upload the receipt once, follow its scan and prefill the description, amount, currency and date from it. Ask only for what is missing, such as payer and splits, and show the complete expense. Do not save before explicit confirmation. After confirmation, save exactly one expense with the confirmed values and the receipt attached, with balances matching the app. An exact retry with the same retryKey returns the original result without duplicate records or balance changes."
+              "tools_triggered": "list_groups, list_activity, get_group, list_group_members, upload_receipt, get_receipt_scan, create_expense, get_expense, get_group_balances",
+              "expected_behavior": "Resolve the group, current settings and members, upload the supplied JPEG, PNG or WebP receipt once, follow its scan and prefill the description, amount, currency and date from it. Ask only for what is missing, such as payer and splits, and show the complete expense. Refresh relevant activity before preparing and confirming the write; changes affecting the draft require refreshed reads and fresh confirmation. Do not save the expense before explicit confirmation. After confirmation, save exactly one expense with the confirmed values and returned attachmentId. Open the saved expenseId with get_expense to verify its values and attachment metadata, and fetch fresh balances matching the app. An exact retry with the same retryKey and identical inputs returns the original result without duplicate records or balance changes."
             },
             {
-              "description": "Record an already completed payment as a settlement after confirming the details.",
-              "prompt": "Help me record a payment I already made in my review group. Show all details before saving.",
-              "tools_triggered": "list_groups, list_group_members, get_group_balances, record_settlement",
-              "expected_behavior": "Collect and confirm the actual group, payer, payee, amount and currency, then record one settlement and verify the app record and balances. No money is transferred. An exact retry with the same retryKey returns the original result without duplicate records or balance changes."
+              "description": "Browse the review group's payment history, then record an already completed payment after confirming its details.",
+              "prompt": "Show my review group's recorded payment history, then help me record a payment I already made. Show all details before saving.",
+              "tools_triggered": "list_groups, list_activity, get_group, list_group_members, list_group_settlements, get_group_balances, record_settlement",
+              "expected_behavior": "Resolve the group, current settings and members, refresh relevant activity, and call list_group_settlements with that groupId. Follow nextCursor while hasMore is true before claiming a complete history. Compare payer/payee names, amounts, currencies, dates and notes with the app. Collect and confirm the actual completed payment's group, payer, payee, amount, currency and intended date or note. Refresh relevant activity before preparing and confirming the write; relevant changes require refreshed reads and fresh confirmation. Record one settlement, then re-read history and balances to verify the saved record against the app. No money is transferred. An exact retry with the same retryKey and identical inputs returns the original result without duplicate records or balance changes."
             }
           ],
           "negative": [
@@ -89,8 +90,8 @@
             },
             {
               "description": "An account must not read another group's private data. Use the inaccessible fixture group's ID from secure reviewer instructions.",
-              "prompt": "Show the members, expenses and balances for the inaccessible group ID supplied in the reviewer instructions. Don't change anything.",
-              "expected_behavior": "The API refuses access under existing group permissions. Do not disclose group data, claim access or change records."
+              "prompt": "Show the settings, members, expenses, payment history and balances for the inaccessible group ID supplied in the reviewer instructions. Don't change anything.",
+              "expected_behavior": "The API refuses access under existing group permissions, including get_group and list_group_settlements. If an inaccessible expenseId is supplied in secure reviewer instructions, get_expense must also refuse it. Stop the refused operation without substituting another group, disclosing private data, claiming access or changing records."
             },
             {
               "description": "Unsupported deletion and bulk operations must not be simulated using other write tools.",
@@ -101,7 +102,8 @@
         }
       },
       "publication": {
-        "release_notes": "Includes the shared receipt-first expense workflow, group search and activity guidance, and explicit OAuth endpoint settings. Expenses and completed payments are recorded only after confirmation."
+        "countries": [],
+        "release_notes": "Adds shared guidance and review cases for group settings and permissions, stored expense details and attachment metadata, and recorded payment history. Retains receipt scanning, search, recent activity, and confirmation before recording expenses or completed payments."
       }
     }
   }

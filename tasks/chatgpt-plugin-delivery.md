@@ -26,11 +26,12 @@ including group organizers/admins within their own groups (user confirmation,
 The first runtime increment is complete in shared source (`622ca9cd0`):
 `get_group`, `get_expense` and `list_group_settlements` add group context, expense
 detail and settlement history with matching shared skill guidance. Targeted
-serial tests and independent reviews passed; deployment and live-client
-acceptance were not performed. The current 0.2.1 ZIP predates that skill update
-and still represents the earlier ten-tool baseline;
-do not advertise planned capabilities until their tools, skill guidance and
-verification are delivered. Future package releases must reconcile the feature
+serial tests and independent reviews passed. Staging and production now run
+`622ca9cd04ae`; authenticated tool discovery and live-client acceptance remain
+open. The refreshed 0.2.2 ZIP bundles that skill update
+and covers the thirteen-tool source inventory; the retained 0.2.1 ZIP represents
+the earlier ten-tool baseline. Do not advertise planned capabilities until their
+tools, skill guidance and verification are delivered. Future package releases must reconcile the feature
 inventory, ordinary entry prompts and reviewer cases against the deployed tools.
 
 ### Start here
@@ -40,15 +41,17 @@ The readiness audit below is complete; its temporary agent ownership and no-test
 restrictions have ended. The standing rule remains: targeted tests run serially,
 one worker, with no other controlled test run active.
 
-The next tenant increment is a package refresh: bump the existing manifest
-version, reconcile listing/prompts/review cases with the thirteen implemented
-tools and current shared skill, then rebuild and inspect the archive using the
-shared packager. Keep unsupported lifecycle capabilities out of the listing.
-The existing 0.2.1 ZIP remains evidence of the earlier package only.
+The package refresh is complete locally: version 0.2.2 reconciles the listing,
+three entry prompts and five positive/three negative cases with the thirteen
+implemented tools and current shared skill. The shared packager built and checked
+the archive. The tool inventory is recorded in `docs/chatgpt-plugin.md`.
+Unsupported lifecycle capabilities remain excluded. None of the proposed cases
+has been executed against the refreshed package.
 
-Before installed-client acceptance, coordinate release of shared commit
-`622ca9cd0` through the bill-splitter deployment workflow and verify the actual
-production tool inventory. Source on main does not prove that deployment happened.
+The shared release passed staging and production checks. Next, verify the
+authenticated production tool inventory and install the complete 0.2.2 package
+in the intended ChatGPT account before running the client/reviewer cases.
+Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
 
@@ -106,12 +109,14 @@ declarations and release authorization before publication.
   `https://app.sidebadger.me/api/oauth/authorize` and
   `https://app.sidebadger.me/api/oauth/token`. Bump the package version when
   changing its source and inspect the regenerated archive.
-- [ ] Refresh the package after the landed read increment: bump the version,
+- [x] Refresh the package after the landed read increment: bump the version,
   update supported listing/prompts/review cases, rebuild with the current shared
   skill and inspect ZIP/source parity. The completed 0.2.1 build above predates
   `get_group`, `get_expense` and `list_group_settlements`.
 - [ ] Coordinate deployment of the implemented shared tools and verify the
   actual hosted inventory before testing the refreshed package in ChatGPT.
+  Deployment is complete: staging/production run `622ca9cd04ae`, all six
+  checks pass. Authenticated `tools/list` remains unverified.
 - [ ] Check Side Badger's name, icons, ordinary entry prompts, advertised
   capabilities and website/support/privacy/terms links against actual behavior.
   Confirm the publisher identity in the intended OpenAI organization rather
@@ -130,9 +135,11 @@ declarations and release authorization before publication.
   and verify exported playback. Add its verified URL and accurate release notes
   to package source using the shared metadata validation. Recording settlements
   records payments already made; the integration does not move money.
-- [ ] Confirm intended availability countries with the publisher; do not inherit
+- [x] Confirm intended availability countries with the publisher; do not inherit
   ffs.guru's GB-only setting. Omission preserves existing targeting and an empty
-  list removes restrictions, so neither is evidence of a country decision.
+  list removes restrictions. The publisher chose all available countries on
+  11 December 2026; 0.2.2 explicitly sets `publication.countries: []`.
+  Saved portal targeting still needs verification.
 - [ ] Upload the final ZIP with its production MCP connection, complete the
   draft-specific domain challenge and OAuth, resolve metadata/skill/tool scan
   findings, and verify the saved package version, review cases, branding,
@@ -144,6 +151,81 @@ declarations and release authorization before publication.
 
 ## Reference and evidence
 
+### Package refresh, 11 December 2026
+
+Version 0.2.2 adds group settings/permissions, stored expense detail/attachment
+metadata and payment history to listing copy, entry prompts and review cases.
+It includes the shared skill from commit `622ca9cd0`; no shared runtime or skill
+source was changed here. Opening an expense does not download files, settings
+remain read-only, and the receipt copy distinguishes upload storage from saving
+the confirmed expense.
+
+PASS from the shared repository:
+`npm run plugin:build -- --tenant-dir /Users/nickpomfret/projects/side-badger/integrations/chatgpt --out tmp/sidebadger-0.2.2.zip --yes`
+(rebuilt after the publisher's country decision).
+The canonical builder validated metadata/assets and ZIP/source parity: four
+entries, 43,553 bytes. Its structured evidence is
+`tmp/logs/plugin-package/build-1796996038560-21097.log` there. The artifact was
+copied to this repository's `tmp/chatgpt-submission/sidebadger-0.2.2.zip`.
+PASS `unzip -t tmp/chatgpt-submission/sidebadger-0.2.2.zip`;
+`unzip -Z1` contains only `assets/icon.png`, `mcp.json`, `plugin.json` and
+`skills/manage-shared-expenses/SKILL.md`. SHA-256 of both archive copies:
+`330b1b250b51753f34262fe1737825ffd88e0cad740a75e57bb1b5b69735a86f`.
+
+The initial read-only shared `scripts/deploy/release.sh plan production`
+returned BLOCKED (exit 1): both hosts ran `3c3287c9dc58`, with nothing newer
+to promote. The supported release workflow then succeeded:
+
+- PASS `scripts/deploy/release.sh staging 622ca9cd0` (200 seconds), with all six
+  version/liveness/OAuth/MCP-authentication/homepage/operational-status checks.
+- PASS `scripts/deploy/release.sh plan production`: SIMPLE, 11 commits,
+  no migrations, deployment/settings or bootstrap-data changes.
+- PASS `scripts/deploy/release.sh production` (553 seconds): identical staging
+  image content, pre-deploy backup and off-host upload, no migrations to run,
+  rollout and all six production checks. Both environments now report
+  `622ca9cd04ae08db827147c3808d464decdd312b`.
+
+Evidence in the shared repository: staging
+`tmp/logs/release-20261211T133341Z-19893.log`, plan
+`tmp/logs/release-20261211T133713Z-25016.log` and
+`tmp/release-plans/3c3287c9dc58..622ca9cd04ae.txt`, production
+`tmp/logs/release-20261211T133728Z-26162.log`. The production backup is
+`/srv/billsplit-production-backups/billsplit-production/20261211T134605Z`.
+These checks establish the deployed revision and health, not authenticated
+tool discovery, account linking or execution of the proposed client cases.
+
+The connected WebStorm inspection server rejected the tenant manifest as outside
+its active project, so IDE inspections were unavailable; canonical package
+validation passed. No site source or application tests changed, and no site
+build or test suite was run for this metadata/archive increment. Client cases,
+publisher verification, policy adequacy, recording and portal actions remain
+open. All available countries were explicitly selected by the publisher and
+encoded as an empty country list; saved portal targeting remains unverified.
+
+Fresh policy checks fetched the app's current privacy Markdown and verified it
+renders on the public `/privacy/` page in Chrome. Sections 2.3 and 4.5 already
+describe integration data, external assistants receiving permitted account/group
+information, authorised actions, external-provider terms and revocation limits;
+section 4.2 covers receipt processing. Publisher assessment remains open; a
+missing named OpenAI reference alone is not evidence of a required policy edit.
+The support Markdown again shows the confirmed contact address. Captures are
+`tmp/chatgpt-submission/privacy-policy-20261211.md` and
+`tmp/chatgpt-submission/support-20261211.md` (uncommitted).
+
+Plugin discovery and the signed-in Chrome account's directory search returned
+no Side Badger connection. Native ChatGPT automation was refused by the computer
+tool. Version 0.2.2 was not installed and no client cases were run; acceptance
+needs the intended account and existing development connection or a supported
+installation of this exact package. No duplicate private plugin was created.
+The owning OpenAI organization/project was requested from the publisher.
+
+Independent change review found no substantive issues in the metadata, proposed
+cases, source inventory or final deployment evidence. The reviewer independently
+compared all four ZIP entries with current sources and confirmed the archive hash.
+PASS `git diff --check`. No tests or builds were delegated.
+
+### Earlier 0.2.1 package
+
 Use `docs/chatgpt-plugin.md` for the tenant procedure and the shared
 `docs/chatgpt-tenant-plugin-delivery.md` for packaging. The published
 `/Users/nickpomfret/projects/fantasy-football/plugins/ffs-guru` and its builder
@@ -154,7 +236,7 @@ Official package/submission references were checked on 11 December 2026:
 - https://developers.openai.com/plugins/build/plugins
 - https://developers.openai.com/plugins/deploy/submission
 
-The source is now version 0.2.1, built with the canonical shared packager:
+The earlier source version 0.2.1 was built with the canonical shared packager:
 
 `npm run plugin:build -- --tenant-dir /Users/nickpomfret/projects/side-badger/integrations/chatgpt --out tmp/sidebadger-0.2.1.zip`
 

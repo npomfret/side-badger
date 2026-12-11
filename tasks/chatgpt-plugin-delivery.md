@@ -53,7 +53,8 @@ and production web rehearsals below are separate evidence.
 The shared release passed staging and production checks. The current package is
 0.2.5, including the explicit production OAuth resource, Finance category,
 verified hosted walkthrough and existing Pomocorp publishing identity. The
-portal currently has 0.2.4; replace that draft with the corrected package.
+portal now has that same 0.2.5 package, but its OAuth request still omits the
+resource despite the corrected saved settings; see the blocker below.
 The private staging web rehearsal is complete: installation/OAuth, thirteen-tool
 discovery, visible skill activation, reads/search, receipt creation with an
 attachment, a recorded settlement, exact write replays and negative cases were
@@ -163,7 +164,8 @@ declarations and release authorization before publication.
   five positive and three negative cases against that account and verify saved
   writes and balances in the app. Do not reseed merely to restart this task.
   Production fixtures were rechecked and reused in the private development
-  rehearsal below; saved public-version cases and secure portal details remain.
+  rehearsal below; secure portal details are now saved. Saved public-version
+  cases remain blocked by the production draft's OAuth setup.
 - [x] Record and host the real reviewer walkthrough; retain the source recording
   and verify exported playback. Add its verified URL and accurate release notes
   to package source using the shared metadata validation. Recording settlements
@@ -172,7 +174,7 @@ declarations and release authorization before publication.
   ffs.guru's GB-only setting. Omission preserves existing targeting and an empty
   list removes restrictions. The publisher chose all available countries on
   11 December 2026; 0.2.2 explicitly sets `publication.countries: []`.
-  Saved portal targeting still needs verification.
+  The saved portal form now visibly shows All supported countries.
 - [ ] Upload the final ZIP with its production MCP connection, complete the
   draft-specific domain challenge and OAuth, resolve metadata/skill/tool scan
   findings, and verify the saved package version, review cases, branding,
@@ -564,10 +566,36 @@ The portal's skill scan passed. It flagged a more specific category and could
 not automatically assess the privacy policy (both non-blocking); 0.2.5 uses
 Finance. The saved 0.2.4 review form visibly shows all supported countries,
 five complete positive and three complete negative cases, and the correct demo
-URL/release notes. Reviewer credentials remain incomplete. The 0.2.5 archive
+URL/release notes. The 0.2.5 archive
 passes the shared builder and ZIP integrity: four entries, 43,726 bytes,
 SHA-256 `10a11458fbec55eda2ea5ec2b6a9588bc8fc7ca0383c2a07602d8eb51a194857`.
-Upload replacement, OAuth completion and saved-version cases remain pending.
+The replacement upload completed under the same plugin/App/submission IDs.
+The portal visibly shows 0.2.5, Finance and Checks passed for the shared skill.
+Its downloaded draft matches all four uploaded files byte for byte. The category
+finding cleared; the automated privacy assessment remains non-blocking.
+
+OAuth remains blocked: the drawer and downloaded ZIP contain the production
+`auth.resource`, but a new authorization request after reupload and reload still
+omits `resource` and receives `invalid_request` before login. Its generated query
+contains response_type, client_id, redirect_uri, code_challenge,
+code_challenge_method, state and ui_locales; no resource or scope. The existing
+client/callback is retained. A subsequent MCP rescan asks for a connected account
+and produces no tool inventory. The inspected connection drawer and plugin/version
+menus expose no OAuth configuration reset or edit. This does not prove whether
+the portal retained old settings or ignored the field; server validation is not
+weakened to mask the problem. No new public plugin was created and no records
+changed through these failed attempts.
+
+The documented dedicated sample account and private login instructions were
+saved in the secure reviewer fields; the blocking review-information finding
+cleared. No credentials or private instructions were added to Git or the ZIP.
+The final form's six owner declarations were inspected and left unchecked;
+nothing was submitted or published. Domain proof is queued behind Jenkins:
+Verify #19 is still processing the earlier `640ec5d` revision, with a newer
+Verify queued. The last live proof URL returned 404. The parent-origin field
+resets when the drawer reopens, so set `https://sidebadger.me` again immediately
+before Verify Domain once the deployed bytes match. OAuth, tool scans and
+saved-version cases remain unresolved independently of that deployment.
 
 ### Earlier 0.2.1 package
 

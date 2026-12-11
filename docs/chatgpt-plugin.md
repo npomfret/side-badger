@@ -12,7 +12,7 @@ under the verified **Pomocorp** developer identity used by ffs.guru. On
 11 December 2026, Safari's signed-in OpenAI Platform showed organization
 **pomo corp**, **Default project** (`proj_0LqMWe8YF0D391E28KWZleCW`), and
 ffs.guru 0.6.40 Published / Listed publicly with developer Pomocorp.
-The company project now also contains the saved Side Badger 0.2.4 draft described
+The company project now also contains the saved Side Badger 0.2.5 draft described
 below. The Apple-linked personal account is for private testing.
 
 Account ownership is recorded in the Google Workspace
@@ -86,9 +86,19 @@ validation and permissions are unchanged. Finance replaces Productivity after
 the portal flagged that a more specific category fits shared expenses.
 The new archive has four entries, 43,726 bytes, SHA-256
 `10a11458fbec55eda2ea5ec2b6a9588bc8fc7ca0383c2a07602d8eb51a194857`.
-The shared builder and ZIP integrity checks passed; the corrected saved-version
-OAuth flow is still unverified. Cases, skill, icon and country targeting are
-unchanged. The 0.2.4 upload below remains the historical draft until replacement.
+The shared builder, ZIP integrity and exact four-file source parity checks passed.
+The company draft was replaced with 0.2.5 under the same plugin/App/submission
+IDs. Its downloaded draft matches the uploaded four files byte for byte. Cases,
+skill, icon and country targeting are unchanged. The portal shows Finance and
+the skill checks pass; only its non-blocking automated privacy assessment remains.
+
+The corrected connection still fails before login. The drawer and downloaded ZIP
+contain `auth.resource`, but the actual OAuth request still omits `resource` and
+receives `invalid_request`. Reloading and the MCP rescan did not resolve setup;
+the scan asks for a connected account. This is an unresolved portal connection
+problem, not successful OAuth acceptance. No supported OAuth-edit/reset control
+was exposed in the inspected drawer or plugin/version action menus. Do not weaken
+the server's required resource validation or claim the saved-version cases passed.
 
 Version 0.2.4 adds the verified production walkthrough URL and release notes
 describing its actual coverage and editing. The canonical shared builder produced
@@ -103,7 +113,7 @@ production still reports `622ca9cd04ae`.
 Version 0.2.3 aligns `author.name` and `developerName` with the existing verified
 Pomocorp publisher. Product branding, support, production OAuth settings and
 all-country targeting remain Side Badger's. No account or identity creation is
-needed. The exact Side Badger draft's imported identity still needs checking.
+needed. The saved Side Badger draft's imported Pomocorp identity was later verified.
 
 Version 0.2.2 bundled the current shared skill and updated the listing, entry
 prompts and proposed review cases for `get_group`, `get_expense` and
@@ -313,11 +323,11 @@ not verified. Version 0.2.4 includes this actual URL in
 `review.demo_recording_url`.
 
 Native Computer access recovered after its service and ChatGPT restarted. The
-reviewed 0.2.4 ZIP is uploaded in the company project as
+reviewed ZIP is uploaded in the company project as
 `plugin_asdk_app_6b1c675f70f48191be21d685299c0023`, version
 `appsub_6b1c675f713081919d2f70fa0bf6a68e`. Its App is
 `asdk_app_6b1c675f70f48191be21d685299c0023`. Imported branding visibly matches
-Side Badger / Pomocorp, the badger icon, Productivity and the expected URLs,
+Side Badger / Pomocorp, the badger icon, Finance and the expected URLs,
 capabilities and skill. The draft is Not submitted and Not published.
 
 For its production MCP connection, the portal allows ownership proof on a parent
@@ -325,8 +335,17 @@ hostname. Set Challenge Base URL to `https://sidebadger.me`; its draft-specific
 public token is maintained at `public/.well-known/openai-apps-challenge` and
 served at `https://sidebadger.me/.well-known/openai-apps-challenge` by the existing
 static-site deployment. No shared runtime or proxy change is required. Domain
-verification, OAuth, scans, secure reviewer details and exact-version cases are
-still pending before the owner's legal attestations and submission.
+verification is pending the normal Jenkins deployment; the last public proof
+request returned 404. The Challenge Base URL field did not persist across drawer
+reopens, so set it again when verifying. OAuth and its dependent tool scans and
+exact-version cases remain blocked as described above.
+
+The secure review fields now contain the documented dedicated sample account
+and private sign-in instructions. Saving succeeded and the blocking incomplete
+review-information finding cleared. Credentials and those instructions are not
+in source or the ZIP. The review form shows all supported countries, five
+positive and three negative cases, the correct walkthrough URL and release notes.
+No owner attestations were checked; the draft remains Not submitted / Not published.
 
 The October staging checks covered reads and expense preparation, with an
 owner-reported saved expense. The December web rehearsal above adds observed

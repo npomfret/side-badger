@@ -656,9 +656,10 @@ HTTP 200 and `cmp` confirms exact parity with the committed file. Public accepta
 and image checks passed in the canonical deployment. The portal's parent-origin
 field was prepared as `https://sidebadger.me`, but its Verify Domain action has
 not yet been performed after deployment: Computer Use lost access to Safari's
-window (`cgWindowNotFound`). Safari is still reported running; this does not prove
-the Mac is locked or that a server is offline. The user was asked to bring the
-portal window to the front. Re-read that window and finish verification when
+window (`cgWindowNotFound`). Subsequent independent read-only OS investigation
+confirmed the console session is locked; Safari and the computer-control service
+are running. The user was asked to unlock the Mac and bring the portal window
+to the front. Re-read that window and finish verification when
 control is available. No app or portal entry was deleted or recreated again.
 
 The company ChatGPT account `nick-openai@snowmonkey.co.uk` was reached through the

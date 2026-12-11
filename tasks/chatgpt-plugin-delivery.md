@@ -50,8 +50,10 @@ has been executed against the refreshed package.
 
 The shared release passed staging and production checks. The current package is
 0.2.3, aligning its publisher with the existing verified Pomocorp identity.
-Next, install the refreshed existing private staging plugin for rehearsal and
-refresh its cached tools, then verify actual skill activation/client behavior.
+The private staging installation/account-linking flow is open in Safari and
+blocked on updated policy acceptance for the documented smoke-test account.
+Finish that approved policy/OAuth flow, refresh its cached tools, then verify
+actual skill activation/client behavior.
 The complete production package 0.2.3 and authenticated production tool inventory
 still need their own acceptance checks.
 Source and deployment health do not establish those client results.
@@ -300,11 +302,25 @@ Ignored evidence is `tmp/chatgpt-submission/sidebadger-private-before.json`,
 `sidebadger-private-after.json`, `sidebadger-private-readback-SKILL.md` and
 `sidebadger-private-1.0.1.zip` in that directory; `unzip -t` passed.
 
-No installation, OAuth grant, refreshed-tool discovery or client scenario has
-been executed. The next browser action is Install plugin on that existing
-private release; any new expense-data access requires the Computer Use tool's
-action-time confirmation. No duplicate private plugin or public draft was
-created, and no account, permission or country setting was changed online.
+The user approved installation for staging rehearsal. The existing plugin's
+Install plugin / Connect Side Badger Staging flow opened the actual staging
+OAuth login, requesting `groups expenses` with resource
+`https://staging.sidebadger.me/api/mcp` and ChatGPT's CIMD client. The documented
+`prod-test-user-1@snowmonkey.co.uk` staging fixture from the shared
+`packages/smoke-tests/README.md` signed in successfully. Remember me stayed off
+and Safari's password-save offer was declined.
+
+Account linking is blocked by **Accept Updated Policies**, with zero of three
+accepted. Current staging policies are Cookie Policy (16 November 2026), Privacy
+Policy (18 November 2026) and Terms of Service (18 November 2026). Public text
+captures are `tmp/chatgpt-submission/staging-cookies-20261211.md`,
+`staging-privacy-20261211.md` and `staging-terms-20261211.md` in that directory.
+No policy was accepted, OAuth grant completed, refreshed tool list obtained or
+client scenario run. Installation is not yet verified complete. Computer Use
+requires action-time confirmation before accepting a binding agreement, so the
+owner must approve accepting these updated policies for the staging test account.
+The pending OAuth tab remains open in Safari. No duplicate plugin or public draft
+was created, and no country setting was changed online.
 
 ### Earlier 0.2.1 package
 

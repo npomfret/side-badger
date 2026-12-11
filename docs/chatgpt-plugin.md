@@ -139,11 +139,14 @@ On 11 December 2026, the existing private plugin was updated from 1.0.0 to
 current shared `manage-shared-expenses` skill. Guarded update and source readback
 confirmed the original App binding, presentation, USER scope and PRIVATE
 audience were preserved, and the skill matches shared source byte-for-byte.
-Safari shows version 1.0.1, one App and one skill. It is currently **not
-installed** in the personal testing account, and the App dialog still displays
-six older cached tools. Install the existing plugin, refresh/reconnect its
-staging App through the supported management flow and inspect the actual tools
-before acceptance testing. Do not create a duplicate connection or count the
+Safari shows version 1.0.1, one App and one skill. Its installation/account-linking
+flow was started with the owner's approval, and the documented staging smoke-test
+account signed in successfully. Linking is pending the owner's approval of
+three updated policies (cookie, privacy and Terms of Service); none was accepted.
+Installation and OAuth completion remain unverified. The App dialog previously
+displayed six older cached tools. Complete the pending policy/OAuth flow, then
+refresh/reconnect its staging App through the supported management flow and
+inspect the actual tools before acceptance testing. Do not create a duplicate connection or count the
 attached skill alone as successful activation. This staging private release
 does not establish production/public package acceptance.
 

@@ -65,8 +65,8 @@ settlement, with no duplicates after exact replays. Thirteen production tools
 and visible shared-skill activation were verified. The eventual saved public
 package still needs its own checks. The production walkthrough has now been
 recorded and cut to 3:28; export review and hosting checks have passed. The rebuilt
-0.2.4 ZIP includes its real URL. Public portal setup is blocked by unavailable
-Computer/browser access.
+0.2.4 ZIP includes its real URL. The company portal now has a saved public draft;
+domain verification, production OAuth and saved-version checks are in progress.
 Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
@@ -76,7 +76,7 @@ organization **pomo corp**, **Default project**
 (`proj_0LqMWe8YF0D391E28KWZleCW`), developer identity **Pomocorp**. Reuse the
 account that published ffs.guru; do not ask the publisher to choose it again.
 Its live portal setup was verified in Safari on 11 December 2026. Side Badger's
-own saved draft/connection still needs setup and verification.
+0.2.4 draft is saved in that project; its connection still needs verification.
 
 Privacy review, reviewer scenarios/demo and portal work
 follow the delivery checklist. Keep credentials out of source and packages,
@@ -511,8 +511,9 @@ and static checks also passed. The public video URL returns HTTP 200,
 `video/mp4`, 10,221,513 bytes, and the downloaded file matches the reviewed
 SHA-256 `b97a8817bbd14b53cb0d7734d1461681d16f6aba60dba92b16cfc4c936a8f1db`.
 The 0–1023 byte request returned HTTP 206, the correct Content-Range and 1,024
-bytes. Local QuickTime playback was checked earlier; direct public-URL Safari
-playback remains unverified because Computer access is unavailable.
+bytes. Local QuickTime playback and seeking were checked earlier. After native
+Computer access recovered, direct public-URL Safari playback was also observed:
+the recording advanced with readable content. Safari seeking was not verified.
 
 Package 0.2.4 adds that verified URL to `review.demo_recording_url` and accurate
 release notes. The canonical shared builder passed: four entries, 43,669 bytes,
@@ -527,12 +528,26 @@ hosted evidence or guide/task claims. `git diff --check` passed. The reviewer ra
 no tests or UI actions. No site build or application suite was rerun for this
 metadata-only refresh; the shared builder and explicit archive checks passed.
 
-Portal blocker: `Sky Computer Use native pipe startup failed`, followed by native
-app discovery timeout and `The browser access host is unavailable`. No public
-draft, review submission or publication was created. Restore Computer access,
-verify public-URL playback, then upload this ZIP in the existing company account,
-check saved metadata/connection, complete scans and exact-version cases, and
-have the owner complete the final legal declarations.
+Native Computer access recovered after restarting its service and ChatGPT.
+The reviewed ZIP was uploaded in the existing company account and Default
+project. The saved public draft is
+`plugin_asdk_app_6b1c675f70f48191be21d685299c0023`, App
+`asdk_app_6b1c675f70f48191be21d685299c0023`, version
+`appsub_6b1c675f713081919d2f70fa0bf6a68e` (0.2.4). The portal visibly shows
+Side Badger, Pomocorp, the branded badger icon, Productivity, the expected URLs,
+eight capabilities and the shared skill. Review is Not submitted; publication
+is Not published. Scans, secure review information and exact-version cases remain.
+
+The MCP drawer shows the expected production endpoint and OAuth settings.
+It permits the MCP hostname or a parent hostname for ownership proof. Its
+Challenge Base URL was set to `https://sidebadger.me`, which displays
+`https://sidebadger.me/.well-known/openai-apps-challenge` as the proof URL.
+The public token from this draft is stored in
+`public/.well-known/openai-apps-challenge`, served by the existing Astro public
+asset and nginx mechanisms without a new route or runtime configuration. The
+shared edge forwards that path unchanged. Deploy this file, verify its live
+bytes, then click Verify Domain; verification is not yet complete. Finish OAuth,
+scans, secure reviewer details and saved-version cases before owner declarations.
 
 ### Earlier 0.2.1 package
 

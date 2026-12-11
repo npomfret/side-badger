@@ -12,8 +12,8 @@ under the verified **Pomocorp** developer identity used by ffs.guru. On
 11 December 2026, Safari's signed-in OpenAI Platform showed organization
 **pomo corp**, **Default project** (`proj_0LqMWe8YF0D391E28KWZleCW`), and
 ffs.guru 0.6.40 Published / Listed publicly with developer Pomocorp.
-The directory in that selected project showed ffs.guru; no Side Badger draft
-was listed. The Apple-linked personal account is for private testing.
+The company project now also contains the saved Side Badger 0.2.4 draft described
+below. The Apple-linked personal account is for private testing.
 
 Account ownership is recorded in the Google Workspace
 [`administration-history.md`](../../google-workspace/docs/administration-history.md#openai-accounts);
@@ -292,16 +292,26 @@ The [public MP4](https://sidebadger.me/downloads/sidebadger-chatgpt-demo-2026-12
 returns HTTP 200 with `video/mp4` and the exact size above. An anonymous full
 download matches the reviewed file's SHA-256. A 0–1023 byte request returns 206
 with the correct `Content-Range` and 1,024 bytes. This verifies public access,
-content identity and byte ranges; direct playback of the public URL in Safari
-has not been checked. Version 0.2.4 includes this actual URL in
+content identity and byte ranges. Direct playback of the public URL in Safari
+was subsequently observed with readable, advancing video; Safari seeking was
+not verified. Version 0.2.4 includes this actual URL in
 `review.demo_recording_url`.
 
-Public portal setup is currently blocked by unavailable Computer access: native
-app discovery timed out and the browser access host is unavailable. No 0.2.4
-public draft has been uploaded or submitted. Resume in the existing company
-publishing account when Computer access returns; verify saved metadata,
-production connection, scans and exact-version cases before the owner's legal
-attestations and submission.
+Native Computer access recovered after its service and ChatGPT restarted. The
+reviewed 0.2.4 ZIP is uploaded in the company project as
+`plugin_asdk_app_6b1c675f70f48191be21d685299c0023`, version
+`appsub_6b1c675f713081919d2f70fa0bf6a68e`. Its App is
+`asdk_app_6b1c675f70f48191be21d685299c0023`. Imported branding visibly matches
+Side Badger / Pomocorp, the badger icon, Productivity and the expected URLs,
+capabilities and skill. The draft is Not submitted and Not published.
+
+For its production MCP connection, the portal allows ownership proof on a parent
+hostname. Set Challenge Base URL to `https://sidebadger.me`; its draft-specific
+public token is maintained at `public/.well-known/openai-apps-challenge` and
+served at `https://sidebadger.me/.well-known/openai-apps-challenge` by the existing
+static-site deployment. No shared runtime or proxy change is required. Domain
+verification, OAuth, scans, secure reviewer details and exact-version cases are
+still pending before the owner's legal attestations and submission.
 
 The October staging checks covered reads and expense preparation, with an
 owner-reported saved expense. The December web rehearsal above adds observed

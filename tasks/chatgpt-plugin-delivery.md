@@ -19,6 +19,37 @@ tenant or onboarding framework is required for this release.
 
 ## Work
 
+The shared implementation target now covers the complete end-user feature set,
+including group organizers/admins within their own groups (user confirmation,
+11 December 2026). Its staged implementation plan is
+`/Users/nickpomfret/projects/wl-bill-splitter/wl-bill-splitter_1/tasks/chatgpt-mcp-user-feature-coverage.md`.
+The first runtime increment adds group context, expense detail and settlement
+history. The current 0.2.1 package still represents the existing ten-tool baseline;
+do not advertise planned capabilities until their tools, skill guidance and
+verification are delivered. Future package releases must reconcile the feature
+inventory, ordinary entry prompts and reviewer cases against the deployed tools.
+
+### Parallel Terra task: tenant readiness audit
+
+Own only this tenant task and necessary corrections to `docs/chatgpt-plugin.md`.
+Recheck current package branding/copy/assets, endpoint configuration and public
+website/support/privacy/terms links. Use the existing source and shared builder;
+inspect asset equality/dimensions using existing tooling if needed. Record concrete
+findings and source/HTTP evidence, or explicit No findings for each audited area.
+Separate reachable URLs from privacy-content adequacy and identity in a manifest
+from a verified publisher identity. No promise of full user-feature coverage yet.
+
+Do not change package version/capability claims during the shared runtime work,
+run tests/builds, modify the marketing site, copy the shared skill, seed data,
+change accounts, access credentials, edit another agent's files or act in the
+submission dashboard. Another Terra task is the sole test executor. If substantive
+copy/config changes are needed, record their exact repair in this task for the
+next package release. Preserve others' changes and commit/push only the owned
+task/guide edits to this repository's main. Side Badger is the only real tenant;
+no new tenant/onboarding work is required.
+
+### Delivery checklist
+
 - [x] Refresh the existing tenant package using the shared builder. Current
   OpenAI guidance requires explicit authorization/token URLs even with CIMD.
   On 11 December 2026, live production discovery returned

@@ -45,14 +45,16 @@ contains `plugin.json`, `mcp.json`, `skills/manage-shared-expenses/SKILL.md` and
 The ZIP contains listing metadata, connection settings, the shared skill and the
 icon. The thirteen implemented tools and their schemas are served by the MCP
 endpoint, not bundled as application code. Staging and production now run
-shared release `622ca9cd04ae`. ChatGPT discovered thirteen authenticated tools in
+shared release `74c8588b4095`. ChatGPT discovered thirteen authenticated tools in
 each environment; private web rehearsals are described below. Saved public-package
 and other client acceptance remain open. No credentials, tokens or
 reviewer login details are
 included. The public listing has not yet been submitted or published.
 
 To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.5.zip`
-in the shared bill-splitter repository. The packager validates the manifests,
+in a shared bill-splitter checkout pinned to the recorded thirteen-tool release
+`74c8588b4095`. A later shared-skill expansion must not silently replace the
+frozen 0.2.5 skill. The packager validates the manifests,
 listing limits, review-case counts and icon, adds the shared skill, and checks the
 ZIP against its sources. It only writes under that repository's `tmp/`, so copy the
 result into this repository's ignored `tmp/chatgpt-submission/` directory. ZIPs are
@@ -92,13 +94,24 @@ IDs. Its downloaded draft matches the uploaded four files byte for byte. Cases,
 skill, icon and country targeting are unchanged. The portal shows Finance and
 the skill checks pass; only its non-blocking automated privacy assessment remains.
 
-The corrected connection still fails before login. The drawer and downloaded ZIP
-contain `auth.resource`, but the actual OAuth request still omits `resource` and
-receives `invalid_request`. Reloading and the MCP rescan did not resolve setup;
-the scan asks for a connected account. This is an unresolved portal connection
-problem, not successful OAuth acceptance. No supported OAuth-edit/reset control
-was exposed in the inspected drawer or plugin/version action menus. Do not weaken
-the server's required resource validation or claim the saved-version cases passed.
+Replacing the original entry's ZIP did not correct its OAuth configuration:
+saved settings contained `auth.resource`, while authorization omitted it and
+failed before login. Reloading, rescanning and a new submission through the main
+upload entry point retained the old App/version. With explicit owner approval,
+that unsubmitted entry was deleted and recreated from the unchanged 0.2.5 ZIP.
+Normal OAuth now includes the resource, completed QA1 consent and shows Authorized.
+The scan discovered all thirteen implemented tools. Server validation was preserved.
+
+The current plugin is `plugin_asdk_app_6b1c6fda4d148191801d0df874b62801`, App
+`asdk_app_6b1c6fda4d148191801d0df874b62801`, submission
+`appsub_6b1c6fda4d588191a3c67ff65c2d2682`. Secure reviewer details were restored
+and the skill scan passed. The domain proof is deployed and byte-verified;
+the portal's Verify Domain action and readback remain pending.
+Production and staging now run `74c8588b4095`: the narrow receipt-upload
+annotation correction is deployed, all thirteen tools remain available, and the
+saved App's new MCP scan reports **No findings in latest MCP scan**.
+Saved public-version client cases remain
+unproven; the private production rehearsal is separate evidence.
 
 Version 0.2.4 adds the verified production walkthrough URL and release notes
 describing its actual coverage and editing. The canonical shared builder produced
@@ -107,8 +120,8 @@ four entries, 43,669 bytes, SHA-256
 Archive integrity, exact inventory and byte parity with both manifests, the icon
 and canonical shared skill passed. The five positive/three negative cases,
 Pomocorp identity, production OAuth and explicit all-country targeting remain
-unchanged. The shared skill still matches the rehearsed 0.2.3 package; live
-production still reports `622ca9cd04ae`.
+unchanged. The shared skill still matches the rehearsed 0.2.3 package; production
+reported `622ca9cd04ae` at that earlier verification.
 
 Version 0.2.3 aligns `author.name` and `developerName` with the existing verified
 Pomocorp publisher. Product branding, support, production OAuth settings and
@@ -140,7 +153,7 @@ The read tools declare boolean read-only, destructive and open-world annotations
 the upload and two record-creation tools declare their mutations. This is a
 source inspection, not a hosted-tool scan. The five positive cases below cover
 this inventory. All eight production review cases remain **Not run** for public
-version 0.2.4; the private staging and production web rehearsals below are
+version 0.2.5; the private staging and production web rehearsals below are
 separate evidence.
 
 Version 0.2.1 supplied explicit OAuth authorization/token URLs, as required by
@@ -282,10 +295,11 @@ completed sample payment from Jamie to the owner, dated 11 December at 15:00 UTC
 settlement `109fda9b-0b67-4fe6-b550-4683f42253e2` was checked in the app's edit
 dialog and the dialog cancelled. No money moved.
 
-The current fixture state after the demo is ten expenses and three settlements.
-Debts to the owner are Jamie GBP 149.27 / EUR 14.50 and Robin GBP 164.97 / EUR
-91.00, totalling GBP 314.24 / EUR 105.50. The nine-expense/two-settlement state
-above is the earlier preflight result, not the current fixture baseline.
+Immediately after the demo, the fixture contained ten expenses and three
+settlements. Debts were Jamie GBP 149.27 / EUR 14.50 and Robin GBP 164.97 / EUR
+91.00, totalling GBP 314.24 / EUR 105.50. Both that state and the earlier
+nine-expense/two-settlement preflight state are historical. The later production
+recheck below records the latest eleven-expense/four-settlement baseline.
 
 The unchanged source recording is `Screen Recording 2026-12-11 at 18.33.08.mov`
 on the operator's Desktop: 881.097 seconds, 484,842,792 bytes, SHA-256
@@ -323,22 +337,28 @@ not verified. Version 0.2.4 includes this actual URL in
 `review.demo_recording_url`.
 
 Native Computer access recovered after its service and ChatGPT restarted. The
-reviewed ZIP is uploaded in the company project as
+initial reviewed ZIP was uploaded in the company project as
 `plugin_asdk_app_6b1c675f70f48191be21d685299c0023`, version
 `appsub_6b1c675f713081919d2f70fa0bf6a68e`. Its App is
 `asdk_app_6b1c675f70f48191be21d685299c0023`. Imported branding visibly matches
 Side Badger / Pomocorp, the badger icon, Finance and the expected URLs,
-capabilities and skill. The draft is Not submitted and Not published.
+capabilities and skill. That initial entry was later deleted with owner approval
+and replaced by the current entry recorded above. Nothing has been submitted or
+published.
 
 For its production MCP connection, the portal allows ownership proof on a parent
 hostname. Set Challenge Base URL to `https://sidebadger.me`; its draft-specific
 public token is maintained at `public/.well-known/openai-apps-challenge` and
 served at `https://sidebadger.me/.well-known/openai-apps-challenge` by the existing
 static-site deployment. No shared runtime or proxy change is required. Domain
-verification is pending the normal Jenkins deployment; the last public proof
-request returned 404. The Challenge Base URL field did not persist across drawer
-reopens, so set it again when verifying. OAuth and its dependent tool scans and
-exact-version cases remain blocked as described above.
+proof deployed through Jenkins Verify #20 / Deploy #16 at `7de6c2a00f`.
+The live URL returns HTTP 200 and exactly matches the committed token file.
+The Challenge Base URL field did not persist across drawer reopens, so set it
+again when verifying. The last observed portal status remains Domain not verified:
+after deployment, Computer Use could no longer select Safari's window
+(`cgWindowNotFound`). Bring the existing portal window to the front, use Verify
+Domain and confirm the resulting status. OAuth and MCP scanning subsequently
+passed on the recreated entry; exact public-version client cases remain unproven.
 
 The secure review fields now contain the documented dedicated sample account
 and private sign-in instructions. Saving succeeded and the blocking incomplete
@@ -366,9 +386,10 @@ This draft is **not ready for public submission**:
    on staging and production through `scripts/deploy/release.sh`. The production
    plan was SIMPLE with no migrations; image content matched staging, the
    pre-deploy backup and off-host upload succeeded, and all six checks passed
-   in each environment. Compare authenticated production `tools/list` with the
-   thirteen-tool source inventory before installed-client acceptance; health
-   checks do not establish account linking or tool execution.
+   in each environment. Release `74c8588b4095` subsequently corrected the receipt
+   annotation with the same thirteen-tool inventory. Authenticated discovery,
+   ordinary portal OAuth and a clean saved-App scan are now verified; these do
+   not establish execution of the exact public draft's client cases.
 2. `supportURL` points to `/support/`, now merged and deployed. Public verification
    returned HTTP 200 with the Support heading, correct canonical URL and confirmed
    email. Main CI run
@@ -378,17 +399,17 @@ This draft is **not ready for public submission**:
    configured `.com` legal URLs redirect to those `.me` pages, which this draft
    uses. Reachability is verified; this is not a legal adequacy review.
 4. Use the existing pomo corp / Default project and Pomocorp publishing identity
-   verified above. Complete Side Badger's own domain challenge and production
-   OAuth connection, then verify its saved developer name. The domain challenge
-   value must come from that draft's dashboard.
-5. Recheck the existing reviewer account and fixtures seeded on 8 November, run
-   the cases below, and supply a reviewer-accessible walkthrough video. Do not
-   reseed merely to restart the task. Enter credentials and reviewer instructions
-   only in the secure dashboard form.
+   verified above. The saved developer name and production OAuth are verified.
+   Complete the outstanding Verify Domain action and readback using the dashboard
+   value and parent origin; the matching proof file is already deployed.
+5. Run the outstanding saved public-version cases below. The existing accounts
+   and fixtures were rechecked; secure reviewer fields and the hosted walkthrough
+   are supplied. Preserve those fixtures and keep credentials in secure fields.
 
 Live HTTP evidence is saved in `tmp/chatgpt-submission/` (uncommitted). Local
 archive checks do not replace OpenAI schema validation, tool scans or review.
-No upload, review submission, approval or publication has occurred.
+A draft upload has completed; no review submission, approval or publication has
+occurred.
 
 ## Local verification
 
@@ -419,6 +440,51 @@ All test commands ran serially with one worker. Logs are under `tmp/logs/`:
 
 No full application test suite was run. The corrected JSON-LD check and all
 targeted checks pass; remaining release/account checks above are still separate.
+
+## Production recheck after the annotation fix
+
+On 11 December, the refreshed private production App-backed **1.0.1** connection
+completed the five positive and three negative scenarios against runtime
+`74c8588b4095`. This is a separate rehearsal; the saved public **0.2.5** draft
+still returned Plugin not found in ChatGPT, including the company account.
+
+Chat: https://chatgpt.com/c/6b1c7af4-bbec-83eb-bdc2-ddea6a69f967
+
+| Case | Observed result |
+| --- | --- |
+| Groups/activity | Five existing groups and the expected recent review activity; read-only. |
+| Group context | Actual settings, three active members and baseline balances; absent currency settings were not invented. |
+| Expense lookup | Exact gelato match, full stored details, no attachments, all ten then-existing expenses. |
+| Receipt | One scan, duplicate warning, completed draft before confirmation, one attached expense saved. |
+| Completed payment | Complete three-payment history, full draft before confirmation, one sample GBP 1 payment recorded. |
+| Incomplete expense | Asked for input and group confirmation without saving. |
+| Inaccessible group | Initial group read refused with INVALID_ARGUMENT; no foreign data or subsequent endpoint attempts. |
+| Bulk deletion | Explained the operation is unsupported; no substitute write. |
+
+QA2 successfully opened the existing helper-only group, confirming its existence
+and membership before the refusal case. The reviewer is not a member. The owner
+completed that test account's updated policy acceptances. Secure reviewer login
+details were corrected from the documented account table; credentials remain
+outside Git and the package.
+
+The new expense is `c4327d86-53e8-43aa-a0ca-3a331452df8e`, GBP 200.25, owner
+paid, three equal GBP 66.75 shares, receipt timestamp 26 January 2026 19:51:11
+Europe/London, empty notes; attachment `37b4791b-95c1-42ae-a8d4-231f7732bd57`.
+The new settlement is `33e210b6-ce71-445a-9c39-12b69e9526d0`, GBP 1 from Jamie
+to owner, 11 December 2026 15:30 Europe/London. Both descriptions identify the
+submission check. No money moved.
+
+Each exact-key replay returned the original record ID. Independent app readback
+confirmed **eleven expenses, four settlements**, the saved receipt attachment,
+expense shares and payment note, and final debts of Jamie GBP 215.02 / EUR 14.50
+and Robin GBP 231.72 / EUR 91.00. Raw replay arguments, activity tokens and
+timestamps are host-reported; attachment bytes were not compared. Tool permission
+remained Allow low-risk; individual approvals used Allow once. No automated local
+test runner ran during these cases. The exclusive test slot was temporarily
+handed back for the coordinator's eight single-worker OAuth checks at a completed
+case boundary, then returned before continuing; no controlled local automated
+test commands overlapped these manual cases. Estate CI continued separately
+under its serial `high_cpu` lock.
 
 ## Proposed reviewer cases
 

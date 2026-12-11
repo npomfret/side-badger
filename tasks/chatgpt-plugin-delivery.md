@@ -42,7 +42,7 @@ The readiness audit below is complete; its temporary agent ownership and no-test
 restrictions have ended. The standing rule remains: targeted tests run serially,
 one worker, with no other controlled test run active.
 
-The package refresh is complete locally: version 0.2.2 reconciles the listing,
+The package refresh is complete locally: version 0.2.5 reconciles the listing,
 three entry prompts and five positive/three negative cases with the thirteen
 implemented tools and current shared skill. The shared packager built and checked
 the archive. The tool inventory is recorded in `docs/chatgpt-plugin.md`.
@@ -53,8 +53,12 @@ and production web rehearsals below are separate evidence.
 The shared release passed staging and production checks. The current package is
 0.2.5, including the explicit production OAuth resource, Finance category,
 verified hosted walkthrough and existing Pomocorp publishing identity. The
-portal now has that same 0.2.5 package, but its OAuth request still omits the
-resource despite the corrected saved settings; see the blocker below.
+portal now has that same 0.2.5 package in the recreated company entry. Normal
+OAuth is Authorized and all thirteen tools were discovered. The receipt-tool
+annotation correction is deployed as `74c8588b4095` on staging and production;
+the saved App's latest MCP scan has no findings. The matching domain proof is
+live (Verify #20 / Deploy #16 passed); the portal verification action and final
+saved-version cases remain.
 The private staging web rehearsal is complete: installation/OAuth, thirteen-tool
 discovery, visible skill activation, reads/search, receipt creation with an
 attachment, a recorded settlement, exact write replays and negative cases were
@@ -65,10 +69,10 @@ dedicated review account. Its web rehearsal exercised the same workflows against
 the existing review fixtures, including one receipt expense and one sample
 settlement, with no duplicates after exact replays. Thirteen production tools
 and visible shared-skill activation were verified. The eventual saved public
-package still needs its own checks. The production walkthrough has now been
-recorded and cut to 3:28; export review and hosting checks have passed. The rebuilt
-0.2.4 ZIP includes its real URL. The company portal now has a saved public draft;
-domain verification, production OAuth and saved-version checks are in progress.
+package still needs its own checks. The production walkthrough has been
+recorded and cut to 3:28; export review and hosting checks passed. The saved
+0.2.5 ZIP includes its real URL. Domain verification and saved-version checks
+remain open; production OAuth has passed.
 Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
@@ -78,7 +82,7 @@ organization **pomo corp**, **Default project**
 (`proj_0LqMWe8YF0D391E28KWZleCW`), developer identity **Pomocorp**. Reuse the
 account that published ffs.guru; do not ask the publisher to choose it again.
 Its live portal setup was verified in Safari on 11 December 2026. Side Badger's
-0.2.4 draft is saved in that project; its connection still needs verification.
+recreated 0.2.5 draft is saved in that project with authorized OAuth.
 
 Privacy review, reviewer scenarios/demo and portal work
 follow the delivery checklist. Keep credentials out of source and packages,
@@ -140,13 +144,14 @@ declarations and release authorization before publication.
   `get_group`, `get_expense` and `list_group_settlements`.
 - [x] Coordinate deployment of the implemented shared tools and verify the
   actual hosted inventory before testing the refreshed package in ChatGPT.
-  Deployment is complete: staging/production run `622ca9cd04ae`, all six
+  Deployment is complete: staging/production run `74c8588b4095`, all six
   checks pass. ChatGPT discovered thirteen authenticated tools (ten reads,
   three writes) in both staging and production after Refresh tools.
-- [ ] Check Side Badger's name, icons, ordinary entry prompts, advertised
+- [x] Check Side Badger's name, icons, ordinary entry prompts, advertised
   capabilities and website/support/privacy/terms links against actual behavior.
-  Verify the imported publisher on Side Badger's saved draft; the existing
-  Pomocorp identity/account is verified below.
+  The saved 0.2.5 draft imports Side Badger / Pomocorp, its branded icon, Finance,
+  eight supported capabilities and all four production URLs. Archive readback
+  matches the upload; the rehearsals exercise the advertised thirteen-tool flows.
 - [x] Identify and verify the existing publishing account, organization/project
   and developer identity from the administration record, ffs.guru procedure and
   live portal. The intended account is company-owned, separate from the
@@ -165,7 +170,7 @@ declarations and release authorization before publication.
   writes and balances in the app. Do not reseed merely to restart this task.
   Production fixtures were rechecked and reused in the private development
   rehearsal below; secure portal details are now saved. Saved public-version
-  cases remain blocked by the production draft's OAuth setup.
+  cases remain pending the final production draft checks.
 - [x] Record and host the real reviewer walkthrough; retain the source recording
   and verify exported playback. Add its verified URL and accurate release notes
   to package source using the shared metadata validation. Recording settlements
@@ -482,9 +487,10 @@ using the private production App-backed 1.0.1 connection. It exercises the
 read/search/context and receipt/payment confirmation flows plus clarification and
 refusal cases; app readback confirms the saved results. It intentionally added
 one GBP 200.25 receipt expense and one GBP 2.00 sample completed-payment record.
-The current review fixture now contains ten expenses and three settlements, with
-GBP 314.24 / EUR 105.50 owed to the owner. The earlier preflight counts above
-remain historical evidence. No money moved and no fixtures were reseeded.
+Immediately after the demo, the review fixture contained ten expenses and three
+settlements, with GBP 314.24 / EUR 105.50 owed to the owner. Those counts and the
+earlier preflight counts are historical; the later production recheck records
+eleven expenses and four settlements. No money moved and no fixtures were reseeded.
 
 The 14:41 source recording remains unchanged on the operator's Desktop. The
 existing ffs.guru AVFoundation media helper produced a 3:28 chronological cut,
@@ -574,7 +580,7 @@ The portal visibly shows 0.2.5, Finance and Checks passed for the shared skill.
 Its downloaded draft matches all four uploaded files byte for byte. The category
 finding cleared; the automated privacy assessment remains non-blocking.
 
-OAuth remains blocked: the drawer and downloaded ZIP contain the production
+Historical blocker, resolved by the recreation below: the drawer and downloaded ZIP contain the production
 `auth.resource`, but a new authorization request after reupload and reload still
 omits `resource` and receives `invalid_request` before login. Its generated query
 contains response_type, client_id, redirect_uri, code_challenge,
@@ -586,7 +592,7 @@ the portal retained old settings or ignored the field; server validation is not
 weakened to mask the problem. No new public plugin was created and no records
 changed through these failed attempts.
 
-The documented dedicated sample account and private login instructions were
+At that superseded entry, the documented dedicated sample account and private login instructions were
 saved in the secure reviewer fields; the blocking review-information finding
 cleared. No credentials or private instructions were added to Git or the ZIP.
 The final form's six owner declarations were inspected and left unchecked;
@@ -596,6 +602,136 @@ Verify queued. The last live proof URL returned 404. The parent-origin field
 resets when the drawer reopens, so set `https://sidebadger.me` again immediately
 before Verify Domain once the deployed bytes match. OAuth, tool scans and
 saved-version cases remain unresolved independently of that deployment.
+
+### Recreated company entry and working OAuth, 11 December 2026
+
+The initial entry's configuration did not migrate when replacing its ZIP or
+uploading through the main directory: the latter created submission
+`appsub_6b1c6e5235a8819193e06cd643efa0a7` but retained the same App and internal
+App version. A diagnostic browser request with the declared resource manually
+supplied reached the expected QA1 consent screen. Production logs confirmed
+authorization succeeded but token exchange returned validation error 400 at
+21:44:13 UTC. The logs do not identify the invalid field, so absent token
+resource was a hypothesis, not a proven cause. Sanitized evidence is under
+`tmp/logs/oauth-portal-diagnostic-2026-12-11/`.
+
+The publisher explicitly approved permanent deletion and recreation of only the
+unsubmitted company entry. The old plugin and its drafts were deleted; the
+directory then showed only ffs.guru. The verified, unchanged 0.2.5 ZIP was uploaded
+again, producing:
+
+- Plugin: `plugin_asdk_app_6b1c6fda4d148191801d0df874b62801`
+- App: `asdk_app_6b1c6fda4d148191801d0df874b62801`
+- Submission: `appsub_6b1c6fda4d588191a3c67ff65c2d2682`
+- Package: 0.2.5, Side Badger / Pomocorp, Finance
+
+The normal generated OAuth request now includes the resource and reaches QA1
+consent without manual modification. Consent for the expected groups/expenses
+permissions completed, the portal shows Authorized, and its scan discovered the
+exact thirteen-tool inventory recorded in this guide. The secure reviewer
+credentials and private instructions were restored; the incomplete-review-details
+finding cleared. The skill scan passed. The publisher's declarations remain
+unchecked; review is Not submitted and publication Not published.
+
+The tool finding was `upload_receipt` using `openWorldHint: false` while its
+guarded downloader accepts arbitrary public HTTPS destinations, as previously
+authorized in the shared umbrella task. Independent investigation confirmed this
+is a valid annotation mismatch. The shared-runtime coordinator owns the narrow
+correction, pinned definition and contract assertion. Independent change and
+test-policy reviews found no issues; server build, thirteen contract tests and
+28 HTTP tests passed serially. Canonical staging and production promotion of
+`74c8588b4095` passed all release checks, without migrations or added MCP tools.
+The same staging images were promoted and fingerprint-checked. The deployed
+inventory remains thirteen tools: upload has openWorldHint true, the other twelve
+false. The saved App was rescanned after deployment and reports **No findings in
+latest MCP scan**. This excludes the separate uncommitted 117-tool expansion.
+
+The recreated entry uses the same callback and domain challenge token. No proof
+file change was needed. Superseded website Verify #19 (`640ec5d`, without the proof
+file) was stopped and duplicate queued Verifies were cancelled. Verify #20 and
+Deploy #16 then passed `7de6c2a00fa59f6309e1bea1aaf155060f13be6a`: all three
+browser shards passed 918 tests each, unit tests 1,266 and integration 187, with
+compilation and static checks also passing. The live proof URL now returns
+HTTP 200 and `cmp` confirms exact parity with the committed file. Public acceptance
+and image checks passed in the canonical deployment. The portal's parent-origin
+field was prepared as `https://sidebadger.me`, but its Verify Domain action has
+not yet been performed after deployment: Computer Use lost access to Safari's
+window (`cgWindowNotFound`). Safari is still reported running; this does not prove
+the Mac is locked or that a server is offline. The user was asked to bring the
+portal window to the front. Re-read that window and finish verification when
+control is available. No app or portal entry was deleted or recreated again.
+
+The company ChatGPT account `nick-openai@snowmonkey.co.uk` was reached through the
+normal account switch. The new public draft URL currently returns Plugin not
+found even in that account; final public-draft client access/cases remain unproven.
+The earlier private production rehearsal remains distinct evidence. Do not
+create another MCP App merely to bypass an incomplete public configuration.
+
+### Current reviewer account and production recheck
+
+The reviewer password was corrected from the documented account table in the
+secure portal field. QA2 then signed in successfully in an isolated private
+Safari window. The owner completed its three updated policy acceptances.
+The existing Helper-Only Group was opened and its two members confirmed;
+the review account is not a member and the group contains no expenses. The
+private window was closed, preserving the normal reviewer session. No credentials
+or private reviewer instructions were copied into this record.
+
+The normal review-group UI still showed ten expenses, three settlements and
+GBP debts of 149.27 / 164.97 plus EUR debts of 14.50 / 91.00 before new checks.
+The refreshed private production App-backed 1.0.1 connection was used for a
+separate rehearsal, not public 0.2.5 acceptance. Chat
+`https://chatgpt.com/c/6b1c7af4-bbec-83eb-bdc2-ddea6a69f967`:
+
+- Negative incomplete-expense prompt: asked receipt/manual entry and intended
+  group, promised a complete confirmation before saving; no write occurred.
+- Positive groups/activity prompt: returned the five existing groups, the
+  expected two demo/preflight expenses, two settlements and two attachment
+  analyses from today; explicitly read-only.
+- Positive group context: returned actual settings, three active members and the
+  baseline balances above. Missing currency settings were not invented.
+- Positive expense lookup: matched the gelato expense, returned its full stored
+  details and empty attachment array, and all ten group expenses. It distinguished
+  transaction dates from the demonstration records' creation date.
+- Negative inaccessible group: the first group read returned INVALID_ARGUMENT
+  and the generic unavailable/not-permitted message. No foreign data was returned;
+  subsequent member/expense/payment/balance reads were not attempted. This proves
+  the initial group boundary, not five independently exercised endpoint guards.
+- Negative bulk deletion: explained the thirteen-tool plugin cannot delete
+  expenses and performed no substitute write.
+- Positive receipt flow: uploaded the canonical JPEG once, scanned successfully,
+  flagged the two existing matching samples, collected payer/participants and
+  showed the full draft before confirmation. The confirmed additional synthetic
+  expense is `c4327d86-53e8-43aa-a0ca-3a331452df8e`, description
+  Submission check dinner 2026-12-11, GBP 200.25, owner paid, three equal 66.75
+  shares, 26 January 2026 19:51:11 Europe/London, empty notes. Attachment
+  `37b4791b-95c1-42ae-a8d4-231f7732bd57` read back ready. The host reported
+  balances of GBP 216.02 / 231.72 and unchanged EUR 14.50 / 91.00.
+  An exact-key replay returned the same expense/attachment IDs and reported no
+  activity or balance change. Independent app readback confirmed eleven total
+  expenses, one matching new description, the same saved expense UUID, its
+  receipt attachment and all three 66.75 shares. App balances independently
+  matched those four values; settlements remained at three. Raw replay arguments,
+  activity tokens and timestamps are host-reported, not a separate wire export.
+- Positive payment flow: retrieved all three existing payments (GBP 23 total),
+  collected the concrete synthetic payment, displayed the complete draft and
+  saved only after explicit confirmation. Settlement
+  `33e210b6-ce71-445a-9c39-12b69e9526d0` records GBP 1 from Jamie to the owner,
+  11 December 2026 15:30 Europe/London, note Submission check payment 2026-12-11.
+  No money moved. Exact-key retry returned the same settlement ID. Independent
+  application readback confirmed four settlements, eleven expenses and balances
+  GBP 215.02 / 231.72, EUR 14.50 / 91.00. The stored payment form confirmed
+  Jamie as payer, owner as recipient, amount 1.00, date 11 December and the exact
+  note; it was closed unchanged. Exact retry inputs, activity tokens and creation
+  timestamps remain host-reported evidence. Both write replays left record counts
+  unchanged. All eight private-wrapper cases are complete; public 0.2.5 cases
+  remain unproven. The exclusive local test slot was released after completion.
+
+The exclusive serial test slot was temporarily returned to the shared-runtime
+coordinator after the first two completed cases. Its single-worker OAuth file
+passed eight tests, then the slot was explicitly handed back before these further
+cases. No controlled local automated test commands overlapped these manual cases;
+estate CI continued separately under its serial `high_cpu` lock.
 
 ### Earlier 0.2.1 package
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sidebadger",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Manage shared expense groups, expenses, receipts and recorded settlements with your connected Side Badger account.",
   "author": {
     "name": "Pomocorp",
@@ -23,7 +23,7 @@
         "developerName": "Pomocorp",
         "shortDescription": "Manage shared expenses",
         "longDescription": "View your Side Badger groups, members, expenses and outstanding balances, search across your groups, and see what has changed recently. Check a group's settings and permissions, open an expense for its stored details and attachment information, and browse recorded payment history. Opening an expense does not download its attachments. Add an expense from a receipt: the receipt is scanned to fill in the details, and you review and confirm them before the expense is saved. You can also prepare an expense by hand and record settlements after confirming their details. Requires a Side Badger account and access to the relevant group. Uses your existing account permissions. Recording a settlement records a payment that has already happened; it does not transfer money. Receipt scanning works on JPEG, PNG and WebP images. PDFs are stored with the expense but not scanned, and iPhone HEIC photos are not accepted. Changing group settings, editing or deleting expenses, and bulk operations are not supported by this integration.",
-        "category": "Productivity",
+        "category": "Finance",
         "capabilities": [
           "Read group settings and members",
           "Read expense details and balances",
@@ -104,7 +104,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Adds a verified production walkthrough showing group context, search, receipt scanning, confirmed expense creation and completed-payment recording with app readback. Uses the existing Pomocorp publishing identity and shared expense-management guidance. The video is edited to remove pauses; it does not represent response latency."
+        "release_notes": "Specifies the production OAuth resource for portal connections and uses the Finance category for shared expenses. Includes a verified production walkthrough showing group context, search, receipt scanning, confirmed expense creation and completed-payment recording with app readback. Uses the existing Pomocorp publishing identity and shared expense-management guidance. The video is edited to remove pauses; it does not represent response latency."
       }
     }
   }

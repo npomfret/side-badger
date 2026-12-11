@@ -36,11 +36,11 @@ with the production OAuth settings in this package.
   `public/images/icons/icon-512.png` (512 by 512 pixels). If branding changes,
   update the package copy too.
 
-The current package source is version 0.2.4. Its archive is
-`tmp/chatgpt-submission/sidebadger-0.2.4.zip`. Its root
+The current package source is version 0.2.5. Its archive is
+`tmp/chatgpt-submission/sidebadger-0.2.5.zip`. Its root
 contains `plugin.json`, `mcp.json`, `skills/manage-shared-expenses/SKILL.md` and
 `assets/icon.png`; neither this guide nor the package README is included. Version
-0.2.4 identifies this package, not an application release.
+0.2.5 identifies this package, not an application release.
 
 The ZIP contains listing metadata, connection settings, the shared skill and the
 icon. The thirteen implemented tools and their schemas are served by the MCP
@@ -51,7 +51,7 @@ and other client acceptance remain open. No credentials, tokens or
 reviewer login details are
 included. The public listing has not yet been submitted or published.
 
-To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.4.zip`
+To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.5.zip`
 in the shared bill-splitter repository. The packager validates the manifests,
 listing limits, review-case counts and icon, adds the shared skill, and checks the
 ZIP against its sources. It only writes under that repository's `tmp/`, so copy the
@@ -71,9 +71,24 @@ not committed. Changes to the source files do not update the ZIP automatically.
 | Terms | https://sidebadger.me/terms/ |
 | Production MCP | https://app.sidebadger.me/api/mcp |
 | Staging MCP | https://staging.sidebadger.me/api/mcp |
-| Authentication | OAuth with CIMD and explicit authorization/token URLs |
+| Authentication | OAuth with CIMD, explicit authorization/token URLs and resource `https://app.sidebadger.me/api/mcp` |
+| Category | Finance |
 
 ## Package update, 11 December 2026
+
+Version 0.2.5 adds the explicit production OAuth resource required by the server.
+The 0.2.4 portal connection failed before login with `invalid_request`: its
+request omitted `resource`. Missing scope was allowed and was not the cause.
+The current [OpenAI OAuth configuration reference](https://developers.openai.com/plugins/build/plugins#oauth-configuration-reference)
+supports `auth.resource`. The canonical shared packager was extended to validate
+that optional field using its existing HTTPS URL constraints. Runtime OAuth
+validation and permissions are unchanged. Finance replaces Productivity after
+the portal flagged that a more specific category fits shared expenses.
+The new archive has four entries, 43,726 bytes, SHA-256
+`10a11458fbec55eda2ea5ec2b6a9588bc8fc7ca0383c2a07602d8eb51a194857`.
+The shared builder and ZIP integrity checks passed; the corrected saved-version
+OAuth flow is still unverified. Cases, skill, icon and country targeting are
+unchanged. The 0.2.4 upload below remains the historical draft until replacement.
 
 Version 0.2.4 adds the verified production walkthrough URL and release notes
 describing its actual coverage and editing. The canonical shared builder produced

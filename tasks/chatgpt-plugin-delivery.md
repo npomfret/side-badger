@@ -51,8 +51,9 @@ review cases have not run against a saved public submission; the private staging
 and production web rehearsals below are separate evidence.
 
 The shared release passed staging and production checks. The current package is
-0.2.4, including the verified hosted production walkthrough and the existing
-verified Pomocorp publishing identity.
+0.2.5, including the explicit production OAuth resource, Finance category,
+verified hosted walkthrough and existing Pomocorp publishing identity. The
+portal currently has 0.2.4; replace that draft with the corrected package.
 The private staging web rehearsal is complete: installation/OAuth, thirteen-tool
 discovery, visible skill activation, reads/search, receipt creation with an
 attachment, a recorded settlement, exact write replays and negative cases were
@@ -548,6 +549,25 @@ asset and nginx mechanisms without a new route or runtime configuration. The
 shared edge forwards that path unchanged. Deploy this file, verify its live
 bytes, then click Verify Domain; verification is not yet complete. Finish OAuth,
 scans, secure reviewer details and saved-version cases before owner declarations.
+
+The first portal OAuth attempt failed before login with `invalid_request`.
+Independent investigation traced this to the absent required `resource` query
+parameter, not scope (which explicitly defaults to groups and expenses).
+Production protected-resource metadata confirms `https://app.sidebadger.me/api/mcp`;
+the generated CIMD document registers the exact callback and public-client auth.
+No runtime or callback allowlist change is needed. Package 0.2.5 supplies that
+resource using OpenAI's documented `auth.resource` field. The canonical shared
+builder's strict schema was extended rather than bypassed; its repair/evidence
+is in the shared task `tasks/plugin-oauth-resource.md`.
+
+The portal's skill scan passed. It flagged a more specific category and could
+not automatically assess the privacy policy (both non-blocking); 0.2.5 uses
+Finance. The saved 0.2.4 review form visibly shows all supported countries,
+five complete positive and three complete negative cases, and the correct demo
+URL/release notes. Reviewer credentials remain incomplete. The 0.2.5 archive
+passes the shared builder and ZIP integrity: four entries, 43,726 bytes,
+SHA-256 `10a11458fbec55eda2ea5ec2b6a9588bc8fc7ca0383c2a07602d8eb51a194857`.
+Upload replacement, OAuth completion and saved-version cases remain pending.
 
 ### Earlier 0.2.1 package
 

@@ -13,11 +13,11 @@ This file records the research discussed on 17 November and the owner's subseque
 ## Confirmed direction and existing work
 
 - **The API will be a Pro account feature.** Document this requirement clearly in pricing, integration overviews, the API quickstart and access/error guidance. The Pro price, quotas and exact entitlement rules are not specified yet.
-- **Standalone MCP access and both ChatGPT and Claude plugins are planned.** The plugins combine MCP tools with skills. Explain each route separately so people can choose between direct API integration, an MCP client and a packaged assistant integration.
+- **Integration status recorded 12 December 2026.** A hosted MCP connection is available. The owner submitted ChatGPT 0.2.5 for review. Approval and publication are outstanding. Claude plugin delivery is planned. Explain each route separately so readers can distinguish a custom connection from an installable listing.
 - **MCP/plugin entitlement is not decided by this task.** Do not infer that they require Pro merely because the API does. Confirm how their underlying access is licensed before writing pricing claims.
 - **API ownership — owner clarification, 19 November 2026.** Side Badger is a tenant of the base white-label bill splitter project (`wl-bill-splitter`). The base project owns API implementation and the creation, maintenance and serving of API documentation, including its reference, contract, quickstarts and examples. Carry out that work in the base project. This repository owns the tenant marketing site and tenant-specific package/listing material; its API-documentation responsibility is to render the documentation supplied by the base project.
 - **Render upstream documentation dynamically.** Follow the same source-owned approach used for the policies (restructure D10 in [follow-ups](./follow-ups.md); `AGENTS.md` External Dependencies): load API documentation from the base project's supported source at runtime, without committing copies, adding a sync/PR workflow or fetching it during the marketing build. Static page shells must build independently of that source. If it is unavailable, omit the documentation body and show an appropriate unavailable state. Confirm the delivery endpoint/format with the base project rather than inventing one here. Shared API/MCP implementation and skills also remain owned by the base project.
-- Reuse [the ChatGPT delivery record](../docs/chatgpt-plugin.md) and [package source](../integrations/chatgpt/README.md). The delivery record describes an existing deployed MCP endpoint and a prepared ChatGPT package, with outstanding verification/submission steps. Recheck current status before implementation; do not rebuild this work from scratch or equate an endpoint/package with a published integration.
+- Reuse [the ChatGPT delivery record](../docs/chatgpt-plugin.md) and [package source](../integrations/chatgpt/README.md). Check the release and installation evidence there before updating public copy.
 - This direction reopens the historical assumptions about there being no Pro tier in [the site design decisions](../docs/marketing-site-design.md#decision-index), particularly D2 and D12. Reconcile affected claims when the offering ships; this task does not establish a public launch date.
 
 ## Research findings and writing principles
@@ -47,13 +47,10 @@ Research consulted on 17 November 2026; recheck changing platform guidance durin
 ### 1. Establish current product facts
 
 - [x] Obtain the API contract and supported MCP tool/skill inventory. Record the source version and distinguish available, preview and planned functionality.
-  - MCP inventory done (ten tools and shared skill, source revision recorded below). The production API contract is now available at `https://app.sidebadger.me/api/docs`; OpenAPI 3.1.0, API version 1.0.0. Current delivery evidence and remaining release/entitlement checks are below.
+  - Authenticated discovery confirmed 13 tools on shared release `74c8588b4095`. The 117 tools in shared source (`fb32640dc` with consent changes in `c0e0f7ace`) belong to a future release. Use only verified deployed capabilities for current copy. The production API contract is now available at `https://app.sidebadger.me/api/docs`; OpenAPI 3.1.0, API version 1.0.0. Current delivery evidence and remaining release/entitlement checks are below.
 - [ ] Confirm Pro activation, API authentication, access revocation, quotas/rate limits, account and group permissions, and behaviour when Pro expires or is downgraded. Document supported behaviour rather than designing it in marketing copy.
   - The 19 November application review is a historical baseline. The published OpenAPI contract now describes authentication per operation; that no longer waits for an upstream contract. Pro entitlements, billing, quotas and downgrade/expiry behaviour still need current upstream verification and must not be inferred from the contract's availability.
-- [x] Confirm whether MCP and each plugin require Pro, which clients are supported, and which installations/listings are actually public.
-  - Confirmed 19 November: MCP has no Pro or other entitlement check (any verified account can link); ChatGPT and Claude are the target clients; nothing is public. Whether MCP/plugins should be Pro is an open owner decision (Dependencies).
-- [ ] Reconcile stale or contradictory content. A candidate identified during research is the how-it-works currency explanation versus newer conversion wording; verify against the current app before changing it.
-  - The established currency/conversion/count/limit corrections were implemented on 19 November, and the AI-assistant registry now records the owner's 22 November production confirmation. The dated list below records those fixes; remaining upstream policy and future-plan checks stay separate.
+- [ ] Confirm the entitlement decision for MCP and each plugin, supported clients and any public installation links before publishing setup instructions. The November source review found no MCP Pro check. The owner confirmed custom connections separately from public listings.
 - [ ] Audit blanket claims such as "everything is free", "no daily limits" and "no subscriptions" against the new offering. State the scope of free-app claims and Pro API limits precisely; check policies as well as pricing.
   - Current-copy audit and rewording have progressed: no-ads/no-paid-tier promises were removed on 22 November; pricing metadata now describes included free features, and "totally free"/"completely free" are banned by the existing substitutions gate (25 November). Verify plan-specific limits and policies when the paid offering is implemented; its price/scope cannot be invented here.
 
@@ -78,7 +75,7 @@ API documentation creation and delivery in this section belong to `wl-bill-split
 
 - [ ] Choose the documentation location and page structure. Provide a public, indexable integration overview linking to API, MCP, ChatGPT and Claude setup guides; final paths are to be settled during implementation.
 - [ ] **API overview and quickstart (base project):** create and serve documentation stating the Pro requirement before setup, showing how to obtain access, identifying the verified production base URL/version, and providing a working request/response example and troubleshooting for missing entitlement or authentication. Render that source in the tenant site.
-- [ ] **API reference (base project):** create and serve the authoritative machine-readable contract (OpenAPI if supported by the implementation) and documentation covering authentication, scopes/permissions, endpoint inputs/outputs, amounts/currencies/dates, pagination, errors, rate limits, retries/idempotency where supported, and version/deprecation guidance. Keep executable examples aligned with that contract upstream; the tenant consumes and renders it.
+- [ ] **API reference (base project):** extend the published OpenAPI contract with documentation covering authentication, scopes/permissions, endpoint inputs/outputs, amounts/currencies/dates, pagination, errors, rate limits, retries/idempotency where supported, and version/deprecation guidance. Keep executable examples aligned with that contract upstream; the tenant consumes and renders it.
   - Machine-readable contract delivered at `/api/docs` (25 November); its tenant viewer is now implemented as an unpublished preview. Full authored documentation coverage and examples remain upstream work.
 - [x] **Tenant renderer:** consume the base project's documentation delivery contract at runtime, with safe rendering, accessible loading/error states and verified browser/CSP access. Confirm that upstream documentation updates appear without rebuilding this site, and that an unavailable source does not block the build. Do not bundle a documentation snapshot as a fallback.
   - Implemented and verified as the unpublished English-only `/developers/api/` preview on 28 November; publication remains open. See the implementation slice below for source ownership, supported rendering and acceptance evidence.
@@ -100,7 +97,7 @@ The 19 November ownership clarification applies to API documentation: the existi
 - [x] Serve a page's Markdown representation at its existing canonical URL when the request explicitly prefers `Accept: text/markdown`. Respect media-type quality values and exclusions (`q=0`); define and test tie handling. Missing headers, `*/*` alone and normal browser requests should continue to receive HTML. Do not use User-Agent detection.
 - [x] Return `Content-Type: text/markdown; charset=utf-8` for Markdown and include `Accept` in `Vary` on both negotiated representations, preserving existing dimensions such as `Accept-Encoding`. Verify variant separation through the actual nginx/proxy/cache configuration; headers alone are not evidence of correct cache behaviour. Use validators appropriate to each representation.
   - Implemented, checked against the packaged nginx image, and verified through the public proxy on 19 November (see Deployed Markdown verification). Caveat: Markdown's `Vary` is `Accept` only because the proxy does not compress it; compression is a shared-proxy follow-up and must then add `Accept-Encoding`.
-- [ ] Provide discoverable Markdown links for clients that cannot set request headers. Decide their URL convention within the site's URL policy and link them from the integration/docs overview; document content negotiation there too.
+- [ ] Link the existing Markdown representations from the integration overview and explain content negotiation.
   - HTML alternate links and `index.md` assets are implemented. Linking and explaining them in the future public integration/docs overview remains open.
 - [x] Preserve locale, publication status, noindex rules, canonical identity and link destinations. Never expose preview/unpublished pages through generated Markdown. Preserve launch-link routing and do not publish private app/account data.
 - [x] Add focused checks for content parity, working links, negotiation preferences, response types, redirects/404s, HEAD requests, and alternating HTML/Markdown requests through the deployed serving stack. Run tests serially with one worker.
@@ -112,8 +109,8 @@ The 19 November ownership clarification applies to API documentation: the existi
 - [ ] Register new site pages as unpublished first. Follow the site's URL helpers, launch-link component, content schemas, translation/review rules and strict-mode deployment gate. Decide API-reference localisation deliberately within those rules rather than adding English fallback at localized URLs.
 - [ ] Run the appropriate site checks for the eventual changes and browser checks where layout/navigation changes. Run all tests serially with one worker and ensure no other controlled test run is active first.
 - [ ] Publish only links and capabilities whose release status has been verified. Keep upcoming integration drafts in preview until ready.
-- [ ] Establish a small, fixed evaluation set of realistic discovery and integration tasks. Record assistant/model/date, recommendations, factual errors, cited URLs, successful setup and task completion before and after changes. Repeat observations to account for variation; distinguish citations from actual use.
-  - baseline recorded 2026-11-19 (Codex, web search); repeat with other assistants
+- [ ] Repeat the existing fixed evaluation set across assistants. Record assistant/model/date, recommendations, factual errors, cited URLs, successful setup and task completion before and after changes. Repeat observations to account for variation; distinguish citations from actual use.
+  - The first baseline used Codex with web search on 19 November 2026.
 - [ ] Use existing Search Console and first-party launch measurement where applicable. Do not introduce third-party analytics as part of this work.
 
 ## Discovery evaluation
@@ -161,7 +158,9 @@ The Codex sandbox could not resolve `sidebadger.me`, so these two fetches were r
 | [Homepage](https://sidebadger.me/) | "# Split group costs without the drama." / "Side Badger tracks who paid for what, in 133 currencies, and suggests who pays whom, so your group settles up in fewer payments." / "For housemates, couples, trips, and celebrations." | Partly. Capability and audience are present but split over three lines. The words "bill-splitting app" never appear, and the heading is a slogan. |
 | [Pricing](https://sidebadger.me/pricing/) | "# Side Badger is free" / "Free. No ads. No daily limits." / "It costs nothing. We checked." then "Every feature, for every group, with no paid tier." and the feature list | Pricing is self-contained for the free app; it says nothing about what the product is. "No paid tier" becomes false when Pro ships (contradiction 7). |
 
-Also observed: Markdown link text carries the screen-reader suffix, e.g. `[Start a group External link](…)`. This is a Markdown-generation defect in `scripts/markdown/`, not copy.
+The November sample included “External link” in the launch link text.
+`renderMarkdown` in `scripts/markdown/index.mjs` now removes the redundant
+screen-reader markers from launch and comparison links.
 
 ### Observed gaps and hypotheses for section 2
 
@@ -241,15 +240,15 @@ build produced 1,249 pages and 1,131 Markdown representations, and all 187 outpu
 
 ## Dependencies to resolve during implementation
 
-Status after the 19 November fact-finding. Nothing here is decided by the evidence; each is one owner or base-project action.
+Use the current checklist above for release status. The November snapshots below preserve the research baseline.
 
 - **Base project:** the OpenAPI contract and runtime delivery endpoint now exist at `/api/docs` (25 November). Confirm Pro access/entitlements, full documentation and examples. The tenant viewer is an unpublished preview; documentation availability does not prove a Pro offering has launched.
 - **Base project:** Pro implementation (entitlements, billing, quotas, downgrade and expiry behaviour) and the matching terms and privacy changes (terms section 7 currently forbids direct API use).
 - **Owner:** Pro price and what Pro includes.
-- **Owner:** whether MCP and the ChatGPT/Claude plugins require Pro (code has no check; today any verified account can link).
-- **Owner and base project:** Claude plugin and connector packaging, distribution route and submission; ChatGPT publisher verification, reviewer cases, walkthrough video, upload and submission (all still open).
-- **Base project:** confirm whether production runs the ten-tool MCP set and phone/complete-plugin acceptance in ChatGPT and Claude.
-- **This repository, after the Pro decision:** fix the contradictions above (starting with 133 currencies), reword "free"/"no paid tier" claims, then write the integration overview and Markdown links for it (the open section 4 item).
+- **Owner** — decide whether MCP and packaged integrations require Pro.
+- **Tenant** — follow the [ChatGPT delivery task](./chatgpt-plugin-delivery.md) for approval, publication and checks of the exact version on web, desktop and mobile. Verify the public link before adding it.
+- **Shared and tenant projects** — establish the Claude connector and package distribution routes and verify their actual capabilities before writing installation steps.
+- **This repository** — review pricing claims once the offer is defined and add the integration overview and its Markdown links. The currency and blanket free-tier corrections are recorded below.
 - **Shared proxy follow-up:** compress `text/markdown` (and keep `Vary: Accept-Encoding`).
 - Final documentation hosting, public URLs and localisation approach.
 
@@ -260,7 +259,7 @@ Public `GET https://app.sidebadger.me/api/docs` returned HTTP 200 with
 OpenAPI 3.1.0, titled "Billsplit public API", API version 1.0.0, with 115 paths
 and a tenant-relative `/api` server URL. The response SHA-256 was
 `faabe1458455fb2e75599e5645db7a1e8af0facb163c875ca952d55e9793eb87`.
-This supersedes the older observations below that `/api/docs` and an OpenAPI
+This supersedes the initial observations that `/api/docs` and an OpenAPI
 contract do not exist. Do not copy the contract into this repository or fetch it
 during the marketing build; the endpoint remains the upstream source.
 
@@ -352,40 +351,23 @@ substantive findings in this readiness update.
 
 ## Product facts — 19 November 2026 (historical baseline)
 
-Evidence only; no site copy, i18n or YAML was changed. Labels: **Available** (in code at the revision, behaviour observed or source-read), **Preview**, **Planned**, **Unknown**.
-
-Source inspected (read-only, `git show`/`git grep`, no builds): base project `wl-bill-splitter`, checkout `/Users/nickpomfret/projects/wl-bill-splitter/wl-bill-splitter_1`, branch `main`, commit `e2b559e2b2` (2026-11-19 09:08 UTC). The sibling path `/Users/nickpomfret/projects/wl-bill-splitter` is only a parent directory of that checkout. Source facts describe that revision, not proof of what is deployed. Public probes were made against production on 19 November.
-
-### API and Pro
-
-- **No public external API: Planned.** `docs/`, `tasks/chatgpt-claude-mcp-plugins.md` (Decision 5: "the REST API stays internal", no OpenAPI) and a search of `server/src` and `packages/shared/src` find no API keys, no external auth scheme, no OpenAPI/contract file and no versioning. Public probes of `https://app.sidebadger.me/api/openapi.json` and `/api/docs` return 404. REST routes (`packages/shared/src/api/routes.ts`, `server/src/routes/route-config.ts`) are browser-internal; OAuth tokens are accepted only by `/api/mcp`.
-- **No Pro tier in code: Planned.** No entitlement, billing, plan or quota code exists (`server/src`, `packages/shared/src`, `webapp-v2/src`). `tasks/deferred/pro-account-ideas.md` (29 October) lists API access as an unselected idea with "no tier definition, price, entitlement duration or feature selection". The 19 November owner direction (API is Pro) has no implementation yet. Pro price, quotas, downgrade/expiry behaviour: **Unknown**; owner/base-project decisions.
-- **No runtime documentation delivery endpoint: Unknown/Planned.** None exists. Confirm the endpoint and format with the base project; do not invent one here.
-- **Existing limits (Available, internal, not a Pro quota).** Per-user mutation rate limit, production `__RATE_LIMIT_ACTIONS_PER_MINUTE=1000` (`server/.env.instanceproduction`; `tasks/deferred/rate-limiting.md`, HTTP 429); per-user upload quota, production `__UPLOAD_RATE_LIMIT=30` per `__UPLOAD_RATE_WINDOW_MS=600000` (10 minutes) (`server/src/services/UploadRateLimiter.ts`). There is no daily quota in code.
-- **Terms of service currently forbid direct API use (Available, policy).** `src/content/policies/terms-of-service.md` prohibits accessing the Service's APIs directly "except through an integration we supply or expressly authorise". A Pro API needs a terms change upstream.
-
-### MCP and plugins
-
-- **MCP server: Available in code; production endpoint live.** `https://app.sidebadger.me/api/mcp`, stateless Streamable HTTP, `POST` only (GET/DELETE answer 405) (`tasks/chatgpt-claude-mcp-plugins.md` Agreed Design; `nginx/templates/billsplit.conf.template`). Public probe: unauthenticated `POST` returns 401 with `WWW-Authenticate: Bearer resource_metadata="https://app.sidebadger.me/.well-known/oauth-protected-resource/api/mcp"`; both discovery documents return JSON (scopes `groups`, `expenses`; PKCE `S256`; `client_id_metadata_document_supported: true`; grants `authorization_code`, `refresh_token`).
-- **Auth/account linking: Available.** OAuth 2 with CIMD public clients (allowlisted client hosts `chatgpt.com`, `claude.ai`, per Decision 2) and PKCE, using the ordinary Side Badger login and approval page; tokens have audience `https://app.sidebadger.me/api/mcp` and work only there. Existing group permissions are the only boundary (no MCP-specific permission layer). Unverified-email accounts cannot write (`docs/user-features.md`).
-- **Tool inventory: ten tools confirmed (Available in code).** `server/src/mcp/tool-contracts.ts` defines `list_groups`, `list_group_members`, `list_group_expenses`, `get_group_balances`, `create_expense`, `record_settlement`, `search`, `list_activity`, `upload_receipt`, `get_receipt_scan`. The shared skill is `integrations/skills/manage-shared-expenses/SKILL.md`. Not covered: editing/deleting records, group creation or management, invitations, lists, polls (the app task lists these as later scope). `record_settlement` records a payment; it does not move money. Whether production already runs this tool set: **Unknown** (only unauthenticated probes were possible).
-- **Receipt handling over MCP: Available.** JPEG, PNG and WebP are scanned; PDFs are stored but not scanned; HEIC is refused (`server/src/mcp/McpTools.ts`). The web app converts HEIC to JPEG in the browser first (`docs/guides/webapp-and-style-guide.md`), so web and MCP differ.
-- **MCP entitlement: Unknown (owner decision).** No entitlement check exists in `server/src/mcp/`; today any verified account can link. Pro is not required in code.
-- **Supported clients.** ChatGPT (web; the staging personal plugin works in the owner's phone ChatGPT per the 8 November user report, with no trace recorded) and Claude connectors are the targets. No other client is documented or tested. Complete-plugin phone acceptance and Claude acceptance: **Unknown/not done**.
-- **ChatGPT plugin: Preview (package prepared, not submitted).** `integrations/chatgpt/` (`plugin.json`, `mcp.json`, icon) plus the shared skill build the 0.2.0 ZIP (`docs/chatgpt-plugin.md`). The production reviewer fixtures were seeded on 8 November, but reviewer cases, walkthrough video, OpenAI publisher/domain verification, upload and submission are all still open (`tasks/chatgpt-claude-mcp-plugins.md`, "Remaining submission preparation"). This agrees with `docs/chatgpt-plugin.md`; that record's "Readiness as of 2026-10-21" section is older than the app task and still lists the reviewer account as unprovisioned.
-- **Claude plugin: Planned.** The separate Claude plugin bundle (MCP plus skills) was deferred on 9 October; the owner's later instruction to deliver MCP plus skills for Claude supersedes that, but no Claude package, listing or submission exists. Claude connector and plugin are submitted separately; do not reuse ChatGPT packaging assumptions.
-- **What is public today.** The MCP endpoint and its OAuth discovery are reachable on the internet and a user can connect a personal custom MCP connection themselves. No ChatGPT or Claude directory listing exists, no installable public plugin, no public API, no API documentation, and no Pro plan. Site copy must not present any of these as available.
+The initial source inspection used shared revision `e2b559e2b2`. The November
+probes predated the public OpenAPI document and found a live, unlisted MCP
+endpoint with ten tools in source. The later production API checks and the
+[tenant delivery evidence](../docs/chatgpt-plugin.md) supersede those results.
+The review found no Pro implementation. Existing upload and mutation limits
+are separate from any future plan quotas.
 
 ### Product claims
 
-- **Currencies: 133, not 140 (Available).** `packages/shared/src/currency-data.ts` holds 133 entries (no cryptocurrencies or metals). Commit `8c5be4f32` (2026-11-05, "Remove currencies unavailable from the FX provider") reduced the list; the site still says 140.
+- The shared currency list fell to 133 in `8c5be4f32`. The site correction is recorded below.
 - **Conversion (Available).** Optional and per expense or payment: the user picks another currency, the app fetches a rate through `GET /fx/rate` (`server/src/fx/FxHandlers.ts`, `server/src/services/fx/FxService.ts`, an external provider at `f-eggs.snowmonkey.co.uk`), the user can edit it, and the rate is stored with the expense; the original amount is kept (`docs/user-features.md`, "Currency and conversion"). A group may set a conversion currency. Balances are otherwise per currency. The app does not exchange money. Rate source quality ("current", "real-time") beyond the provider call: **Unknown**; site registry already bans "real-time rates".
 - **Split methods: equal, exact amounts, percentage only (Available).** No shares or by-item method (`docs/user-features.md`, "Add, edit, copy and remove expenses"). Participants can be excluded; the payer may be outside the split.
-- **Receipts (Available).** Image receipts are analysed (Gemini on Google Vertex AI, `server/src/services/ai/VertexAIGeminiClient.ts`); suggestions are editable. An expense holds up to three attachments of up to 10 MB each (`VALIDATION_LIMITS.MAX_ATTACHMENTS_PER_ITEM`, `MAX_RECEIPT_SIZE_BYTES` in `packages/shared/src/constants.ts`). No scan quota in code. Site wording about formats is accurate for the web app.
+- **Receipts (Available).** Image receipts are analysed (Gemini on Google Vertex AI, `server/src/services/ai/VertexAIGeminiClient.ts`); suggestions are editable. An expense holds up to three attachments of up to 10 MB each (`VALIDATION_LIMITS.MAX_ATTACHMENTS_PER_ITEM`, `MAX_RECEIPT_SIZE_BYTES` in `packages/shared/src/constants.ts`). The review found no separate daily scan quota. Upload limits still apply. Site wording about formats is accurate for the web app.
 - **Offline: not available.** No offline mode; the service worker (`webapp-v2/src/serviceWorker.ts`) handles push and badges only and has no fetch handler or cache. Registration and login need a connection.
-- **Accounts: required.** Email and password registration with email verification; unverified users can browse, join from a link and delete their account, but ordinary changes need a verified email (`docs/user-features.md`). No guest access. Google and Apple sign-in are planned (`tasks/apple-and-google-sign-in.md`).
-- **Limits (Available).** `packages/shared/src/constants.ts`: 50 members per group, 100 lists per group with 200 items each, 50 polls per group with 2 to 10 options, 3 attachments on a comment up to 5 MB. Amount cap 999,999.99 is the base limit; `getAmountCap` in `packages/shared/src/currencies.ts` multiplies it for 86 currencies with an `amount_cap_multiple`, so "the same number applies to every currency" is imprecise. No cap on groups, expenses or payments in code.
-- **"Free", "no ads", "no daily limits", "no subscriptions": true of the app today.** The terms state "The Service is currently provided free of charge" and reserve the right to introduce fees and subscriptions (`src/content/policies/terms-of-service.md`, section 1); section 1.1 permits sponsored/affiliate recommendations, so "no ads" holds only while none ship (the registry already notes this). The privacy policy says the private applications use no third-party analytics or advertising trackers; site claims are scoped "In the app", which is accurate. None of these claims survives an unqualified reading once a Pro API exists.
+- **Accounts: required.** Email and password registration with email verification; unverified users can browse, join from a link and delete their account, but ordinary changes need a verified email (`docs/user-features.md`). No guest access. Google and Apple sign-in remain deferred.
+- **Limits (Available).** `packages/shared/src/constants.ts`: 50 members per group, 100 lists per group with 200 items each, 50 polls per group with 2 to 10 options, 3 attachments on a comment up to 5 MB. Amount cap 999,999.99 is the base limit; `getAmountCap` in `packages/shared/src/currencies.ts` applies the configured `amount_cap_multiple`, so "the same number applies to every currency" is imprecise. No cap on groups, expenses or payments in code.
+- The November review predated the removal of blanket free-tier and advertising promises. Recheck actual pricing and policies before adding plan comparisons.
 
 ### Deployed Markdown verification
 
@@ -397,19 +379,18 @@ Run 19 November 2026 against `https://sidebadger.me`, sequentially, bounded time
 - `Vary: Accept` present on both representations. HTML also carries `Vary: Accept-Encoding` and is Brotli-compressed on request (ETag becomes weak). Markdown carries `Vary: Accept` only and is never compressed, even with `Accept-Encoding: gzip, br` (the shared proxy omits `text/markdown` from its compression types). Follow-up for the shared proxy, not changed here: add `text/markdown` to compression and then keep `Vary: Accept-Encoding`.
 - `Cache-Control: no-cache` on both; no shared-cache evidence either way. `Link: <canonical>; rel="canonical"` on Markdown; `/pricing/index.md` serves Markdown with `X-Robots-Tag: noindex`.
 
-## Contradictions to fix
+## Copy review outcomes
 
-Counted against the facts above. Paths are in this repository; "now" is the current wording.
-
-1. **Currency count (140 should be 133, source `packages/shared/src/currency-data.ts` at `e2b559e2b2`; commit `8c5be4f32`).** `src/i18n/en.ts:138` (home hero lede), `:250` (pricing feature), `:266` (limits table); `src/data/features.ts:377`, `:391`, `:404` (claim id `multi-currency.140-currencies`, referenced by `compare/splitwise`, `features/multiple-currencies`, `guides/how-to-split-a-trip-paid-in-several-currencies` and `use-cases/group-trips`); `src/data/substitutions.ts:17`; `src/content/compare/splitwise/en.yaml:113`; `src/content/features/multiple-currencies/en.yaml:15,17,19,103,114`; `src/content/guides/how-to-split-a-trip-paid-in-several-currencies/en.yaml:68`; `src/content/use-cases/group-trips/en.yaml:22,24`. The draft homepage paragraph in this task also says 140. Replacing the number changes every locale; take the claim id rename into account. **Fixed 2026-11-19 in English and all 38 locales, back-checked blind (CF-check).** (also renamed the claim id to `multi-currency.currency-count`).
-2. **How-it-works omits conversion (incomplete rather than false).** `src/content/pages/how-it-works/en.yaml:49` and `:101` say balances are kept per currency and stop there; `features/multiple-currencies`, `settle-up` and the guides say an expense can be converted at a fetched, editable rate, and a group can auto-convert. Source: `docs/user-features.md` "Currency and conversion". Add the conversion sentence in both places. **Fixed 2026-11-19 in English and all 38 locales, back-checked blind (CF-check).** (conversion sentence added in both places (per-expense conversion only; the group conversion currency was left out of how-it-works)).
-3. **"No limit" on receipt scans.** `src/i18n/en.ts:283` says "No limit", but uploads share a per-user quota (30 per 10 minutes in production, `server/src/services/UploadRateLimiter.ts`). `pricing.faq.q3` (`:238`) already says "no daily cap" correctly; align the limits table (for example "No daily cap"). **Fixed 2026-11-19 in English and all 38 locales, back-checked blind (CF-check).** (now "No daily cap").
-4. **"The same number applies to every currency" (`src/i18n/en.ts:261`, and `src/content/features/multiple-currencies/en.yaml:116`, `src/content/guides/how-to-split-a-trip-paid-in-several-currencies/en.yaml:64` "One cap, whatever the money").** The cap is 999,999.99 in the currency's own units multiplied by an `amount_cap_multiple` for some currencies (`packages/shared/src/currencies.ts`). Check which currencies have multiples and word precisely (`src/data/features.ts:393` has the same shape). **Fixed 2026-11-19 in English and all 38 locales, back-checked blind (CF-check).** (reworded in the limits table, feature page, trip guide, group-trips FAQ, split-expenses and the registry; 85 of 133 currencies have a higher cap, so the guide's yen and rupiah examples were corrected too).
-5. **AI-assistant registry status — resolved.** `src/data/features.ts` now marks the capability available, cites the shared tool contracts/implementation and records the owner's 22 November production confirmation for custom ChatGPT/Claude connections. It explicitly distinguishes those connections from unpublished directory listings and packages.
-6. **Stale evidence note.** `src/data/features.ts:966-970` says "no service worker" as evidence for no offline use. There is a push-only service worker with no cache; the conclusion (no offline) stands, the evidence text should say so. **Fixed 2026-11-19** (internal registry only; registry evidence now describes the push-only service worker).
-7. **Will become false when Pro ships (not wrong today).** Resolved on 22 November 2026: the site no longer promises no ads or no paid tier (`tasks/brag-not-absences.md` in git history), so the line references below are out of date. "No paid tier", "everything is free", "nothing held back for a premium plan": `src/i18n/en.ts:234`, `:236`, `:247`; "Free. No ads. No daily limits." strings at `:77`, `:140`, `:141`, `:209`, `:258`, `:285`, `:286`; `src/data/substitutions.ts:11`; `src/content/compare/splitwise/en.yaml:20,23,26,89,139`. Reword at the same time as the Pro offering, scoped to the free app.
-8. **Upstream (base project, not this repo).** Terms of service section 7 (Acceptable Use) prohibits direct API access except through an authorised integration; needs updating before a public Pro API.
-9. **Unverifiable provider claim.** `src/data/features.ts:436` says rates come from "the owner's f-eggs service, which polls the 1Forge market-data API". The application only shows it calls an f-eggs endpoint; the upstream provider is not visible in app code. Keep it internal (registry only; no page prints it).
+- On 19 November the site corrected the currency count to 133, described
+  expense conversion, distinguished daily scan limits from upload quotas and
+  corrected currency-specific caps in English and 38 locales. The registry also
+  records that the service worker supports push without offline caching.
+- On 22 November the site removed promises of no advertising or paid tier
+  and distinguished custom assistant connections from directory listings.
+- Before publishing API access guidance, check the current upstream terms
+  on direct use and confirm entitlements. Keep the FX data supplier out of
+  public copy unless verified. The application call alone identifies only
+  the immediate service.
 
 ## Implementation record — 18 November 2026
 
@@ -423,10 +404,10 @@ The first implementation slice is Markdown delivery. It is local work, not a dep
 
 ### Upstream documentation inventory
 
-Read-only source review used the clean shared application checkout `wl-bill-splitter/wl-bill-splitter_1` at `cd8b1755259c278bf896e0d114d205ff9e89860a`. This records source evidence, not a claim that this exact revision is deployed.
-
-- `server/src/mcp/tool-contracts.ts` defines ten tools: `list_groups`, `list_group_members`, `list_group_expenses`, `get_group_balances`, `create_expense`, `record_settlement`, `search`, `list_activity`, `upload_receipt` and `get_receipt_scan`. Use these contracts and `integrations/skills/manage-shared-expenses/SKILL.md` as the reference for concrete workflows; do not imply that tools cover every web-app action.
-- The receipt contract scans JPEG, PNG and WebP. PDFs are stored but not scanned; HEIC is refused. These client-specific limits must be checked before generalising website receipt claims to integration guides.
-- Creates require a confirmed concrete operation; MCP's `retryKey` maps to a shared client request ID. Do not document the old `mcp_write_receipts` storage mechanism as the public retry contract: `tasks/retire-mcp-write-receipts.md` records an ongoing migration. Explain observable retry behaviour from current contracts.
-- `tasks/chatgpt-claude-mcp-plugins.md` is newer than this site's October delivery snapshot. It keeps public submission and mobile acceptance open, with a user instruction to test phone availability later. Reconcile those records before promising availability in ChatGPT mobile or publishing installation instructions. The current owner instruction for Claude MCP plus skills supersedes older Claude-bundle deferrals.
-- No OpenAPI-named contract was found in the inspected checkout. `tasks/deferred/pro-account-ideas.md` still describes API access as a candidate rather than a released Pro service. The owner's current API-is-Pro direction is confirmed here, but public API authentication, entitlements and a stable external contract still need to come from the application work. Do not turn browser-internal endpoints into a claimed public API.
+The initial review used shared application revision `cd8b175525`. The later
+production API checks above supersede that snapshot. Use the deployed OpenAPI
+contract for API behaviour and the matching release of `server/src/mcp/tool-contracts.ts`
+and `integrations/skills/manage-shared-expenses/SKILL.md` for MCP workflows.
+Describe observable retry behaviour, confirmation and file limits for each client.
+A published contract alone does not establish pricing, entitlement or a public
+plugin listing.

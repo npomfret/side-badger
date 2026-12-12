@@ -1,6 +1,13 @@
 # Notes for fluent reviewers
 
-This is the input for the detailed human translation review planned before a marketing drive (follow-ups, "Fluent review"). On 20 November 2026, Codex reviewed 22 locales in full, reading every UI key and every content entry against the English. Its fixes were back-checked blind by separate agents and recorded as `checked` by `CX-review`. The review did not mark anything `reviewed` (D8, D31), so every locale is still `noindex`.
+This is input for fluent human translation review before a marketing drive.
+[i18n.md](./i18n.md#translation-wording-and-review) owns the wording and review
+rules; [restructure D8 and D31](./marketing-site-design.md#restructure-decision-index)
+govern indexability. On 20 November 2026, Codex reviewed 22 locales in full,
+reading every UI key and content entry against English. Separate agents blindly
+back-checked its fixes and recorded `checked` with `CX-review`. That pass assigned
+no human `reviewed` status. These are dated observations, not a current defect
+inventory or evidence that any locale has since received human approval.
 
 - **Reviewed:** ar, bn, cy, da, de, es, eu, fa, fr, ga, hi, it, ja, ko, nl-BE, no, pcm, pt, ro, te, ur and zh.
 - **Not reviewed yet:** cs, el, fi, hr, hu, id, is, lv, ph, pl, sl, sr, sv, sw, tr and uk. The owner deferred them on 20 November 2026.
@@ -8,6 +15,14 @@ This is the input for the detailed human translation review planned before a mar
 - **Score:** each verdict line rates the locale before the fixes, from 1 (poor) to 5 (reads natively).
 
 Each section below holds the reviewer's verdict and the points it left for a fluent human.
+
+Additional review prompts retained from the redesign follow-ups: check whether
+`pricing.faq.q2.answer` uses the English quotation or a clearly labelled
+translation; check German du/Sie consistency, Serbian's Latin “AI”, Portuguese
+“enquetes” against the European Portuguese convention, and Nigerian Pidgin's
+English-identical `identicalApproved` values. These are prompts to inspect current
+text, not newly confirmed defects. The Arabic brand-spelling question was
+resolved by retaining Latin “Side Badger”, as recorded in the coordinator's notes.
 
 ## ar
 

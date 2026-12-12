@@ -50,6 +50,30 @@ references remain meaningful; later owner decisions and the current registries o
 | D18 | Use the Side Badger brand and current year for the site copyright. |
 | D19 | Disclose real amount limits and keep worked examples valid. The original single-cap assumption is superseded: consult the current currency-aware evidence and claims in `src/data/features.ts`. |
 
+## Restructure decision index
+
+Code comments also cite “restructure Dn”, from the earlier site restructure.
+Those numbers are a separate namespace from the site-plan index above: for
+example, restructure D10 concerns policy delivery, while site-plan D10 concerns
+receipt scanning. Preserve both meanings. Current implementation details live in
+[project-guide.md](./project-guide.md), [site-structure.md](./site-structure.md)
+and [i18n.md](./i18n.md).
+
+| ID | Durable decision and current qualification |
+|---|---|
+| D8 | A page in a locale is indexable only when it is published and its review status is `reviewed` (fluent human) or `legacy`. Every other built page carries `noindex` and is left out of the sitemap and `hreflang`. |
+| D10 | Legal policies are not copied into this repository. Static policy shells fetch the current Markdown (`/api/policies/<id>/text`) and publication date (`/current`) from the production app API in the visitor's browser. The build never calls that API. Failed, empty or malformed responses and the 10-second timeout show a translated message and Retry button, with no policy text. This replaces the committed-snapshot design of 14 October 2026. Legal pages have no Markdown alternate because their built HTML is a shell. Localized policy URLs show the English policy with a translated English-only notice, mark the text `lang="en"`, and carry `noindex`. |
+| D11 | Long-form localized copy lives in YAML content collections, one file per page per locale, validated by Zod schemas in `src/content/schemas.ts`. Rich text is inline Markdown only. |
+| D16 | The English internal feature registry lives in `src/data/features.ts`, with `use-cases.ts` and `types.ts`. |
+| D20 | Feature and use-case hubs live at `/features/` and `/use-cases/`; articles live under `/guides/<slug>/`. The wait for search data before building them was lifted on 21 October 2026. |
+| D24 | No third-party font requests. Latin, Cyrillic and Greek locales use self-hosted Inter and Space Grotesk; Arabic-script and Indic locales add a self-hosted Noto Sans subset; CJK locales use system fonts. |
+| D27 | Social cards are language-neutral 1200×630 PNGs built by `src/pages/og/[card].png.ts`; the localized title is in `og:title`. |
+| D28 | First-party launch counts come from nginx at `/go/app/` and `/go/register/`, without IP, user agent or referrer in the counter record. The original blanket “no client analytics” decision is superseded: optional Cloudflare Web Analytics is off by default and follows the eligibility, consent and withdrawal rules in [project-guide.md](./project-guide.md#optional-website-analytics). It is not installed in the private app. |
+| D31 | Agents translate (`machine`); an independent agent back-translates and compares (`checked`). Only `checked` or `reviewed` content reaches `main`. `checked` pages ship for visitors but remain `noindex` until a named fluent human sets `reviewed`; agents never assign that status. |
+| D33 | Product screenshots come from repeatable fictional demo scenarios in the app repository. Manual English captures may use `placeholder-en` on English pages only. Scripted localized captures must use the correct locale; see the shot list below. |
+| D36 | Inner-page acceptance thresholds are Lighthouse mobile performance ≥ 90, LCP ≤ 2.5 s, CLS ≤ 0.05, accessibility ≥ 98, SEO 100 on indexable pages, script at load ≤ 10 KB gzip and total transfer ≤ 300 KB. No third-party requests occur with optional analytics off; opted-in analytics follows D28. `scripts/lighthouse-local.sh` measures the lab thresholds. Recheck current script sizes when adding JavaScript rather than relying on an old headroom measurement. |
+| D38 | English content can be developed before translations in English-first mode, but `main` runs strict: every locale must be complete before production deployment. Preview and pseudo-locale flags are confined to local and browser-test builds. |
+
 ## Product feature registry
 
 `src/data/features.ts` owns feature status, evidence, limits and approved claim IDs;

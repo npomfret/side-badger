@@ -49,7 +49,8 @@ shared release `74c8588b4095`. ChatGPT discovered thirteen authenticated tools i
 each environment; private web rehearsals are described below. Saved public-package
 and other client acceptance remain open. No credentials, tokens or
 reviewer login details are
-included. The public listing has not yet been submitted or published.
+included. The owner submitted 0.2.5 on 12 December 2026; the portal confirms
+**In review**, MCP **Configured**, and **Not published**.
 
 To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.5.zip`
 in a shared bill-splitter checkout pinned to the recorded thirteen-tool release
@@ -111,7 +112,10 @@ Production and staging now run `74c8588b4095`: the narrow receipt-upload
 annotation correction is deployed, all thirteen tools remain available, and the
 saved App's new MCP scan reports **No findings in latest MCP scan**.
 Saved public-version client cases remain
-unproven; the private production rehearsal is separate evidence.
+unproven; the private production rehearsal is separate evidence. The owner
+submitted this version on 12 December. Live readback in pomo corp / Default
+project confirms 0.2.5 In review, Configured and Not published. No replacement
+upload, review cancellation or publication was performed.
 
 Version 0.2.4 adds the verified production walkthrough URL and release notes
 describing its actual coverage and editing. The canonical shared builder produced
@@ -343,8 +347,8 @@ initial reviewed ZIP was uploaded in the company project as
 `asdk_app_6b1c675f70f48191be21d685299c0023`. Imported branding visibly matches
 Side Badger / Pomocorp, the badger icon, Finance and the expected URLs,
 capabilities and skill. That initial entry was later deleted with owner approval
-and replaced by the current entry recorded above. Nothing has been submitted or
-published.
+and replaced by the current entry recorded above. That deleted initial entry was
+never submitted; the current 0.2.5 version is In review and Not published.
 
 For its production MCP connection, the portal allows ownership proof on a parent
 hostname. Set Challenge Base URL to `https://sidebadger.me`; its draft-specific
@@ -357,15 +361,18 @@ The Challenge Base URL field did not persist across drawer reopens, so set it
 again when verifying. After the Mac was unlocked on 12 December, Verify Domain
 returned Domain verified. Closing the drawer and reading the saved App confirmed
 Configured, Authorized and Domain verified, with no MCP scan findings. Exact
-public-version client cases remain unproven: the public draft still returned
-Plugin not found in the verified publishing account after configuration completed.
+public-version client cases remain unproven: before submission, the public draft
+returned Plugin not found in the verified publishing account after configuration
+completed.
 
 The secure review fields now contain the documented dedicated sample account
 and private sign-in instructions. Saving succeeded and the blocking incomplete
 review-information finding cleared. Credentials and those instructions are not
 in source or the ZIP. The review form shows all supported countries, five
 positive and three negative cases, the correct walkthrough URL and release notes.
-No owner attestations were checked; the draft remains Not submitted / Not published.
+The owner completed the declarations and submitted the version. Live portal
+readback on 12 December confirms In review / Not published; the agent did not
+accept the declarations or submit on the owner's behalf.
 
 The October staging checks covered reads and expense preparation, with an
 owner-reported saved expense. The December web rehearsal above adds observed
@@ -374,7 +381,7 @@ Native desktop/phone and token refresh/revocation remain unexecuted.
 An expense's time is not required: the date is a plain date with an IANA time
 zone, and the time defaults to local noon.
 
-This draft is **not ready for public submission**:
+Version 0.2.5 is **submitted for review**. Release evidence and remaining checks:
 
 1. The earlier shared application deployment reached production as release
    `4a9fc82ad977` using the canonical backup/migrate/rollout workflow. Services are
@@ -401,16 +408,15 @@ This draft is **not ready for public submission**:
 4. Use the existing pomo corp / Default project and Pomocorp publishing identity
    verified above. The saved developer name and production OAuth are verified.
    Domain verification and saved configuration readback passed on 12 December.
-   The six publisher declarations remain unchecked, pending the owner's current
-   confirmation. Review is Not submitted; publication is Not published.
+   The owner completed the publisher declarations and submitted 0.2.5.
+   Review is In review; publication is Not published.
 5. Run the outstanding saved public-version cases below. The existing accounts
    and fixtures were rechecked; secure reviewer fields and the hosted walkthrough
    are supplied. Preserve those fixtures and keep credentials in secure fields.
 
 Live HTTP evidence is saved in `tmp/chatgpt-submission/` (uncommitted). Local
 archive checks do not replace OpenAI schema validation, tool scans or review.
-A draft upload has completed; no review submission, approval or publication has
-occurred.
+Review submission is confirmed; approval and publication have not occurred.
 
 ## Local verification
 
@@ -548,12 +554,12 @@ ZIP. Do not label cases passed before running them.
 
 ## Submit and publish
 
-After the open checks pass, upload the ZIP through **With MCP**: there is no
-`.app.json` and no app ID. Connect OAuth and resolve required metadata/tool
-findings. Submit for review with the dedicated
-account and video. Approval does not publish the plugin: the owner chooses
-**Publish plugin** after release authorization. Verify a fresh user can discover,
-install, connect and use the public listing, then record its URL.
+The current 0.2.5 submission is In review. Preserve the submitted package and
+connection while awaiting OpenAI's decision; changes must follow the saved-draft
+and review-lock rules. Approval does not publish the plugin: use **Publish plugin**
+for the intended approved release after release authorization. Verify a fresh
+user can discover, install, connect and use the public listing, including the
+mobile receipt flow, then record its URL.
 
 References rechecked 2026-12-11:
 

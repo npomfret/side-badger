@@ -37,6 +37,10 @@ inventory, ordinary entry prompts and reviewer cases against the deployed tools.
 
 ### Start here
 
+**Submitted; awaiting OpenAI review.** The owner submitted 0.2.5 on 12 December
+2026. Live portal readback confirms In review, MCP Configured and Not published
+in pomo corp / Default project. Do not reupload or cancel this active review.
+
 Work from `/Users/nickpomfret/projects/side-badger` for this tenant delivery task.
 The readiness audit below is complete; its temporary agent ownership and no-test
 restrictions have ended. The standing rule remains: targeted tests run serially,
@@ -59,8 +63,8 @@ annotation correction is deployed as `74c8588b4095` on staging and production;
 the saved App's latest MCP scan has no findings. The matching domain proof is
 live (Verify #20 / Deploy #16 passed). On 12 December the portal's Verify Domain
 action succeeded and saved readback shows MCP configuration Configured. Final
-saved-version client cases remain unproven; the six publisher declarations await
-the owner's current confirmation before submission.
+saved-version client cases remain unproven. The owner completed the publisher
+declarations and submitted the version; live readback confirms In review.
 The private staging web rehearsal is complete: installation/OAuth, thirteen-tool
 discovery, visible skill activation, reads/search, receipt creation with an
 attachment, a recorded settlement, exact write replays and negative cases were
@@ -74,7 +78,7 @@ and visible shared-skill activation were verified. The eventual saved public
 package still needs its own checks. The production walkthrough has been
 recorded and cut to 3:28; export review and hosting checks passed. The saved
 0.2.5 ZIP includes its real URL. Domain verification and production OAuth have
-passed. Saved-version client checks and publisher declarations remain open.
+passed. Approval, publication and public client checks remain open.
 Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
@@ -84,12 +88,12 @@ organization **pomo corp**, **Default project**
 (`proj_0LqMWe8YF0D391E28KWZleCW`), developer identity **Pomocorp**. Reuse the
 account that published ffs.guru; do not ask the publisher to choose it again.
 Its live portal setup was verified in Safari on 11 December 2026. Side Badger's
-recreated 0.2.5 draft is saved in that project with authorized OAuth.
+recreated 0.2.5 version is In review in that project with authorized OAuth.
 
 Privacy review, reviewer scenarios/demo and portal work
 follow the delivery checklist. Keep credentials out of source and packages,
-reuse the existing fixtures, and retain the publisher's separate submission/legal
-declarations and release authorization before publication.
+reuse the existing fixtures, preserve the active review and confirm the intended
+approved release and release authorization before publication.
 
 ### Completed tenant readiness audit, 11 December 2026
 
@@ -182,12 +186,15 @@ declarations and release authorization before publication.
   list removes restrictions. The publisher chose all available countries on
   11 December 2026; 0.2.2 explicitly sets `publication.countries: []`.
   The saved portal form now visibly shows All supported countries.
-- [ ] Upload the final ZIP with its production MCP connection, complete the
+- [x] Upload the final ZIP with its production MCP connection, complete the
   draft-specific domain challenge and OAuth, resolve metadata/skill/tool scan
   findings, and verify the saved package version, review cases, branding,
   targeting and authentication. Record exact plugin/App/submission IDs.
-- [ ] Have the publisher complete the current legal declarations and submit;
-  track actual In review, approval and publication separately. Publish only
+  OAuth, domain verification, required scans and imported metadata passed;
+  the privacy-policy automated assessment remains inconclusive and non-blocking.
+- [x] Have the publisher complete the legal declarations and submit. The owner
+  submitted on 12 December; live portal readback confirms 0.2.5 In review.
+- [ ] Track approval and publication separately. Publish only
   with release authorization, then verify the public installation and mobile
   receipt flow. Existing private acceptance is not public acceptance.
 
@@ -632,8 +639,9 @@ consent without manual modification. Consent for the expected groups/expenses
 permissions completed, the portal shows Authorized, and its scan discovered the
 exact thirteen-tool inventory recorded in this guide. The secure reviewer
 credentials and private instructions were restored; the incomplete-review-details
-finding cleared. The skill scan passed. The publisher's declarations remain
-unchecked; review is Not submitted and publication Not published.
+finding cleared. The skill scan passed. At this earlier setup stage the publisher
+declarations remained unchecked; the owner subsequently completed submission on
+12 December, with In review confirmed below.
 
 The tool finding was `upload_receipt` using `openWorldHint: false` while its
 guarded downloader accepts arbitrary public HTTPS destinations, as previously
@@ -665,13 +673,18 @@ with no MCP findings. No app or portal entry was deleted or recreated again.
 
 The company ChatGPT account `nick-openai@snowmonkey.co.uk` was reached through the
 normal account switch. On 12 December, after configuration completed, the public
-draft URL still returned Plugin not found in that confirmed account; final
+draft URL returned Plugin not found in that confirmed account before submission; final
 public-draft client access/cases remain unproven. The original personal test
 account was restored and the temporary preview tab closed. The review dialog
 contains a prepared private note disclosing that limitation, the completed
 private production rehearsal, edited demo and direct published privacy-policy
 endpoint for the inconclusive non-blocking automated assessment. Its six legal
-declarations remain unchecked and Submit remains disabled; nothing was submitted.
+declarations were left unchecked for the owner. The owner then reported completing
+submission. Live readback on 12 December confirms the same plugin's version 0.2.5
+In review, MCP Configured and Not published in pomo corp / Default project. The
+agent did not check declarations, click Submit, replace the ZIP, cancel review or
+publish. The prepared private note was not separately read back after submission.
+Await OpenAI's review decision; approval and public client acceptance remain open.
 The earlier private production rehearsal remains distinct evidence. Do not
 create another MCP App merely to bypass an incomplete public configuration.
 

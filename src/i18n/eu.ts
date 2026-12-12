@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Hasi talde bat. Partekatu esteka.',
   'home.hero.ctaPrimary': 'Hasi talde bat',
   'home.hero.ctaSecondary': 'Ikusi nola funtzionatzen duen',
-  'home.hero.fact.assistants': 'ChatGPT eta Claude konexio pertsonalizatu baten bidez',
+  'home.hero.fact.assistants': 'Konektatu ChatGPT edo Claude zerbitzura',
   'home.hero.fact.conversion': 'Doako moneta-bihurketa',
   'home.hero.fact.scanning': 'Doako ordainagiri-eskaneatze automatikoa',
   'home.hero.replay': 'Berriro erreproduzitu',

@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Start een groep. Deel een link.',
   'home.hero.ctaPrimary': 'Start een groep',
   'home.hero.ctaSecondary': 'Zo werkt het',
-  'home.hero.fact.assistants': 'ChatGPT en Claude via een aangepaste verbinding',
+  'home.hero.fact.assistants': 'Koppel aan ChatGPT of Claude',
   'home.hero.fact.conversion': 'Gratis valuta omrekenen',
   'home.hero.fact.scanning': 'Gratis automatisch bonnetjes scannen',
   'home.hero.replay': 'Opnieuw afspelen',

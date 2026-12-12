@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Tosaigh grúpa. Roinn nasc.',
   'home.hero.ctaPrimary': 'Tosaigh grúpa',
   'home.hero.ctaSecondary': 'Féach conas a oibríonn sé',
-  'home.hero.fact.assistants': 'ChatGPT agus Claude trí nasc saincheaptha',
+  'home.hero.fact.assistants': 'Ceangail le ChatGPT nó Claude',
   'home.hero.fact.conversion': 'Tiontú airgeadra saor in aisce',
   'home.hero.fact.scanning': 'Scanadh uathoibríoch admhálacha saor in aisce',
   'home.hero.replay': 'Seinn arís',

@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'గ్రూప్ మొదలుపెట్టండి. లింక్ షేర్ చేయండి.',
   'home.hero.ctaPrimary': 'గ్రూప్ మొదలుపెట్టండి',
   'home.hero.ctaSecondary': 'ఇది ఎలా పనిచేస్తుందో చూడండి',
-  'home.hero.fact.assistants': 'అనుకూల కనెక్షన్ ద్వారా ChatGPT మరియు Claude',
+  'home.hero.fact.assistants': 'ChatGPT లేదా Claudeతో కనెక్ట్ అవ్వండి',
   'home.hero.fact.conversion': 'ఉచిత కరెన్సీ మార్పిడి',
   'home.hero.fact.scanning': 'ఉచిత ఆటోమేటిక్ రసీదు స్కానింగ్',
   'home.hero.replay': 'మళ్లీ ప్లే చేయండి',

@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'یک گروه بسازید. یک لینک بفرستید.',
   'home.hero.ctaPrimary': 'یک گروه بسازید',
   'home.hero.ctaSecondary': 'ببینید چطور کار می‌کند',
-  'home.hero.fact.assistants': 'ChatGPT و Claude از طریق اتصال سفارشی',
+  'home.hero.fact.assistants': 'به ChatGPT یا Claude وصل شوید',
   'home.hero.fact.conversion': 'تبدیل ارز رایگان',
   'home.hero.fact.scanning': 'اسکن خودکار رسید رایگان',
   'home.hero.replay': 'پخش دوباره',

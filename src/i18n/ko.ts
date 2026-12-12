@@ -126,7 +126,7 @@ export default {
   'home.group.title': '그룹을 만들고 링크를 공유하세요.',
   'home.hero.ctaPrimary': '그룹 만들기',
   'home.hero.ctaSecondary': '사용 방법 보기',
-  'home.hero.fact.assistants': '사용자 지정 연결로 ChatGPT와 Claude 이용',
+  'home.hero.fact.assistants': 'ChatGPT 또는 Claude 연결',
   'home.hero.fact.conversion': '무료 환율 변환',
   'home.hero.fact.scanning': '무료 자동 영수증 스캔',
   'home.hero.replay': '다시 재생',

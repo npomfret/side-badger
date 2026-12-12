@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Magsimula ng grupo. Magbahagi ng link.',
   'home.hero.ctaPrimary': 'Magsimula ng grupo',
   'home.hero.ctaSecondary': 'Tingnan kung paano ito gumagana',
-  'home.hero.fact.assistants': 'ChatGPT at Claude sa pamamagitan ng custom na koneksyon',
+  'home.hero.fact.assistants': 'Ikonekta sa ChatGPT o Claude',
   'home.hero.fact.conversion': 'Libreng pag-convert ng pera',
   'home.hero.fact.scanning': 'Libreng awtomatikong pag-scan ng resibo',
   'home.hero.replay': 'I-play ulit',

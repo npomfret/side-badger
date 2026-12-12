@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Stofnaðu hóp. Deildu tengli.',
   'home.hero.ctaPrimary': 'Stofnaðu hóp',
   'home.hero.ctaSecondary': 'Sjáðu hvernig þetta virkar',
-  'home.hero.fact.assistants': 'ChatGPT og Claude með sérsniðinni tengingu',
+  'home.hero.fact.assistants': 'Tengdu við ChatGPT eða Claude',
   'home.hero.fact.conversion': 'Ókeypis gjaldmiðlabreyting',
   'home.hero.fact.scanning': 'Ókeypis sjálfvirk kvittanaskönnun',
   'home.hero.replay': 'Spila aftur',

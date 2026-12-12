@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'ग्रुप शुरू करें। लिंक शेयर करें।',
   'home.hero.ctaPrimary': 'ग्रुप शुरू करें',
   'home.hero.ctaSecondary': 'देखें यह कैसे काम करता है',
-  'home.hero.fact.assistants': 'कस्टम कनेक्शन से ChatGPT और Claude',
+  'home.hero.fact.assistants': 'ChatGPT या Claude से जुड़ें',
   'home.hero.fact.conversion': 'मुफ्त करेंसी कन्वर्शन',
   'home.hero.fact.scanning': 'मुफ्त स्वचालित रसीद स्कैन',
   'home.hero.replay': 'दोबारा चलाएं',

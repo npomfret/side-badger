@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Sāciet grupu. Kopīgojiet saiti.',
   'home.hero.ctaPrimary': 'Sāciet grupu',
   'home.hero.ctaSecondary': 'Skatīt, kā tas darbojas',
-  'home.hero.fact.assistants': 'ChatGPT un Claude ar pielāgotu savienojumu',
+  'home.hero.fact.assistants': 'Savienojiet ar ChatGPT vai Claude',
   'home.hero.fact.conversion': 'Bezmaksas valūtu konvertēšana',
   'home.hero.fact.scanning': 'Bezmaksas automātiska čeku skenēšana',
   'home.hero.replay': 'Atskaņot vēlreiz',

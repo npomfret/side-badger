@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Începe un grup. Trimite un link.',
   'home.hero.ctaPrimary': 'Începe un grup',
   'home.hero.ctaSecondary': 'Vezi cum funcționează',
-  'home.hero.fact.assistants': 'ChatGPT și Claude printr-o conexiune personalizată',
+  'home.hero.fact.assistants': 'Conectează-te la ChatGPT sau Claude',
   'home.hero.fact.conversion': 'Conversie valutară gratuită',
   'home.hero.fact.scanning': 'Scanare automată gratuită a chitanțelor',
   'home.hero.replay': 'Redă din nou',

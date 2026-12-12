@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Заведіть групу. Поділіться посиланням.',
   'home.hero.ctaPrimary': 'Заведіть групу',
   'home.hero.ctaSecondary': 'Подивитися, як це працює',
-  'home.hero.fact.assistants': 'ChatGPT і Claude через власне підключення',
+  'home.hero.fact.assistants': 'Підключіть ChatGPT або Claude',
   'home.hero.fact.conversion': 'Безкоштовна конвертація валют',
   'home.hero.fact.scanning': 'Безкоштовне автоматичне сканування чеків',
   'home.hero.replay': 'Відтворити ще раз',

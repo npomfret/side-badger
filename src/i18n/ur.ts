@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'گروپ شروع کریں۔ لنک شیئر کریں۔',
   'home.hero.ctaPrimary': 'گروپ شروع کریں',
   'home.hero.ctaSecondary': 'دیکھیں یہ کیسے کام کرتا ہے',
-  'home.hero.fact.assistants': 'حسبِ ضرورت کنکشن کے ذریعے ChatGPT اور Claude',
+  'home.hero.fact.assistants': 'ChatGPT یا Claude سے جڑیں',
   'home.hero.fact.conversion': 'مفت کرنسی تبدیلی',
   'home.hero.fact.scanning': 'مفت خودکار رسید اسکیننگ',
   'home.hero.replay': 'دوبارہ چلائیں',

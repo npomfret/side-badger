@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Anzisha kikundi. Shiriki kiungo.',
   'home.hero.ctaPrimary': 'Anzisha kikundi',
   'home.hero.ctaSecondary': 'Tazama inavyofanya kazi',
-  'home.hero.fact.assistants': 'ChatGPT na Claude kupitia muunganisho maalumu',
+  'home.hero.fact.assistants': 'Unganisha na ChatGPT au Claude',
   'home.hero.fact.conversion': 'Ubadilishaji wa sarafu bila malipo',
   'home.hero.fact.scanning': 'Kuskana risiti kiotomatiki bila malipo',
   'home.hero.replay': 'Cheza tena',

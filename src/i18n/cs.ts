@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Založte skupinu. Sdílejte odkaz.',
   'home.hero.ctaPrimary': 'Založte skupinu',
   'home.hero.ctaSecondary': 'Podívejte se, jak to funguje',
-  'home.hero.fact.assistants': 'ChatGPT a Claude přes vlastní připojení',
+  'home.hero.fact.assistants': 'Propojte s ChatGPT nebo Claude',
   'home.hero.fact.conversion': 'Převod měn zdarma',
   'home.hero.fact.scanning': 'Automatické skenování účtenek zdarma',
   'home.hero.replay': 'Přehrát znovu',

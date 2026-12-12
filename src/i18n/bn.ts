@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'গ্রুপ শুরু করুন। লিঙ্ক শেয়ার করুন।',
   'home.hero.ctaPrimary': 'গ্রুপ শুরু করুন',
   'home.hero.ctaSecondary': 'কীভাবে কাজ করে দেখুন',
-  'home.hero.fact.assistants': 'কাস্টম সংযোগের মাধ্যমে ChatGPT ও Claude',
+  'home.hero.fact.assistants': 'ChatGPT বা Claude-এর সঙ্গে যুক্ত করুন',
   'home.hero.fact.conversion': 'বিনামূল্যে মুদ্রা রূপান্তর',
   'home.hero.fact.scanning': 'বিনামূল্যে স্বয়ংক্রিয় রসিদ স্ক্যানিং',
   'home.hero.replay': 'আবার চালান',

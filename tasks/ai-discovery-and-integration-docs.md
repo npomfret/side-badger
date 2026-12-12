@@ -57,7 +57,7 @@ Research consulted on 17 November 2026; recheck changing platform guidance durin
 ### 2. Improve product discovery copy
 
 - [x] Review the homepage opening paragraph so it names Side Badger as a bill-splitting app, its audiences and concrete supported capabilities in one concise passage.
-  - Updated 12 December 2026. The hero names receipt scanning, bill splitting in 133 currencies, balances and free browser access. The shorter opening now leaves the four audience examples to the homepage scenarios. The assistant claim specifies a custom connection. Recheck against Pro messaging when Pro ships.
+  - Updated 12 December 2026. The hero names receipt scanning, bill splitting in 133 currencies, balances and free browser access. The shorter opening now leaves the four audience examples to the homepage scenarios. The assistant line reads “Connect to ChatGPT or Claude”. Recheck against Pro messaging when Pro ships.
 - [ ] Review feature/use-case pages for explicit task-to-capability explanations: unequal contributions, excluding absent participants, group-trip currencies and tracking payments made elsewhere.
 - [ ] Make key FAQ answers self-contained, with verified account requirements, supported splits, currency behaviour, money-transfer boundaries, connectivity needs and plan limits.
   - Partly done 2026-11-19: ten answers chosen from the discovery-evaluation gaps (accounts, connectivity, recording versus moving money, split methods, currency conversion) now open with a complete factual sentence, in every locale (back-checked blind, CX-check). Plan limits wait for the Pro decision; repeat the evaluation set afterwards.

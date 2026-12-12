@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'グループを作って、リンクを共有。',
   'home.hero.ctaPrimary': 'グループを作る',
   'home.hero.ctaSecondary': '使い方を見る',
-  'home.hero.fact.assistants': 'カスタム接続でChatGPTやClaudeと連携',
+  'home.hero.fact.assistants': 'ChatGPTまたはClaudeと連携',
   'home.hero.fact.conversion': '通貨換算が無料',
   'home.hero.fact.scanning': 'レシートの自動スキャンが無料',
   'home.hero.replay': 'もう一度再生',

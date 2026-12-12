@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Perusta ryhmä. Jaa linkki.',
   'home.hero.ctaPrimary': 'Perusta ryhmä',
   'home.hero.ctaSecondary': 'Katso, miten se toimii',
-  'home.hero.fact.assistants': 'ChatGPT ja Claude mukautetun yhteyden kautta',
+  'home.hero.fact.assistants': 'Yhdistä palveluun ChatGPT tai Claude',
   'home.hero.fact.conversion': 'Ilmainen valuutanmuunnos',
   'home.hero.fact.scanning': 'Ilmainen automaattinen kuittiskannaus',
   'home.hero.replay': 'Toista uudelleen',

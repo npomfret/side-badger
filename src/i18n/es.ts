@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Crea un grupo. Comparte un enlace.',
   'home.hero.ctaPrimary': 'Crea un grupo',
   'home.hero.ctaSecondary': 'Ver cómo funciona',
-  'home.hero.fact.assistants': 'ChatGPT y Claude mediante una conexión personalizada',
+  'home.hero.fact.assistants': 'Conecta con ChatGPT o Claude',
   'home.hero.fact.conversion': 'Conversión de divisas gratis',
   'home.hero.fact.scanning': 'Escaneo automático de recibos gratis',
   'home.hero.replay': 'Volver a reproducir',

@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Cychwyn grŵp. Rhannu dolen.',
   'home.hero.ctaPrimary': 'Cychwyn grŵp',
   'home.hero.ctaSecondary': 'Gweld sut mae\'n gweithio',
-  'home.hero.fact.assistants': 'ChatGPT a Claude drwy gysylltiad personol',
+  'home.hero.fact.assistants': 'Cysylltu â ChatGPT neu Claude',
   'home.hero.fact.conversion': 'Trosi arian cyfred am ddim',
   'home.hero.fact.scanning': 'Sganio derbynebau awtomatig am ddim',
   'home.hero.replay': 'Chwarae eto',

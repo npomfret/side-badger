@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Ξεκινήστε μια ομάδα. Μοιραστείτε έναν σύνδεσμο.',
   'home.hero.ctaPrimary': 'Ξεκινήστε μια ομάδα',
   'home.hero.ctaSecondary': 'Δείτε πώς λειτουργεί',
-  'home.hero.fact.assistants': 'ChatGPT και Claude μέσω προσαρμοσμένης σύνδεσης',
+  'home.hero.fact.assistants': 'Συνδεθείτε με το ChatGPT ή το Claude',
   'home.hero.fact.conversion': 'Δωρεάν μετατροπή νομισμάτων',
   'home.hero.fact.scanning': 'Δωρεάν αυτόματη σάρωση αποδείξεων',
   'home.hero.replay': 'Επανάληψη',

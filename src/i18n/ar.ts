@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'ابدأ مجموعة. وشارك رابطاً.',
   'home.hero.ctaPrimary': 'ابدأ مجموعة',
   'home.hero.ctaSecondary': 'شاهد كيف يعمل',
-  'home.hero.fact.assistants': 'ChatGPT وClaude عبر اتصال مخصّص',
+  'home.hero.fact.assistants': 'اتصل بـ ChatGPT أو Claude',
   'home.hero.fact.conversion': 'تحويل العملات مجانًا',
   'home.hero.fact.scanning': 'مسح الإيصالات تلقائيًا مجانًا',
   'home.hero.replay': 'تشغيل مرة أخرى',

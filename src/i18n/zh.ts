@@ -126,7 +126,7 @@ export default {
   'home.group.title': '建一个群组，分享一个链接。',
   'home.hero.ctaPrimary': '创建群组',
   'home.hero.ctaSecondary': '了解使用方式',
-  'home.hero.fact.assistants': '通过自定义连接使用 ChatGPT 和 Claude',
+  'home.hero.fact.assistants': '连接 ChatGPT 或 Claude',
   'home.hero.fact.conversion': '免费货币换算',
   'home.hero.fact.scanning': '免费自动扫描收据',
   'home.hero.replay': '再播放一次',

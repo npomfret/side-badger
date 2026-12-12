@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Bir grup kurun. Bir bağlantı paylaşın.',
   'home.hero.ctaPrimary': 'Bir grup kurun',
   'home.hero.ctaSecondary': 'Nasıl çalıştığını gör',
-  'home.hero.fact.assistants': 'Özel bağlantı üzerinden ChatGPT ve Claude',
+  'home.hero.fact.assistants': 'ChatGPT’ye veya Claude’a bağlan',
   'home.hero.fact.conversion': 'Ücretsiz para birimi dönüştürme',
   'home.hero.fact.scanning': 'Ücretsiz otomatik makbuz tarama',
   'home.hero.replay': 'Tekrar oynat',

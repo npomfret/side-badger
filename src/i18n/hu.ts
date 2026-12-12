@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Indíts csoportot. Oszd meg a linket.',
   'home.hero.ctaPrimary': 'Indíts csoportot',
   'home.hero.ctaSecondary': 'Nézd meg, hogyan működik',
-  'home.hero.fact.assistants': 'ChatGPT és Claude egyéni kapcsolaton keresztül',
+  'home.hero.fact.assistants': 'Kapcsolódj a ChatGPT-hez vagy a Claude-hoz',
   'home.hero.fact.conversion': 'Ingyenes valutaátváltás',
   'home.hero.fact.scanning': 'Ingyenes automatikus nyugtaszkennelés',
   'home.hero.replay': 'Újrajátszás',

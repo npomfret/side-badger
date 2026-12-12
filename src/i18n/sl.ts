@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Ustanovi skupino. Deli povezavo.',
   'home.hero.ctaPrimary': 'Ustanovi skupino',
   'home.hero.ctaSecondary': 'Poglej, kako deluje',
-  'home.hero.fact.assistants': 'ChatGPT in Claude prek povezave po meri',
+  'home.hero.fact.assistants': 'Poveži se s ChatGPT ali Claude',
   'home.hero.fact.conversion': 'Brezplačno pretvarjanje valut',
   'home.hero.fact.scanning': 'Brezplačno samodejno skeniranje računov',
   'home.hero.replay': 'Predvajaj znova',

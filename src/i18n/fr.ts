@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Lancez un groupe. Partagez un lien.',
   'home.hero.ctaPrimary': 'Lancez un groupe',
   'home.hero.ctaSecondary': 'Voir comment ça marche',
-  'home.hero.fact.assistants': 'ChatGPT et Claude via une connexion personnalisée',
+  'home.hero.fact.assistants': 'Connectez Side Badger à ChatGPT ou à Claude',
   'home.hero.fact.conversion': 'Conversion de devises gratuite',
   'home.hero.fact.scanning': 'Scan automatique des reçus gratuit',
   'home.hero.replay': 'Rejouer',

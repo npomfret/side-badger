@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Mulai grup. Bagikan tautan.',
   'home.hero.ctaPrimary': 'Mulai grup',
   'home.hero.ctaSecondary': 'Lihat cara kerjanya',
-  'home.hero.fact.assistants': 'ChatGPT dan Claude lewat koneksi khusus',
+  'home.hero.fact.assistants': 'Hubungkan ke ChatGPT atau Claude',
   'home.hero.fact.conversion': 'Konversi mata uang gratis',
   'home.hero.fact.scanning': 'Pemindaian struk otomatis gratis',
   'home.hero.replay': 'Putar lagi',

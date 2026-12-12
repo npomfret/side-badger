@@ -126,7 +126,7 @@ export default {
   'home.group.title': 'Start group. Share link.',
   'home.hero.ctaPrimary': 'Start group',
   'home.hero.ctaSecondary': 'See how e dey work',
-  'home.hero.fact.assistants': 'ChatGPT and Claude with connection wey you set up yourself',
+  'home.hero.fact.assistants': 'Link am to ChatGPT or Claude',
   'home.hero.fact.conversion': 'Free currency conversion',
   'home.hero.fact.scanning': 'Free automatic receipt scanning',
   'home.hero.replay': 'Play am again',

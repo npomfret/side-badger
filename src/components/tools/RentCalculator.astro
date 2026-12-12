@@ -79,8 +79,6 @@ const messagesJson = JSON.stringify(messages).replace(/</g, '\\u003c');
   data-mode="room"
   inert
 >
-  <p class="sc-privacy">{t('tools.split.privacy', locale)}</p>
-
   <div class="sc-layout">
     <div class="sc-inputs">
       <section class="sc-panel" aria-labelledby="rc-rent-heading">
@@ -152,13 +150,19 @@ const messagesJson = JSON.stringify(messages).replace(/</g, '\\u003c');
 
       <div data-ref="result" hidden>
         <h4 id="rc-shares-heading">{t('tools.rent.sharesHeading', locale)}</h4>
-        <ul class="rc-shares" role="list" aria-labelledby="rc-shares-heading" data-ref="shares"></ul>
-        <p class="sc-hint">{t('tools.rent.amountsHint', locale)}</p>
-        <p class="sc-hint rc-zero" data-ref="zeroNote" hidden></p>
-        <div class="rc-app">
-          <p data-ref="appStep"></p>
-          <p data-ref="appBills" hidden>{t('tools.rent.appBills', locale)}</p>
-        </div>
+        <p class="sc-hint">{t('home.expenses.splitExact', locale)}</p>
+        <ul class="rc-shares" role="list" aria-labelledby="rc-shares-heading" data-ref="exactShares"></ul>
+        <details class="rc-percentages">
+          <summary id="rc-percentage-label">{t('tools.split.splitPercent', locale)}</summary>
+          <p data-ref="percentageSummary"></p>
+          <p class="sc-hint">{t('tools.rent.amountsHint', locale)}</p>
+          <ul class="rc-shares" role="list" aria-labelledby="rc-percentage-label" data-ref="shares"></ul>
+          <p class="sc-hint rc-zero" data-ref="zeroNote" hidden></p>
+          <div class="rc-app">
+            <p data-ref="appStep"></p>
+            <p data-ref="appBills" hidden>{t('tools.rent.appBills', locale)}</p>
+          </div>
+        </details>
       </div>
 
       <ToolResultFooter pageId={pageId} locale={locale} />
@@ -315,7 +319,18 @@ const messagesJson = JSON.stringify(messages).replace(/</g, '\\u003c');
     min-inline-size: 0;
   }
 
-  /* Result: a card for each person, the whole percentage first */
+  .rc-percentages {
+    margin-block-start: var(--space-md);
+  }
+
+  .rc-percentages summary {
+    cursor: pointer;
+    padding-block: var(--space-sm);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  /* A card for each person in each breakdown. */
   .rc-shares {
     display: grid;
     gap: var(--space-sm);

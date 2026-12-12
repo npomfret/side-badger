@@ -1,8 +1,8 @@
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "CX-review"
-  date: "2026-11-20"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 identicalApproved:
   - example.people.0.name
   - example.people.1.name
@@ -27,13 +27,13 @@ sections:
     items:
       - "**Por tamanho do quarto.** Parte da renda paga a cozinha, a casa de banho e a sala, que todos usam. Tu escolhes essa parte (40% para começar) e ela é dividida em partes iguais. O resto vai pela área dos quartos, para o quarto grande pagar mais e o quartinho ter o desconto que merece."
       - "**Por rendimento.** Cada pessoa paga da renda uma fatia igual à fatia que ganha do total. Se juntares contas partilhadas, elas seguem as mesmas partes."
-  - heading: "Como funcionam as contas"
+  - heading: "Por percentagem"
     body: "Cada pessoa recebe primeiro uma parte exata e depois uma percentagem inteira, porque os números inteiros são mais fáceis de escrever e de discutir. O arredondamento usa o método do maior resto: cada pessoa fica com o número inteiro abaixo da sua parte, e os pontos que sobram vão para quem perdeu mais. As percentagens somam sempre 100. No apartamento abaixo, os 40% partilhados dão 13,33% a cada um. O quarto da Priya tem 16 dos 38 m² do apartamento, por isso 60% × 16/38 dá 25,26%, e com os 13,33% fica em 38,6%, que arredonda para 39%. O Tom e a Aisha ficam com 32% e 29%, e 39 + 32 + 29 dá 100. Cada valor é essa percentagem da renda: 39% de 1 950 £ são 760,50 £."
   - heading: "Depois, escreve-o no Side Badger"
     body: "Para a história toda, fita métrica incluída, vê [como dividir a renda pelo tamanho dos quartos](page:guide/how-to-split-rent-by-room-size), ou [quando um dos dois ganha mais](page:guide/how-to-split-bills-with-a-partner-who-earns-more) para casais."
     items:
       - "**Adiciona a renda.** No teu grupo, escolhe **Adicionar despesa**, indica em **Quem pagou?** quem pagou ao senhorio e deixa toda a gente em **Dividir entre**."
-      - "**Escolhe Percentagem.** Em **Como dividir**, escolhe **Percentagem** e escreve as percentagens inteiras. O formulário avisa-te se não somarem 100."
+      - "Escolha **Valores exatos** para introduzir o valor a pagar por cada pessoa. Use **Percentagem** apenas para o exemplo acima com percentagens arredondadas."
       - "**Copia-a no mês seguinte.** Abre a renda do mês passado e escolhe **Copiar despesa**. A divisão vai com ela."
   - heading: "O que a calculadora não faz"
     items:

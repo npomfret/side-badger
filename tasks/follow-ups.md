@@ -31,12 +31,24 @@ review input in [fluent-review-notes.md](../docs/fluent-review-notes.md).
 - [ ] From **18 December 2026**, compare four weeks before and after the
   20 November receipt-hero release using `/go/register/` with
   `from=home&cta=hero`. The 21 November redesign is part of that same observation
-  window. A change in clicks is a signal, not proof of causation.
+  window. Segment the later change to the hero and calculator navigation
+  by actual deployment time. Compare `cta=tool-result` and `cta=footer-cta`
+  for each calculator alongside home launches. These are clicks, not completed
+  registrations. A change in clicks is a signal, not proof of causation.
 - [ ] Record production PageSpeed Insights and available CrUX field data against
   p75 LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. Keep lab results separate from
   field evidence and record when field data is unavailable.
 
 ## Release quality and maintenance
+
+- [ ] Validate calculator messages and locale at the browser boundary in
+  `src/components/tools/{rent,split}-calculator.ts`. Both currently accept
+  missing JSON as `{}`, assert its type and default a missing locale to English.
+  Check the required fields against the Astro producers before binding controls.
+  Apply the same check to the position template in `SceneWorlds.astro`.
+  Cover missing and malformed markup with focused tests. In `rent-engine.ts`,
+  pass validated numbers to the calculation instead of parsing twice and
+  casting the second result. Preserve field errors for invalid user input.
 
 - [ ] Arrange fluent human reviews for priority markets before a marketing
   drive, beginning with locales receiving at least 50 monthly Search Console

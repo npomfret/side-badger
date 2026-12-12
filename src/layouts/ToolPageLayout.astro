@@ -61,11 +61,9 @@ const exampleAfter = data.exampleAfter ?? 0;
   ]}
 >
   <article class="content-page tool-page" data-page-type="tool" data-unpublished={page.published ? undefined : ''}>
-    <PageHero h1={data.h1} lead={data.lead} pageId={pageId} locale={locale} example={data.example}>
-      <Fragment slot="action" />
-    </PageHero>
+    <PageHero compact h1={data.h1} lead={data.lead} pageId={pageId} locale={locale} example={data.example} />
 
-    <ContentSection heading={t(tool.heading, locale)} id="calculator">
+    <ContentSection compact heading={t(tool.heading, locale)} id="calculator">
       <Calculator pageId={pageId} locale={locale} />
     </ContentSection>
 
@@ -80,10 +78,3 @@ const exampleAfter = data.exampleAfter ?? 0;
     <CtaBand cta={data.cta} pageId={pageId} locale={locale} />
   </article>
 </BaseLayout>
-
-<style>
-  /* The hero's action slot is empty on a tool page, so its margin would leave a gap */
-  .tool-page :global(.page-hero__cta) {
-    display: none;
-  }
-</style>

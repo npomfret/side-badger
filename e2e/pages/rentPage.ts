@@ -365,9 +365,24 @@ export class RentPage extends ToolPage {
     await expect(this.appStep, 'the sentence about the app, which waits for a result').toBeHidden();
   }
 
-  /** Each person's row, in order: name, whole percentage, amounts and exact share */
+  /** The default amounts should be visible before the optional percentages are opened. */
+  async expectProportionalAmounts(shares: string[]): Promise<void> {
+    await expect(this.shares).toHaveText(shares);
+    await expect(this.result.getByRole('list', { name: 'By percentage' })).toBeHidden();
+  }
+
+  async showPercentages(): Promise<void> {
+    await this.stillOnTheCalculator('showPercentages');
+    const control = this.result.getByText('By percentage', { exact: true });
+    const list = this.result.getByRole('list', { name: 'By percentage' });
+    await expect(list).toBeHidden();
+    await control.click();
+    await expect(list).toBeVisible();
+  }
+
   async expectShares(shares: string[]): Promise<void> {
-    await this.expectShowing('The shares', () => expect(this.shares).toHaveText(shares), () => this.shares.allInnerTexts());
+    const rows = this.result.getByRole('list', { name: 'By percentage' }).getByRole('listitem');
+    await this.expectShowing('Percentage shares', () => expect(rows).toHaveText(shares), () => rows.allInnerTexts());
   }
 
   async expectShareCount(count: number): Promise<void> {

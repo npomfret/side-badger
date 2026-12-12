@@ -1,8 +1,8 @@
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "CX-review"
-  date: "2026-11-20"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 claims:
   - expense-splitting.equal-exact-percentage
   - expense-splitting.copy-last-months-rent
@@ -23,13 +23,13 @@ sections:
     items:
       - "**Selon la taille de la chambre.** Une partie du loyer paie la cuisine, la salle de bains et le salon, que tout le monde utilise. Vous choisissez cette part (40 % pour commencer) et elle est répartie à parts égales. Le reste suit la surface des chambres : la grande chambre paie plus, et le cagibi a droit à la remise qu'il a méritée."
       - "**Selon le revenu.** Chacun paie une part du loyer égale à sa part dans le total des revenus. Ajoutez des factures communes et elles suivent les mêmes parts."
-  - heading: "Comment les calculs fonctionnent"
+  - heading: "Par pourcentage"
     body: "Chaque personne obtient une part exacte, puis un pourcentage entier, parce que les nombres entiers se saisissent et se discutent plus facilement. L'arrondi suit la méthode du plus fort reste : chacun garde l'entier situé juste en dessous de sa part, et les points restants vont à ceux qui ont le plus perdu. Les pourcentages totalisent toujours 100. Dans l'appartement ci-dessous, les 40 % communs font 13,33 % chacun. La chambre de Priya fait 16 des 38 m² de l'appartement, donc 60 % × 16/38 font 25,26 %, auxquels s'ajoutent 13,33 %, soit 38,6 %, arrondis à 39 %. Tom et Aisha arrivent à 32 % et 29 %, et 39 + 32 + 29 font 100. Chaque montant est ce pourcentage du loyer : 39 % de 1 950 £ font 760,50 £."
   - heading: "Saisissez-le ensuite dans Side Badger"
     body: "Pour l'histoire complète, mètre ruban compris, voyez [comment partager le loyer selon la taille des chambres](page:guide/how-to-split-rent-by-room-size), ou [quand l'un des deux gagne plus](page:guide/how-to-split-bills-with-a-partner-who-earns-more) pour les couples."
     items:
       - "**Ajoutez le loyer.** Dans votre groupe, choisissez **Ajouter Dépense**, indiquez qui a payé le propriétaire sous **Qui a payé ?** et gardez tout le monde sous **Divisé entre**."
-      - "**Choisissez Pourcentage.** Sous **Comment diviser**, choisissez **Pourcentage** et saisissez les pourcentages entiers. Le formulaire le signale s'ils ne font pas 100 au total."
+      - "Choisissez **Montants exacts** pour saisir la somme que chacun doit payer. Utilisez **Pourcentage** uniquement pour l’exemple arrondi ci-dessus."
       - "**Copiez-le le mois prochain.** Ouvrez le loyer du mois dernier et choisissez **Copier dépense**. Le partage suit."
   - heading: "Ce que le calculateur ne fait pas"
     items:

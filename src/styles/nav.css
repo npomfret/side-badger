@@ -5,9 +5,7 @@
 
 /* ===== HEADER LINKS (desktop) ===== */
 /*
- * The links show from 80rem up. With all four pages published, a header of 1200px holds the
- * `xx-long` labels only with this compact padding and no wrapping (measured: 1192px needed), and
- * English needs about 990px, so below 80rem the links move into the menu.
+ * Six links share the desktop bar. Below 80rem they move into the menu.
  */
 .nav-links {
   display: flex;
@@ -36,6 +34,7 @@
 }
 
 .nav-links a {
+  font-size: var(--text-sm);
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
@@ -46,7 +45,7 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 2.75rem;
-  padding-inline: 0.625rem;
+  padding-inline: var(--space-sm);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-weight: 500;

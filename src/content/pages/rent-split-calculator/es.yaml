@@ -1,10 +1,10 @@
 # P9 de los briefs de las olas 2 y 3 (tasks/release-2-plan.md). El ejemplo resuelto es el piso de la guía 1
 # (how-to-split-rent-by-room-size); cada número de la prosa es el del ejemplo o la aritmética que se muestra.
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 claims:
   - expense-splitting.equal-exact-percentage
   - expense-splitting.copy-last-months-rent
@@ -29,13 +29,13 @@ sections:
     items:
       - "**Por tamaño de habitación.** Una parte del alquiler paga la cocina, el baño y el salón, que usa todo el mundo. Tú eliges esa parte (un 40 % para empezar) y se divide a partes iguales. El resto va según la superficie de cada dormitorio, así que la habitación grande paga más y el cuartucho se lleva el descuento que se ha ganado."
       - "**Por ingresos.** Cada persona paga del alquiler una porción igual a la que gana del total. Si añades facturas compartidas, siguen las mismas partes."
-  - heading: Cómo funcionan las cuentas
+  - heading: "Por porcentaje"
     body: "Cada persona recibe una parte exacta y luego un porcentaje entero, porque los números enteros son más fáciles de escribir y de discutir. El redondeo usa el método del mayor resto: todos se quedan con el número entero por debajo de su parte, y los puntos que sobran van a quienes más perdieron al redondear. Los porcentajes siempre suman 100. En el piso de abajo, el 40 % compartido son 13,33 % para cada uno. La habitación de Priya ocupa 16 de los 38 m² del piso, así que 60 % × 16/38 es 25,26 %, más 13,33 % da 38,6 %, que se redondea a 39 %. Tom y Aisha salen a 32 % y 29 %, y 39 + 32 + 29 es 100. Cada importe es ese porcentaje del alquiler: el 39 % de 1.950 £ es 760,50 £."
   - heading: Luego escríbelo en Side Badger
     body: "Para la historia completa, cinta métrica incluida, mira [cómo dividir el alquiler según el tamaño de la habitación](page:guide/how-to-split-rent-by-room-size) o, si sois pareja, [cómo dividir las facturas cuando uno de los dos gana más](page:guide/how-to-split-bills-with-a-partner-who-earns-more)."
     items:
       - "**Añade el alquiler.** En tu grupo, elige **Añadir gasto**, elige en **¿Quién pagó?** a quien pagó al casero y deja a todo el mundo en **Dividir entre**."
-      - "**Elige Porcentaje.** En **Cómo dividir**, elige **Porcentaje** y escribe los porcentajes enteros. El formulario avisa si no suman 100."
+      - "Elige **Cantidades exactas** para introducir la cantidad que paga cada persona. Usa **Porcentaje** solo para el ejemplo redondeado de arriba."
       - "**Cópialo el mes que viene.** Abre el alquiler del mes pasado y elige **Copiar gasto**. La división viene con él."
   - heading: Lo que la calculadora no hace
     items:

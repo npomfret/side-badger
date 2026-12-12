@@ -441,7 +441,7 @@ export class HomePage {
     await auditAnimationWait('replay button is shown at rest', () => expect(this.replayButton()).toBeVisible());
     await auditAnimationWait('tooltip starts hidden', () => expect(this.replayTooltip()).toBeHidden());
     // Tab from the link before it, so the focus is keyboard focus
-    await this.region('home.hero.title').getByRole('link', { name: this.string('home.hero.ctaSecondary'), exact: true }).focus();
+    await this.region('home.hero.title').getByRole('link', { name: this.string('nav.splitBill'), exact: true }).focus();
     await this.page.keyboard.press('Tab');
     await auditAnimationWait('Tab reaches the replay button', () => expect(this.replayButton()).toBeFocused());
     await auditAnimationWait('tooltip opens on keyboard focus', () => expect(this.replayTooltip()).toBeVisible());
@@ -476,7 +476,6 @@ export class HomePage {
       this.string('home.hero.without.creepyTracking'),
       this.string('home.hero.without.sellingData'),
       this.string('home.hero.without.appDownload'),
-      this.string('home.hero.without.formFilling'),
     ]));
   }
 

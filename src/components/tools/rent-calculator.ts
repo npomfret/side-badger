@@ -100,6 +100,7 @@ function start(root: HTMLElement): void {
   const peopleLimit = ref(root, 'peopleLimit');
   const status = ref(root, 'status');
   const resultBox = ref(root, 'result');
+  const exactList = ref(root, 'exactShares');
   const sharesList = ref(root, 'shares');
   const zeroNote = ref(root, 'zeroNote');
   const appStep = ref(root, 'appStep');
@@ -321,23 +322,29 @@ function start(root: HTMLElement): void {
     }
     const format = (minor: number) => money.minor(minor, result.currency);
     const withBills = result.billsMinor > 0;
-    sharesList.replaceChildren(
-      ...result.people.map(share => {
+    for (const list of [exactList, sharesList]) {
+      const proportional = list === exactList;
+      list.replaceChildren(...result.people.map(share => {
+        const rent = proportional ? share.exactRentMinor : share.rentMinor;
+        const bills = proportional ? share.exactBillsMinor : share.billsMinor;
         const row = template('share');
         ref(row, 'name').textContent = personText(share.person);
-        ref(row, 'whole').textContent = wholePercent.format(share.whole / 100);
-        const amounts = [fill(messages.rentAmount, { amount: format(share.rentMinor) })];
+        ref(row, 'whole').textContent = proportional
+          ? exactPercent.format(share.exact / 100)
+          : wholePercent.format(share.whole / 100);
+        const amounts = [fill(messages.rentAmount, { amount: format(rent) })];
         if (withBills) {
           amounts.push(
-            fill(messages.billsAmount, { amount: format(share.billsMinor) }),
-            fill(messages.totalAmount, { amount: format(share.rentMinor + share.billsMinor) })
+            fill(messages.billsAmount, { amount: format(bills) }),
+            fill(messages.totalAmount, { amount: format(rent + bills) })
           );
         }
         ref(row, 'amounts').textContent = amounts.join(' · ');
-        ref(row, 'exact').textContent = fill(messages.shareExact, { percent: exactPercent.format(share.exact / 100) });
+        if (proportional) ref(row, 'exact').remove();
+        else ref(row, 'exact').textContent = fill(messages.shareExact, { percent: exactPercent.format(share.exact / 100) });
         return spaceOut(row);
-      })
-    );
+      }));
+    }
 
     const zero = result.people.filter(share => share.whole === 0).map(share => personText(share.person));
     zeroNote.hidden = zero.length === 0;
@@ -347,11 +354,12 @@ function start(root: HTMLElement): void {
       ...appStepNodes(listOf.format(result.people.map(share => `${personText(share.person)} ${share.whole}`)))
     );
     appBills.hidden = !withBills;
-    say(
-      withBills
+    const totals = [fill(messages.rentAmount, { amount: format(result.rentMinor) })];
+    if (withBills) totals.push(fill(messages.billsAmount, { amount: format(result.billsMinor) }));
+    say(totals.join(' · '));
+    ref(root, 'percentageSummary').textContent = withBills
         ? fill(messages.summaryBills, { rent: format(result.rentMinor), bills: format(result.billsMinor) })
-        : fill(messages.summary, { rent: format(result.rentMinor) })
-    );
+        : fill(messages.summary, { rent: format(result.rentMinor) });
   }
 
   function show(module: Deferred): void {

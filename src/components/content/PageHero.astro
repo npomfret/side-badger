@@ -18,6 +18,8 @@ import RichText from './RichText.astro';
 import Screenshot from './Screenshot.astro';
 
 interface Props {
+  /** Put interactive tools within reach before scrolling. */
+  compact?: boolean;
   h1: string;
   lead: string;
   pageId: string;
@@ -32,11 +34,11 @@ interface Props {
   example?: WorkedExampleData;
 }
 
-const { h1, lead, pageId, locale, shot, beta = false, intro, example } = Astro.props;
+const { compact = false, h1, lead, pageId, locale, shot, beta = false, intro, example } = Astro.props;
 const hasArt = artFor(pageId) !== undefined;
 ---
 
-<section class="page-hero" aria-labelledby="page-title">
+<section class:list={['page-hero', { 'page-hero--compact': compact }]} aria-labelledby="page-title">
   <div class="container page-hero__grid">
     <div class="page-hero__text">
       <h1 id="page-title" class="page-title">
@@ -45,13 +47,13 @@ const hasArt = artFor(pageId) !== undefined;
       </h1>
       <RichText as="p" class="page-hero__lead" text={lead} locale={locale} />
       {intro && <RichText as="p" class="page-hero__intro" text={intro} locale={locale} />}
-      <div class="page-hero__cta">
+      {!compact && <div class="page-hero__cta">
         <slot name="action">
           <LaunchAppCta target="register" cta="hero" pageId={pageId} locale={locale} confetti>
             {t('home.hero.ctaPrimary', locale)}
           </LaunchAppCta>
         </slot>
-      </div>
+      </div>}
     </div>
     {hasArt && (
       <div class="page-hero__art">
@@ -69,6 +71,23 @@ const hasArt = artFor(pageId) !== undefined;
 <style>
   .page-hero {
     padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .page-hero--compact {
+    padding-block: var(--space-lg) 0;
+  }
+  .page-hero--compact .page-title {
+    font-size: var(--text-3xl);
+    margin-block-end: var(--space-sm);
+  }
+  .page-hero--compact .page-hero__text :global(.page-hero__lead) {
+    font-size: var(--text-base);
+    margin: 0;
+  }
+  @media (width < 52rem) {
+    .page-hero--compact .page-hero__art {
+      display: none;
+    }
   }
 
   .page-hero__grid {

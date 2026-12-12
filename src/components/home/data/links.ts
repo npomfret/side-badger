@@ -140,21 +140,6 @@ export function resolveLink(
   return { kind: 'launch', href: sceneLaunchHref(key, locale), labelKey: LAUNCH_LABEL, rel: 'nofollow' };
 }
 
-/**
- * The hero's secondary button: the how-it-works page once it is published and labelled,
- * otherwise the `#group` anchor on this page.
- */
-export function resolveHowItWorks(
-  locale: Locale,
-  registry: LinkRegistry = defaultRegistry
-): { href: string; labelKey: TranslationKey } {
-  const labelKey = registry.labels['how-it-works'] ?? 'home.hero.ctaSecondary';
-  if (registry.isPublished('how-it-works')) {
-    return { href: localizedPath(registry.path('how-it-works'), locale), labelKey };
-  }
-  return { href: '#group', labelKey };
-}
-
 /** The pricing line and "See pricing" link: `/pricing/` is published. */
 export function pricingHref(locale: Locale): string {
   return localizedPath('pricing', locale);

@@ -10,11 +10,9 @@
  * - By income. Each person's share is their income over everyone's. Shared bills, if any, follow the
  *   same shares.
  *
- * Each person gets the exact share (a percentage), a whole-percentage share from the largest
- * remainder method (so the whole shares total exactly 100, which is what Side Badger's Percentage
- * split needs) and the amount, which is the whole percentage applied to the rent in minor units
- * with `apportion` (`lib/minor-units.ts`): what the app will charge once those percentages are
- * typed in. The area's unit is a label only: the shares do not depend on it.
+ * Divide the money directly by the unrounded shares. Also calculate the alternative
+ * amounts for groups entering whole percentages in the app. Both use apportion.
+ * The area's unit is a label only: the shares do not depend on it.
  */
 import { MAX_EXPENSE_AMOUNT, apportion, isWholeMinor, minorExponent, toMinor } from '../../lib/minor-units';
 import { decimalPlaces, nameKey, parseNumber } from './form-input';
@@ -78,6 +76,9 @@ export interface PersonShare {
   exact: number;
   /** The whole-percentage share: the largest remainder method, totalling 100 across everyone */
   whole: number;
+  /** Proportional amounts, rounded only when allocating the last minor units. */
+  exactRentMinor: number;
+  exactBillsMinor: number;
   /** The rent, in minor units: the whole percentage of it */
   rentMinor: number;
   /** The bills, in minor units (0 when there are none) */
@@ -206,6 +207,8 @@ export function calculate(state: RentState): RentOutcome {
     const billsMinor =
       state.mode === 'income' && state.bills.trim() !== '' ? toMinor(parseNumber(state.bills) as number, state.currency) : 0;
     const exact = exactShares(state);
+    const exactRent = apportion(rentMinor, exact);
+    const exactBills = apportion(billsMinor, exact);
     const whole = largestRemainder(exact, 100);
     const rent = apportion(rentMinor, whole);
     const bills = apportion(billsMinor, whole);
@@ -219,6 +222,8 @@ export function calculate(state: RentState): RentOutcome {
         people: state.people.map((_person, person) => ({
           person,
           exact: exact[person],
+          exactRentMinor: exactRent[person],
+          exactBillsMinor: exactBills[person],
           whole: whole[person],
           rentMinor: rent[person],
           billsMinor: bills[person],

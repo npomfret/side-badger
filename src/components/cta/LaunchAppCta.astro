@@ -8,6 +8,7 @@
 import Icon from '@/components/icons/Icon.astro';
 import Tooltip from '@/components/controls/Tooltip.astro';
 import { t, type Locale } from '../../i18n';
+import { requirePage } from '../../site/pages';
 import { launchHref, type LaunchTarget } from '../../seo/urls';
 
 interface Props {
@@ -30,6 +31,8 @@ const { target, cta, pageId, locale, variant = 'primary', confetti = false, icon
 if (icon && Astro.slots.has('default')) {
   throw new Error(`LaunchAppCta cta="${cta}": the icon form uses the default "Sign in" text, which its tooltip repeats`);
 }
+// Calculator inputs live only in this tab. Never put them in a launch URL.
+const keepCalculation = pageId !== 'not-found' && requirePage(pageId).type === 'tool';
 const label = t('header.signIn', locale);
 // The icon form sits in the header: its tooltip opens below it, lined up with its inline end
 const Wrap = icon ? Tooltip : Fragment;
@@ -43,11 +46,12 @@ if (target === 'register' && !Astro.slots.has('default')) {
 <Wrap {...wrapProps}>
 <a
   href={launchHref(pageId, locale, { target, cta })}
-  rel="nofollow"
+  target={keepCalculation ? '_blank' : undefined}
+  rel={keepCalculation ? 'nofollow noopener' : 'nofollow'}
   class:list={[variant !== 'link' && ['btn', `btn-${variant}`], 'launch-cta', { 'btn-confetti': confetti }, className]}
 >
   <span class="launch-cta__text"><slot>{label}</slot></span>
   {icon && <Icon name="log-in" size="sm" flip class="launch-cta__icon" />}
-  <span class="sr-only">{t('a11y.externalLink', locale)}</span>
+  <span class="sr-only">{keepCalculation ? t('a11y.newTab', locale) : t('a11y.externalLink', locale)}</span>
 </a>
 </Wrap>

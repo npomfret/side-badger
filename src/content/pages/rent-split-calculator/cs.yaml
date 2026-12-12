@@ -1,8 +1,8 @@
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 identicalApproved:
   - example.people.0.name
   - example.people.1.name
@@ -27,13 +27,13 @@ sections:
     items:
       - "**Podle velikosti pokoje.** Část nájmu platí za kuchyň, koupelnu a obývák, které využívají všichni. Tento podíl si zvolíte (na začátku je to 40 %) a dělí se rovným dílem. Zbytek se dělí podle plochy ložnic, takže velký pokoj platí víc a komůrka dostane slevu, kterou si zaslouží."
       - "**Podle příjmu.** Každý platí takový podíl nájmu, jaký podíl na celku vydělává. Přidáte-li společné účty, řídí se stejnými podíly."
-  - heading: "Jak výpočty fungují"
+  - heading: "Procentuálně"
     body: "Každý dostane přesný podíl a pak celé procento, protože celá čísla se snáz zadávají i snáz se o nich hádá. Zaokrouhluje se metodou největšího zbytku: každý si ponechá celé číslo pod svým podílem a zbylé body připadnou těm, kdo zaokrouhlením ztratili nejvíc. Procenta dávají vždy dohromady 100. V bytě níže tvoří společných 40 % po 13,33 % na osobu. Priyin pokoj má 16 ze 38 m² bytu, takže 60 % × 16/38 je 25,26 %, plus 13,33 % dá 38,6 %, což se zaokrouhlí na 39 %. Tom a Aisha vycházejí na 32 % a 29 % a 39 + 32 + 29 je 100. Každá částka je toto procento z nájmu: 39 % z 1 950 £ je 760,50 £."
   - heading: "Pak to zadejte do Side Badger"
     body: "Celý příběh, včetně svinovacího metru, najdete v návodu [jak dělit nájem podle velikosti pokoje](page:guide/how-to-split-rent-by-room-size), a pro páry v návodu [jak dělit účty s partnerem, který vydělává víc](page:guide/how-to-split-bills-with-a-partner-who-earns-more)."
     items:
       - "**Přidejte nájem.** Ve skupině zvolte **Přidat výdaj**, v části **Kdo platil?** vyberte, kdo zaplatil pronajímateli, a v části **Rozdělit mezi** nechte všechny."
-      - "**Zvolte Procenta.** V části **Jak rozdělit** zvolte **Procenta** a zadejte celá procenta. Pokud nedávají dohromady 100, formulář na to upozorní."
+      - "Pro zadání podílu každého člověka v penězích zvolte **Přesné částky**. Volbu **Procenta** použijte pouze pro zaokrouhlený příklad výše."
       - "**Zkopírujte ho příští měsíc.** Otevřete nájem z minulého měsíce a zvolte **Kopírovat výdaj**. Rozdělení se zkopíruje s ním."
   - heading: "Co kalkulačka nedělá"
     items:

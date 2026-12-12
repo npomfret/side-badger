@@ -1,10 +1,10 @@
 # P9 der Briefings für Welle 2 und 3 (tasks/release-2-plan.md). Das durchgerechnete Beispiel ist die Wohnung aus Ratgeber 1
 # (how-to-split-rent-by-room-size); jede Zahl im Text stammt aus dem Beispiel oder aus der gezeigten Rechnung.
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 identicalApproved:
   - example.people.0.name
   - example.people.1.name
@@ -29,13 +29,13 @@ sections:
     items:
       - "**Nach Zimmergröße.** Ein Teil der Miete gilt für Küche, Bad und Wohnzimmer, die alle nutzen. Diesen Anteil legst du fest (zu Beginn 40 %), und er wird gleichmäßig geteilt. Der Rest richtet sich nach der Fläche der Zimmer, das große Zimmer zahlt also mehr, und die Kammer bekommt den Rabatt, den sie sich verdient hat."
       - "**Nach Einkommen.** Jede Person zahlt denselben Anteil an der Miete, den sie am gesamten Einkommen hat. Kommen gemeinsame Rechnungen dazu, gelten dieselben Anteile."
-  - heading: So funktioniert die Rechnung
+  - heading: "In Prozent"
     body: "Jede Person bekommt zuerst einen genauen Anteil und dann einen ganzen Prozentsatz, weil sich ganze Zahlen leichter eintippen und leichter bestreiten lassen. Gerundet wird nach dem Verfahren des größten Rests: Alle behalten die ganze Zahl unter ihrem Anteil, und die übrigen Prozentpunkte gehen an die, die beim Abrunden am meisten verloren haben. Die Prozentsätze ergeben zusammen immer 100. In der Wohnung unten sind die gemeinsamen 40 % je 13,33 %. Priyas Zimmer hat 16 der 38 m² der Wohnung, also sind 60 % × 16/38 gleich 25,26 %, plus 13,33 % macht 38,6 %, gerundet 39 %. Tom und Aisha kommen auf 32 % und 29 %, und 39 + 32 + 29 ergibt 100. Jeder Betrag ist dieser Prozentsatz der Miete: 39 % von 1.950 £ sind 760,50 £."
   - heading: Dann in Side Badger eintippen
     body: "Die ganze Geschichte, Maßband inklusive, steht unter [Miete nach Zimmergröße teilen](page:guide/how-to-split-rent-by-room-size), und für Paare unter [Rechnungen mit einem Partner teilen, der mehr verdient](page:guide/how-to-split-bills-with-a-partner-who-earns-more)."
     items:
       - "**Miete hinzufügen.** Wähle in deiner Gruppe **Ausgabe hinzufügen**, such unter **Wer hat bezahlt?** die Person aus, die den Vermieter bezahlt hat, und lass unter **Aufteilen zwischen** alle ausgewählt."
-      - "**Prozentsatz wählen.** Wähle unter **Wie aufteilen** die Option **Prozentsatz** und tippe die ganzen Prozentsätze ein. Das Formular meldet sich, wenn sie zusammen nicht 100 ergeben."
+      - "Wähle **Genaue Beträge**, um den Geldbetrag pro Person einzugeben. **Prozentsatz** brauchst du nur für das gerundete Beispiel oben."
       - "**Nächsten Monat kopieren.** Öffne die Miete vom letzten Monat und wähle **Ausgabe kopieren**. Die Aufteilung kommt mit."
   - heading: Was der Rechner nicht kann
     items:

@@ -4,18 +4,19 @@
  * section uses it, so heading levels, spacing and the accessible name are the same everywhere.
  */
 interface Props {
+  compact?: boolean;
   heading: string;
   /** Unique on the page; the heading gets `<id>-heading` */
   id: string;
   class?: string;
 }
 
-const { heading, id, class: className } = Astro.props;
+const { compact = false, heading, id, class: className } = Astro.props;
 ---
 
-<section class:list={['content-section', className]} aria-labelledby={`${id}-heading`} data-section={id}>
+<section class:list={['content-section', { 'content-section--compact': compact }, className]} aria-labelledby={`${id}-heading`} data-section={id}>
   <div class="container">
-    <h2 id={`${id}-heading`}>{heading}</h2>
+    <h2 class:list={[{ 'sr-only': compact }]} id={`${id}-heading`}>{heading}</h2>
     <slot />
   </div>
 </section>
@@ -25,7 +26,11 @@ const { heading, id, class: className } = Astro.props;
     padding-block: var(--space-2xl);
   }
 
-  .content-section h2 {
+  .content-section--compact {
+    padding-block: var(--space-lg);
+  }
+
+  .content-section h2:not(.sr-only) {
     margin-block: 0 var(--space-lg);
     font-size: var(--text-3xl);
     line-height: var(--heading-line-height);

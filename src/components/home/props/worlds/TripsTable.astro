@@ -1,7 +1,7 @@
 ---
 /**
  * The group-trips table: a villa shortlist with poll bars that fill, and a sticky note for the
- * cocktail round. The bars are decoration; `data-mech="bar"` marks them for the native engine.
+ * cocktail round. The bars are decoration.
  */
 interface Props {
   one: string;
@@ -16,9 +16,9 @@ const votes = [72, 48, 26];
     <p class="label">{one}</p>
     <div class="bars" aria-hidden="true">
       {
-        votes.map((v, i) => (
+        votes.map(v => (
           <span class="track">
-            <span class="bar" data-mech="bar" style={`--v:${v}%;--i:${i}`} />
+            <span class="bar" style={`--v:${v}%`} />
           </span>
         ))
       }

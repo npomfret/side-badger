@@ -1,9 +1,9 @@
 # P9 (tasks/release-2-plan.md). Exemplet är guide 1:s lägenhet (how-to-split-rent-by-room-size); varje tal i texten är exemplets eller den visade uträkningen.
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 identicalApproved:
   - example.people.0.name
   - example.people.1.name
@@ -28,13 +28,13 @@ sections:
     items:
       - "**Efter rummens storlek.** En del av hyran betalar för köket, badrummet och vardagsrummet, som alla använder. Du väljer den andelen (40 % till att börja med) och den delas lika. Resten går efter sovrummets yta, så att det stora rummet betalar mer och skrubben får den rabatt den har förtjänat."
       - "**Efter inkomst.** Alla betalar lika stor del av hyran som de tjänar av totalen. Lägg till gemensamma räkningar så följer de samma andelar."
-  - heading: Så fungerar uträkningen
+  - heading: "I procent"
     body: "Varje person får en exakt andel och sedan ett helt procenttal, eftersom hela tal är lättare att skriva in och att gräla om. Avrundningen sker med metoden största rest: alla behåller heltalet under sin andel, och de överblivna procentenheterna går till dem som tappade mest. Procenten blir alltid 100 tillsammans. I lägenheten nedan är de gemensamma 40 % lika med 13,33 % var. Priyas rum är 16 av lägenhetens 38 m², så 60 % × 16/38 blir 25,26 %, plus 13,33 % ger 38,6 %, som avrundas till 39 %. Tom och Aisha hamnar på 32 % och 29 %, och 39 + 32 + 29 är 100. Varje belopp är det procenttalet av hyran: 39 % av 1 950 £ är 760,50 £."
   - heading: Skriv sedan in det i Side Badger
     body: "För hela historien, måttband inkluderat, se [så delar du hyran efter rummens storlek](page:guide/how-to-split-rent-by-room-size), eller [en partner som tjänar mer](page:guide/how-to-split-bills-with-a-partner-who-earns-more) för par."
     items:
       - "**Lägg till hyran.** Välj **Lägg till utgift** i din grupp, välj vem som betalade hyresvärden under **Vem betalade?** och låt alla vara kvar under **Dela mellan**."
-      - "**Välj Procentandel.** Under **Hur ska det delas?** väljer du **Procentandel** och skriver in de hela procenttalen. Formuläret markerar det om de inte blir 100 tillsammans."
+      - "Välj **Exakta belopp** för att ange beloppet var och en ska betala. Använd **Procentandel** bara för det avrundade exemplet ovan."
       - "**Kopiera den nästa månad.** Öppna förra månadens hyra och välj **Kopiera utgift**. Delningen följer med."
   - heading: Vad kalkylatorn inte gör
     items:

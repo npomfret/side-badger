@@ -1,8 +1,8 @@
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 claims:
   - expense-splitting.equal-exact-percentage
   - expense-splitting.copy-last-months-rent
@@ -27,13 +27,13 @@ sections:
     items:
       - "**Efter værelsesstørrelse.** En del af huslejen betaler for køkken, bad og stue, som alle bruger. Du vælger den andel (40 % til at begynde med), og den deles ligeligt. Resten fordeles efter værelsernes areal, så det store værelse betaler mere, og pulterkammeret får den rabat, det har fortjent."
       - "**Efter indkomst.** Hver person betaler den samme andel af huslejen, som vedkommende tjener af husets samlede indkomst. Tilføj fælles regninger, og de følger de samme andele."
-  - heading: Sådan går regnestykket op
+  - heading: "I procent"
     body: "Hver person får en nøjagtig andel og derefter en hel procent, fordi hele tal er lettere at skrive og at skændes om. Afrundingen følger metoden med største rest: alle beholder det hele tal under deres andel, og de overskydende point går til dem, der mistede mest. Procenterne giver altid 100 i alt. I lejligheden nedenfor er de fælles 40 % 13,33 % hver. Priyas værelse er 16 af lejlighedens 38 m², så 60 % × 16/38 er 25,26 %, og med 13,33 % oveni bliver det 38,6 %, som runder op til 39 %. Tom og Aisha ender på 32 % og 29 %, og 39 + 32 + 29 er 100. Hvert beløb er den procentdel af huslejen: 39 % af 1.950 £ er 760,50 £."
   - heading: Skriv den så ind i Side Badger
     body: "Den fulde historie, målebånd inklusive, finder du under [sådan deler du huslejen efter værelsesstørrelse](page:guide/how-to-split-rent-by-room-size), eller under [en partner, der tjener mere](page:guide/how-to-split-bills-with-a-partner-who-earns-more), hvis I er et par."
     items:
       - "**Tilføj huslejen.** Vælg **Tilføj udgift** i din gruppe, angiv under **Hvem betalte?**, hvem der betalte udlejeren, og behold alle under **Fordel mellem**."
-      - "**Vælg Procent.** Vælg **Procent** under **Hvordan skal det fordeles**, og skriv de hele procenter. Formularen markerer det, hvis de ikke giver 100 i alt."
+      - "Vælg **Præcise beløb** for at indtaste hver persons andel i penge. Brug kun **Procent** til det afrundede eksempel ovenfor."
       - "**Kopiér den næste måned.** Åbn sidste måneds husleje, og vælg **Kopier udgift**. Fordelingen følger med."
   - heading: Hvad beregneren ikke gør
     items:

@@ -1,10 +1,10 @@
 # P9 van de briefings voor golf 2 en 3 (tasks/release-2-plan.md). Het uitgewerkte voorbeeld is het appartement van gids 1
 # (how-to-split-rent-by-room-size); elk getal in de tekst is dat van het voorbeeld of de getoonde rekensom.
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 claims:
   - expense-splitting.equal-exact-percentage
   - expense-splitting.copy-last-months-rent
@@ -29,13 +29,13 @@ sections:
     items:
       - "**Naar kamergrootte.** Een deel van de huur is voor de keuken, de badkamer en de living, die iedereen gebruikt. Dat deel kies je zelf (om te beginnen 40%) en het wordt gelijk verdeeld. De rest gaat naar de oppervlakte van de slaapkamer, dus de grote kamer betaalt meer en het piepkleine kamertje krijgt de korting die het verdiend heeft."
       - "**Naar inkomen.** Ieders aandeel in de huur is even groot als zijn of haar aandeel in het totale inkomen. Voeg gedeelde rekeningen toe en die volgen dezelfde aandelen."
-  - heading: "Hoe de sommen werken"
+  - heading: "Op percentage"
     body: "Elke persoon krijgt een exact aandeel en daarna een heel percentage, want hele getallen zijn makkelijker in te typen en om over te discussiëren. De afronding gebeurt met de methode van de grootste rest: iedereen houdt het hele getal onder zijn of haar aandeel, en de overgebleven punten gaan naar wie het meest verloor. De percentages tellen altijd op tot 100. In het appartement hieronder is de gedeelde 40% elk 13,33%. De kamer van Priya is 16 van de 38 m² van het appartement, dus 60% × 16/38 is 25,26%, plus 13,33% geeft 38,6%, wat afgerond 39% wordt. Tom en Aisha komen uit op 32% en 29%, en 39 + 32 + 29 is 100. Elk bedrag is dat percentage van de huur: 39% van £ 1.950 is £ 760,50."
   - heading: "Typ het dan in Side Badger"
     body: "Voor het hele verhaal, meetlint inbegrepen, zie [hoe je de huur verdeelt naar kamergrootte](page:guide/how-to-split-rent-by-room-size), of [een partner die meer verdient](page:guide/how-to-split-bills-with-a-partner-who-earns-more) voor koppels."
     items:
       - "**Voeg de huur toe.** Kies in je groep **Uitgave toevoegen**, kies onder **Wie heeft betaald?** wie de huisbaas betaald heeft en laat iedereen geselecteerd onder **Verdelen tussen**."
-      - "**Kies Percentage.** Kies onder **Hoe te verdelen** voor **Percentage** en typ de hele percentages. Het formulier meldt het als ze samen geen 100 zijn."
+      - "Kies **Exacte bedragen** om het bedrag per persoon in te vullen. Gebruik **Percentage** alleen voor het afgeronde voorbeeld hierboven."
       - "**Kopieer de uitgave volgende maand.** Open de huur van vorige maand en kies **Uitgave kopiëren**. De verdeling komt mee."
   - heading: "Wat de calculator niet doet"
     items:

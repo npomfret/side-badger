@@ -2,18 +2,8 @@
 /**
  * Scene 7, worlds strip (`worlds`): housemates, couples, trips, celebrations.
  *
- * One markup, three presentations (homepage plan, "Use-case worlds", "Mobile layout"):
- *   - native engine, 600 px and wider: the stage is pinned and page scroll slides the track
- *     sideways, one world per holding point (0, 33, 67 and 100 % of the range, which is where
- *     scene-controller.ts scrolls to when focus lands in a panel). Travel is
- *     `translate: calc(var(--dir) * -1 * var(--travel))`, so it mirrors under dir="rtl".
- *   - carousel (native scroll-snap, previous and next buttons, "{current} of {total}"): phones, and
- *     the stages and static engines. Under the stages engine the worlds runway collapses to the
- *     carousel (no pin, no stage regions needed).
- *   - stack: reduced motion, and no-JS or before the engine is known. Four worlds, one under the
- *     other, with the same content and links.
- * The mechanics (ticks, split, poll bars, comment) play on the native engine only; at rest every
- * one shows its end state. All CSS is logical; the only physical thing is the 90deg plank gradient.
+ * A single snap carousel at every width. Without JS or with reduced motion,
+ * the same four examples stack in reading order.
  */
 import Icon from '@/components/icons/Icon.astro';
 import ScrollScene from '../ScrollScene.astro';
@@ -43,7 +33,7 @@ const TABLES = {
   id="worlds"
   titleId="worlds-title"
   class="scene--worlds"
-  runway={{ desktop: 320, phone: 'entry' }}
+  runway="entry"
   stages={[25, 50, 75]}
   staticStage={3}
 >
@@ -57,10 +47,9 @@ const TABLES = {
     data-worlds
     data-intl={intlCodeFor(locale)}
     data-template={t('home.worlds.position', locale)}
-    style={`--n:${WORLDS.length}`}
   >
     <div class="worlds__viewport">
-      <div class="worlds__track" data-scene-track data-track-range="0,100" data-hook="worlds-track">
+      <div class="worlds__track" role="group" aria-labelledby="worlds-title" data-scene-track data-hook="worlds-track">
         {
           WORLDS.map(world => {
             const Table = TABLES[world.id];
@@ -115,22 +104,6 @@ const TABLES = {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: end;
       column-gap: var(--scene-gap);
-    }
-  }
-
-  /* ===== Stages engine: the runway collapses to the carousel. No JS: it collapses to the stack,
-     which is taller than a pinned stage and would be clipped by it ===== */
-  html[data-scene-engine='stages'] .scene--worlds[data-pin='pinned'],
-  html:not([data-scene-engine]) .scene--worlds[data-pin='pinned'] {
-    --runway: auto;
-    --stage-pos: static;
-    --stage-height: auto;
-    --stage-pad: clamp(3rem, 8vw, 6rem);
-    --stage-overflow: visible;
-  }
-  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
-    html:is([data-scene-engine='stages'], :not([data-scene-engine])) .home > .scene.scene--worlds[data-pin='pinned']:nth-child(n + 3) > .scene__runway {
-      content-visibility: visible;
     }
   }
 
@@ -331,112 +304,10 @@ const TABLES = {
     }
   }
 
-  /* ===== Native engine, 600 px and wider: pinned horizontal travel ===== */
   @media (prefers-reduced-motion: no-preference) and (min-width: 600px) {
-    html[data-scene-engine='native'] .scene--worlds .worlds {
-      gap: 0;
-    }
-    html[data-scene-engine='native'] .worlds__controls {
-      display: none;
-    }
-    html[data-scene-engine='native'] .worlds__viewport {
-      overflow: clip;
-      border-radius: var(--radius-md, 12px);
-      box-shadow: var(--paper-shadow-lift);
-    }
-    html[data-scene-engine='native'] .worlds__track {
-      --travel: 75%;
-      display: flex;
-      gap: 0;
-      inline-size: calc(var(--n) * 100%);
-      overflow: visible;
-      scroll-snap-type: none;
-      padding-block: 0;
-      animation-name: worlds-travel;
-      animation-timeline: --scene;
-      animation-range: contain 0% contain 100%;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-    }
-    html[data-scene-engine='native'] .worlds .world {
-      flex: 0 0 calc(100% / var(--n));
+    html[data-scene-engine] .worlds .world {
+      flex-basis: 100%;
       align-content: center;
-      border-radius: 0;
-      box-shadow: none;
-      min-block-size: clamp(16rem, 52svh, 30rem);
-    }
-    html[data-scene-engine='native'] .worlds [data-mech] {
-      animation-timeline: --scene;
-      animation-fill-mode: both;
-      animation-timing-function: var(--ease-snap);
-    }
-    html[data-scene-engine='native'] .worlds [data-mech='tick'] {
-      animation-name: worlds-tick;
-      animation-range: contain calc(1% + var(--i) * 2.5%) contain calc(6% + var(--i) * 2.5%);
-    }
-    html[data-scene-engine='native'] .worlds [data-mech='split'] {
-      animation-name: worlds-split;
-      animation-range: contain 27% contain 38%;
-    }
-    html[data-scene-engine='native'] .worlds [data-mech='thumb'] {
-      animation-name: worlds-thumb;
-      animation-range: contain 27% contain 38%;
-    }
-    html[data-scene-engine='native'] .worlds [data-mech='bar'] {
-      animation-name: worlds-bar;
-      animation-timing-function: var(--ease-paper);
-      animation-range: contain calc(58% + var(--i) * 2%) contain calc(68% + var(--i) * 2%);
-    }
-    html[data-scene-engine='native'] .worlds [data-mech='comment'] {
-      animation-name: worlds-pop;
-      animation-range: contain 90% contain 98%;
-    }
-  }
-
-  /* Holding points at 0, 33.3, 66.7 and 100 % of the range: where keyboard focus lands */
-  @keyframes worlds-travel {
-    0%,
-    8.3% {
-      translate: 0 0;
-    }
-    25%,
-    41.7% {
-      translate: calc(var(--dir, 1) * -1 * var(--travel) / 3) 0;
-    }
-    58.3%,
-    75% {
-      translate: calc(var(--dir, 1) * -1 * var(--travel) * 2 / 3) 0;
-    }
-    91.7%,
-    100% {
-      translate: calc(var(--dir, 1) * -1 * var(--travel)) 0;
-    }
-  }
-  @keyframes worlds-tick {
-    from {
-      scale: 0;
-    }
-  }
-  @keyframes worlds-split {
-    from {
-      inline-size: 50%;
-    }
-  }
-  /* From the even split: 10 % of the slider (its cqi) towards inline-start */
-  @keyframes worlds-thumb {
-    from {
-      translate: calc(var(--dir, 1) * (-50% - 10cqi)) 0;
-    }
-  }
-  @keyframes worlds-bar {
-    from {
-      inline-size: 0;
-    }
-  }
-  @keyframes worlds-pop {
-    from {
-      opacity: 0;
-      scale: 0.85;
     }
   }
 </style>

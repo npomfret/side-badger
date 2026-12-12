@@ -1,8 +1,8 @@
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 claims:
   - expense-splitting.equal-exact-percentage
   - expense-splitting.copy-last-months-rent
@@ -27,13 +27,13 @@ sections:
     items:
       - "**Huoneen koon mukaan.** Osa vuokrasta maksaa keittiöstä, kylpyhuoneesta ja olohuoneesta, joita kaikki käyttävät. Valitset tämän osuuden (aluksi 40 %), ja se jaetaan tasan. Loput menevät makuuhuoneen pinta-alan mukaan, joten iso huone maksaa enemmän ja komero saa ansaitsemansa alennuksen."
       - "**Tulojen mukaan.** Jokainen maksaa vuokrasta saman osuuden kuin hän ansaitsee kaikkien tuloista. Lisää yhteiset laskut, niin ne seuraavat samoja osuuksia."
-  - heading: Näin laskelmat toimivat
+  - heading: "Prosentteina"
     body: "Jokainen saa tarkan osuuden ja sitten kokonaisen prosentin, koska kokonaislukuja on helpompi kirjoittaa ja niistä on helpompi kinastella. Pyöristys tehdään suurimman jakojäännöksen menetelmällä: jokainen saa osuutensa alapuolella olevan kokonaisluvun, ja jäljelle jäävät prosenttiyksiköt menevät sille, joka menetti eniten. Prosenttien summa on aina 100. Alla olevassa asunnossa yhteisten tilojen 40 % on 13,33 % kullekin. Priyan huone on 16 neliömetriä asunnon 38:sta, joten 60 % × 16/38 on 25,26 %, ja lisättynä 13,33 % se tekee 38,6 %, joka pyöristyy 39 %:iin. Tom ja Aisha saavat 32 % ja 29 %, ja 39 + 32 + 29 on 100. Kunkin summa on tuo prosentti vuokrasta: 39 % määrästä 1 950 £ on 760,50 £."
   - heading: Syötä se sitten Side Badgeriin
     body: "Koko tarina mittanauhoineen löytyy oppaasta [näin jaat vuokran huoneen koon mukaan](page:guide/how-to-split-rent-by-room-size), ja pareille on opas [kumppanista, joka ansaitsee enemmän](page:guide/how-to-split-bills-with-a-partner-who-earns-more)."
     items:
       - "**Lisää vuokra.** Valitse ryhmässäsi **Lisää kulu**, valitse kohdasta **Kuka maksoi?** se, joka maksoi vuokranantajalle, ja pidä kaikki mukana kohdassa **Jaa seuraavien kesken**."
-      - "**Valitse Prosentteina.** Valitse kohdassa **Miten jaetaan** vaihtoehto **Prosentteina** ja kirjoita kokonaiset prosentit. Lomake huomauttaa, jos niiden summa ei ole 100."
+      - "Valitse **Tarkat summat**, kun syötät kunkin osuuden rahamääränä. Valitse **Prosentteina** vain yllä olevaa pyöristettyä esimerkkiä varten."
       - "**Kopioi se ensi kuussa.** Avaa viime kuun vuokra ja valitse **Kopioi kulu**. Jako tulee mukana."
   - heading: Mitä laskuri ei tee
     items:

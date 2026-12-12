@@ -18,10 +18,9 @@ import IconButton from '@/components/controls/IconButton.astro';
 import { t, type Locale } from '@/i18n';
 import { formatMoney } from '../format';
 import LaunchAppCta from '@/components/cta/LaunchAppCta.astro';
-import { resolveHowItWorks } from '../data/links';
+import { localizedPath } from '@/seo/urls';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
-const howItWorks = resolveHowItWorks(locale);
 const sample = { description: t('home.chaos.receiptTaxi', locale), amount: formatMoney(4200, 'JPY', locale) };
 const facts = [
   { icon: 'scan-line', text: t('home.hero.fact.scanning', locale) },
@@ -32,7 +31,6 @@ const without = [
   t('home.hero.without.creepyTracking', locale),
   t('home.hero.without.sellingData', locale),
   t('home.hero.without.appDownload', locale),
-  t('home.hero.without.formFilling', locale),
 ];
 ---
 
@@ -42,7 +40,7 @@ const without = [
     <p>{t('home.hero.summary', locale)}</p>
     <div class="scene__link">
       <LaunchAppCta target="register" cta="hero" pageId="home" locale={locale} class="btn-lg">{t('home.hero.ctaPrimary', locale)}</LaunchAppCta>
-      <a class="scene-link" href={howItWorks.href}>{t(howItWorks.labelKey, locale)}</a>
+      <a class="scene-link" href={localizedPath('split-bill-calculator', locale)}>{t('nav.splitBill', locale)}</a>
     </div>
   </Fragment>
   <div slot="visual" class="hero-scan" data-scene-entry data-testid="hero-scan">

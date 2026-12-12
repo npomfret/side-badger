@@ -45,6 +45,8 @@ const SHELL_KEYS: readonly StringKey[] = [
   'nav.useCases',
   'nav.howItWorks',
   'nav.pricing',
+  'nav.splitBill',
+  'nav.splitRent',
   'nav.menu',
   'footer.product',
   'footer.useCases',
@@ -165,6 +167,8 @@ export class LocalizedPage {
       this.string('nav.useCases'),
       this.string('nav.howItWorks'),
       this.string('nav.pricing'),
+      this.string('nav.splitBill'),
+      this.string('nav.splitRent'),
     ]);
     if (phone) {
       await this.page.keyboard.press('Escape');

@@ -180,6 +180,26 @@ describe('the exact shares', () => {
   });
 });
 
+describe('proportional amounts before rounding percentages', () => {
+  it('splits rent and shared bills by income down to the penny', () => {
+    const { result } = calculate(couple({
+      rent: '2100', bills: '100',
+      people: [{ ...newPerson('Ana'), income: '2000' }, { ...newPerson('Ben'), income: '4000' }],
+    }));
+    expect(result?.people.map(p => [p.exactRentMinor, p.exactBillsMinor])).toEqual([[70000, 3333], [140000, 6667]]);
+    expect(result?.people.map(p => p.rentMinor)).toEqual([69300, 140700]);
+  });
+
+  it('shares the last yen by room size even if a whole percentage would be zero', () => {
+    const { result } = calculate(flat({
+      currency: 'JPY', rent: '1001', shared: '0',
+      people: [{ ...newPerson('Ana'), area: '1' }, { ...newPerson('Ben'), area: '999' }],
+    }));
+    expect(result?.people.map(p => p.exactRentMinor)).toEqual([1, 1000]);
+    expect(result?.people.map(p => p.whole)).toEqual([0, 100]);
+  });
+});
+
 describe('calculate, by room size', () => {
   it('gives guide 1\'s flat 39, 32 and 29, and £760.50, £624.00 and £565.50', () => {
     const { problems, result } = calculate(flat());

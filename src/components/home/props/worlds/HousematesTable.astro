@@ -2,7 +2,6 @@
 /**
  * The housemates table: a shopping list that ticks "4 of 7" and a sticky note. The boxes are
  * decoration; the list's words (with the count) are the paper's label, so they stay content.
- * `data-mech="tick"` marks the ticks the scene animates on the native engine.
  */
 import Icon from '@/components/icons/Icon.astro';
 interface Props {
@@ -21,7 +20,7 @@ const boxes = Array.from({ length: 7 }, (_, i) => i);
         boxes.map(i => (
           <li class="box">
             {i < 4 && (
-              <Icon name="check" class="tick" data-mech="tick" style={`--i:${i}`} />
+              <Icon name="check" class="tick" />
             )}
           </li>
         ))

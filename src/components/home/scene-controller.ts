@@ -10,17 +10,14 @@
  *     (entry scenes get their last stage once they scroll into view);
  *   - sets `data-near` (within one viewport) and `data-active` on scenes, which start ambient
  *     loops, and stops each loop 5 s after the scene activates (WCAG 2.2.2);
- *   - brings the matching world into view when keyboard focus lands inside a pinned
- *     `[data-scene-track]` (a mouse click on a visible panel does not move the page);
  *   - loads canvas-confetti on first use, never under reduced motion.
  *
- * Under reduced motion it does nothing beyond focus handling: every scene rests at its
+ * Under reduced motion it disables animation: every scene rests at its
  * `data-static-stage`, which the server already rendered.
  *
  * Markup contract (see ScrollScene.astro and scenes.css):
  *   section.scene[data-scene][data-stages][data-static-stage][data-pin][data-pin-phone]
  *     > .scene__runway > .scene__stage                           stage regions go in the runway
- *   [data-scene-track][data-track-range="a,b"] > [data-panel]   the pinned horizontal track
  *   [data-confetti]                                              fires confetti when clicked
  *   [data-confetti-at="N"] on a scene                            fires once at N % of its range
  *   [data-confetti-x="0..1"] on a scene                          inline origin of that confetti (default 0.5)
@@ -338,26 +335,6 @@ function fireConfetti(x = 0.5, y = 0.6) {
   );
 }
 
-/** Keyboard focus inside the pinned horizontal track scrolls the page to that panel's point. */
-function onFocusIn(event: FocusEvent) {
-  const target = event.target as Element | null;
-  const track = target?.closest<HTMLElement>('[data-scene-track]');
-  const scene = track?.closest<HTMLElement>('.scene[data-scene]');
-  if (!track || !scene || root.dataset.sceneEngine !== 'native' || !isPinned(scene)) return;
-  if (!target!.matches(':focus-visible')) return;
-  const panels = [...track.querySelectorAll<HTMLElement>('[data-panel]')];
-  const index = panels.findIndex(panel => panel.contains(target));
-  if (index < 0 || panels.length < 2) return;
-  const [from, to] = (track.dataset.trackRange ?? '0,100').split(',').map(Number);
-  const fraction = (from + ((to - from) * index) / (panels.length - 1)) / 100;
-  const runway = runwayOf(scene);
-  const stage = runway.querySelector<HTMLElement>('.scene__stage')!;
-  const header = parseFloat(getComputedStyle(stage).insetBlockStart) || 0;
-  const pinnedFor = runway.offsetHeight - stage.offsetHeight;
-  const top = scrollY + runway.getBoundingClientRect().top - header + fraction * pinnedFor;
-  if (Math.abs(top - scrollY) > 2) scrollTo({ top, behavior: 'instant' as ScrollBehavior });
-}
-
 function setUp() {
   cleanups.forEach(cleanup => cleanup());
   cleanups = [];
@@ -388,7 +365,6 @@ function setUp() {
   setUp();
   flatQuery.addEventListener('change', setUp);
   phoneQuery.addEventListener('change', setUp);
-  document.addEventListener('focusin', onFocusIn);
   document.addEventListener('visibilitychange', () => root.toggleAttribute('data-hidden', document.hidden));
   document.addEventListener('home:confetti', event => {
     const { x, y } = (event as CustomEvent<{ x?: number; y?: number }>).detail ?? {};

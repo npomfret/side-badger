@@ -1,8 +1,7 @@
 ---
 /**
  * The couples table: rent split 60/40 on a slider, and a takeaway note. The slider is decoration
- * (aria-hidden); the label carries the words. `data-mech="split"` is the 60 % share the scene
- * animates from an even split on the native engine.
+ * (aria-hidden); the label carries the words.
  */
 interface Props {
   one: string;
@@ -15,8 +14,8 @@ const { one, two } = Astro.props;
   <div class="card" data-prop="paper">
     <p class="label">{one}</p>
     <div class="slider" aria-hidden="true">
-      <span class="share" data-mech="split"></span>
-      <span class="thumb" data-mech="thumb"></span>
+      <span class="share"></span>
+      <span class="thumb"></span>
     </div>
   </div>
   <div class="note" data-prop="sticky">{two}</div>

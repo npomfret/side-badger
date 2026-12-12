@@ -1,7 +1,7 @@
 ---
 /**
  * The celebrations table: a venue deposit slip and a comment that collects a party popper. Both
- * labels are content. `data-mech="comment"` marks the comment the native engine pops in.
+ * labels are content.
  */
 interface Props {
   one: string;
@@ -14,7 +14,7 @@ const { one, two } = Astro.props;
   <div class="slip" data-prop="paper">
     <p class="label">{one}</p>
   </div>
-  <div class="comment" data-prop="bubble" data-mech="comment">
+  <div class="comment" data-prop="bubble">
     <p class="label">{two}</p>
   </div>
 </div>

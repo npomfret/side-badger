@@ -1,10 +1,10 @@
 # P9 of the wave 2 and 3 briefs (tasks/release-2-plan.md). The worked example is guide 1's flat
 # (how-to-split-rent-by-room-size); every number in the prose is the example's or the arithmetic shown.
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 identicalApproved:
   - example.people.0.name
   - example.people.1.name
@@ -29,13 +29,13 @@ sections:
     items:
       - "**Eftir stærð herbergja.** Hluti leigunnar fer í eldhúsið, baðherbergið og stofuna, sem allir nota. Þú velur þennan hluta (40% til að byrja með) og honum er skipt jafnt. Afganginum er skipt eftir flatarmáli svefnherbergja, svo stóra herbergið borgar meira og kompan fær afsláttinn sem hún á skilið."
       - "**Eftir tekjum.** Hver og einn borgar sama hlutfall af leigunni og hlutfall hans er af heildartekjunum. Bættu við sameiginlegum reikningum og þeir skiptast í sömu hlutföllum."
-  - heading: "Hvernig reikningurinn gengur upp"
+  - heading: "Í prósentum"
     body: "Hver og einn fær nákvæman hlut og síðan heila prósentu, því heilar tölur er auðveldara að slá inn og þrasa um. Námundunin notar aðferð stærsta afgangs: allir halda heilu tölunni fyrir neðan hlut sinn og prósentustigin sem eftir eru fara til þess sem missti mest. Prósenturnar leggjast alltaf saman í 100. Í íbúðinni hér að neðan eru sameiginlegu 40% 13,33% á mann. Herbergið sem Priya býr í er 16 af 38 m² íbúðarinnar, svo 60% × 16/38 er 25,26%, og með 13,33% bætt við verður það 38,6%, sem námundast í 39%. Tom og Aisha enda á 32% og 29%, og 39 + 32 + 29 er 100. Hver upphæð er þessi prósenta af leigunni: 39% af 1.950 £ er 760,50 £."
   - heading: "Sláðu það svo inn í Side Badger"
     body: "Alla söguna, málbandið meðtalið, má lesa í leiðarvísinum [Hvernig á að skipta leigu eftir stærð herbergja](page:guide/how-to-split-rent-by-room-size) eða, fyrir pör, í leiðarvísinum [Hvernig á að skipta reikningum með maka sem þénar meira](page:guide/how-to-split-bills-with-a-partner-who-earns-more)."
     items:
       - "**Bættu leigunni við.** Í hópnum þínum skaltu velja **Skrá útgjöld**, velja þann sem borgaði leigusalanum undir **Hver greiddi?** og hafa alla áfram undir **Skipta á milli**."
-      - "**Veldu prósentuskiptingu.** Undir **Hvernig á að skipta** skaltu velja **Prósenta** og slá inn heilu prósenturnar. Eyðublaðið lætur vita ef þær ná ekki samtals 100."
+      - "Veldu **Nákvæmar upphæðir** til að slá inn hlut hvers og eins sem fjárhæð. Veldu **Prósenta** aðeins fyrir námundaða dæmið hér að ofan."
       - "**Afritaðu hana næsta mánuð.** Opnaðu leigu síðasta mánaðar og veldu **Afrita útgjöld**. Skiptingin fylgir með."
   - heading: "Það sem reiknivélin gerir ekki"
     items:

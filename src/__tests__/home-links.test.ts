@@ -4,7 +4,6 @@ import {
   PAGE_LABELS,
   SCENE_ORDER,
   registerHref,
-  resolveHowItWorks,
   resolveLink,
   type LinkRegistry,
 } from '@/components/home/data/links';
@@ -72,11 +71,6 @@ describe('home links', () => {
     expect(registerHref('hero', 'en')).toBe('/go/register/?from=home&cta=hero');
     expect(registerHref('final', 'ja')).toBe('/go/register/?from=home&cta=final&lang=ja');
     expect(registerHref('final', 'xx-ar')).toBe('/go/register/?from=home&cta=final');
-  });
-
-  it('points the hero secondary button at #group until how-it-works is published', () => {
-    expect(resolveHowItWorks('en', registry([])).href).toBe('#group');
-    expect(resolveHowItWorks('en', registry(['how-it-works'])).href).toBe('/how-it-works/');
   });
 
   it('knows nine scenes in order', () => {

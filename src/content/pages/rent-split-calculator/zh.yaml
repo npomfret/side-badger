@@ -1,10 +1,10 @@
 # P9 of the wave 2 and 3 briefs (tasks/release-2-plan.md). The worked example is guide 1's flat
 # (how-to-split-rent-by-room-size); every number in the prose is the example's or the arithmetic shown.
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "CX-review"
-  date: "2026-11-20"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 claims:
   - expense-splitting.equal-exact-percentage
   - expense-splitting.copy-last-months-rent
@@ -25,13 +25,13 @@ sections:
     items:
       - "**按房间大小。**房租的一部分是为厨房、浴室和客厅付的，这些人人都用。这一部分的比例由你定（一开始是 40%），并且平均分摊。其余部分按卧室面积分，所以大房间多付，杂物间则得到它应得的折扣。"
       - "**按收入。**每个人付的房租占比，等于他的收入占总收入的比例。加上共同账单的话，账单也沿用同样的份额。"
-  - heading: 计算过程
+  - heading: "按百分比"
     body: "每个人先得到一个精确份额，再得到一个取整的百分比，因为整数更容易输入，也更方便争论。取整用的是最大余数法：每个人先保留低于自己份额的那个整数，剩下的百分点分给损失最多的人。百分比合计永远是 100。在下面这套房子里，共用的 40% 每人 13.33%。Priya 的房间是整套房子 38 平方米里的 16 平方米，所以 60% × 16/38 是 25.26%，再加上 13.33% 就是 38.6%，取整为 39%。Tom 和 Aisha 分别是 32% 和 29%，而 39 + 32 + 29 正好是 100。每笔金额就是房租乘以这个百分比：£1,950 的 39% 是 £760.50。"
   - heading: 然后输入到 Side Badger
     body: "想看完整的故事（连卷尺都有），请见[如何按房间大小分摊房租](page:guide/how-to-split-rent-by-room-size)；情侣可以看[收入更高的伴侣](page:guide/how-to-split-bills-with-a-partner-who-earns-more)。"
     items:
       - "**添加房租。**在你的群组里选择**添加费用**，在**谁付的钱？**下选出付给房东的人，并让**分摊给**下保持所有人都在。"
-      - "**选择百分比。**在**如何拆分**下选择**百分比**，输入取整后的百分比。如果合计不是 100，表单会提醒你。"
+      - "选择**确切金额**，输入每个人应付的金额。只有像上例那样对比例取整时才选择**百分比**。"
       - "**下个月复制。**打开上个月的房租，选择**复制费用**。分摊方式会一并带过来。"
   - heading: 计算器不做什么
     items:

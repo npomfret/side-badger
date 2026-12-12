@@ -34,7 +34,7 @@ for (const locale of SHELL_LOCALES) {
     test('header shows the published links, the launch link and an accurate --header-h', async ({ page }) => {
       const site = await SitePage.navigateTo(page, locale, 'pricing');
       await site.expectDesktopHeader();
-      await site.expectHeaderLinks(['nav.features', 'nav.useCases', 'nav.howItWorks', 'nav.pricing']);
+      await site.expectHeaderLinks(['nav.features', 'nav.useCases', 'nav.howItWorks', 'nav.pricing', 'nav.splitBill', 'nav.splitRent']);
       await site.expectCurrentHeaderLink('nav.pricing');
       await site.expectLaunchLink();
       await site.expectHeaderHeightToken();
@@ -49,7 +49,7 @@ for (const locale of SHELL_LOCALES) {
 
     test('every header control is reachable by keyboard in order', async ({ page }) => {
       const site = await SitePage.navigateTo(page, locale, 'pricing');
-      await site.verifyDesktopKeyboardOrder(['nav.features', 'nav.useCases', 'nav.howItWorks', 'nav.pricing']);
+      await site.verifyDesktopKeyboardOrder(['nav.features', 'nav.useCases', 'nav.howItWorks', 'nav.pricing', 'nav.splitBill', 'nav.splitRent']);
     });
 
     test('the language switcher opens and moves with the arrow keys and closes on Escape', async ({ page }) => {
@@ -151,7 +151,7 @@ for (const locale of SHELL_LOCALES) {
       const site = await SitePage.navigateTo(page, locale, 'pricing');
 
       let menu = await site.openMenu();
-      await menu.expectLinks(['nav.features', 'nav.useCases', 'nav.howItWorks', 'nav.pricing']);
+      await menu.expectLinks(['nav.features', 'nav.useCases', 'nav.howItWorks', 'nav.pricing', 'nav.splitBill', 'nav.splitRent']);
       await menu.expectCurrentLink('nav.pricing');
       await menu.saveScreenshot(`${SHOTS}/${locale}-375-menu.png`);
       const afterEscape = await menu.closeWithEscape();

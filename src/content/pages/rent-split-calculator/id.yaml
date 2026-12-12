@@ -1,8 +1,8 @@
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 claims:
   - expense-splitting.equal-exact-percentage
   - expense-splitting.copy-last-months-rent
@@ -23,13 +23,13 @@ sections:
     items:
       - "**Menurut ukuran kamar.** Sebagian sewa membayar dapur, kamar mandi, dan ruang tamu, yang dipakai semua orang. Anda yang menentukan bagian itu (awalnya 40%) dan bagian itu dibagi rata. Sisanya menurut luas kamar tidur, sehingga kamar besar membayar lebih dan kamar sempit mendapat diskon yang pantas didapatnya."
       - "**Menurut penghasilan.** Setiap orang membayar bagian sewa yang setara dengan bagiannya dari total penghasilan. Tambahkan tagihan bersama dan tagihan itu mengikuti bagian yang sama."
-  - heading: "Cara hitungannya bekerja"
+  - heading: "Persentase"
     body: "Setiap orang mendapat bagian persis, lalu persentase bulat, karena bilangan bulat lebih mudah diketik dan lebih mudah diperdebatkan. Pembulatannya memakai metode sisa terbesar: setiap orang mendapat bilangan bulat di bawah bagiannya, dan poin yang tersisa diberikan kepada yang kehilangan paling banyak. Persentasenya selalu berjumlah 100. Di apartemen di bawah, 40% bersama itu menjadi 13,33% per orang. Kamar Priya 16 dari 38 m² apartemen itu, jadi 60% × 16/38 adalah 25,26%, ditambah 13,33% menjadi 38,6%, yang dibulatkan menjadi 39%. Tom dan Aisha mendapat 32% dan 29%, dan 39 + 32 + 29 adalah 100. Setiap jumlah adalah persentase itu dari sewa: 39% dari £1.950 adalah £760,50."
   - heading: "Lalu ketik di Side Badger"
     body: "Untuk cerita lengkapnya, termasuk meteran, lihat [cara membagi sewa menurut ukuran kamar](page:guide/how-to-split-rent-by-room-size), atau, bagi pasangan, [pasangan yang berpenghasilan lebih besar](page:guide/how-to-split-bills-with-a-partner-who-earns-more)."
     items:
       - "**Tambahkan sewanya.** Di grup Anda, pilih **Tambah Pengeluaran**, pilih siapa yang membayar pemilik rumah di bawah **Siapa yang membayar?**, dan biarkan semua orang tetap terpilih di bawah **Dibagi antara**."
-      - "**Pilih Persentase.** Di bawah **Cara membagi**, pilih **Persentase** dan ketik persentase bulatnya. Formulir akan menandainya jika totalnya bukan 100."
+      - "Pilih **Jumlah pasti** untuk mengisi bagian setiap orang dalam bentuk nominal. Gunakan **Persentase** hanya untuk contoh pembulatan di atas."
       - "**Salin bulan depan.** Buka sewa bulan lalu dan pilih **Salin pengeluaran**. Pembagiannya ikut tersalin."
   - heading: "Yang tidak dilakukan kalkulator ini"
     items:

@@ -100,6 +100,8 @@ export abstract class ToolPage {
   async expectStartGroupLink(): Promise<void> {
     const slug = this.path.replaceAll('/', '');
     await expect(this.startGroupLink).toBeVisible();
+    await expect(this.startGroupLink).toHaveAccessibleName('Start a group Opens in a new tab');
+    await expect(this.startGroupLink).toHaveAttribute('target', '_blank');
     await expect(this.startGroupLink).toHaveAttribute('href', new RegExp(`^/go/register/\\?from=${escaped(slug)}&cta=tool-result`));
   }
 

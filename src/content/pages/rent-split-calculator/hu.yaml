@@ -1,8 +1,8 @@
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "R2-check"
-  date: "2026-10-21"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 identicalApproved:
   - example.people.0.name
   - example.people.1.name
@@ -27,13 +27,13 @@ sections:
     items:
       - "**Szobaméret szerint.** A lakbér egy része a konyháért, a fürdőszobáért és a nappaliért fizet, amelyeket mindenki használ. Te választod meg ezt a részt (kezdésnek 40%), és egyenlően oszlik el. A többi a hálószobák területe szerint megy, így a nagy szoba többet fizet, a kamra pedig megkapja a kiérdemelt kedvezményt."
       - "**Jövedelem szerint.** Mindenki akkora részt fizet a lakbérből, amekkora részt ő keres az összes keresetből. Ha közös számlákat is megadsz, azok ugyanezeket a részeket követik."
-  - heading: "Hogyan jönnek ki a számok"
+  - heading: "Százalék szerint"
     body: "Mindenki kap egy pontos részt, aztán egy egész százalékot, mert az egész számokat könnyebb beírni, és könnyebb vitatkozni róluk. A kerekítés a legnagyobb maradék módszere: mindenki megtartja a részénél kisebb egész számot, a megmaradt pontok pedig ahhoz kerülnek, aki a legtöbbet veszítette. A százalékok összege mindig 100. Az alábbi lakásban a közös 40% fejenként 13,33%. Priya szobája 16 m² a lakás 38 m²-éből, így 60% × 16/38 értéke 25,26%, ehhez 13,33%-ot hozzáadva 38,6% jön ki, ami 39%-ra kerekedik. Tom és Aisha 32%-ra és 29%-ra jön ki, és 39 + 32 + 29 összesen 100. Minden összeg a lakbér ennyi százaléka: 1 950 £ 39%-a 760,50 £."
   - heading: "Aztán írd be a Side Badgerbe"
     body: "A teljes történetért, mérőszalaggal együtt, lásd: [hogyan oszd fel a lakbért szobaméret szerint](page:guide/how-to-split-rent-by-room-size), pároknak pedig [a többet kereső partner](page:guide/how-to-split-bills-with-a-partner-who-earns-more) útmutatóját."
     items:
       - "**Add hozzá a lakbért.** A csoportodban válaszd a **Kiadás hozzáadása** lehetőséget, a **Ki fizetett?** alatt válaszd ki, ki fizetett a háziúrnak, a **Megosztás közöttük** alatt pedig hagyj ott mindenkit."
-      - "**Válaszd a százalékos felosztást.** A **Felosztás módja** alatt válaszd a **Százalék** lehetőséget, és írd be az egész százalékokat. Az űrlap jelzi, ha az összegük nem 100."
+      - "Az egyes személyekre jutó pénzösszeg megadásához válaszd ezt az opciót (**Pontos összegek**). A **Százalék** csak a fenti kerekített példához kell."
       - "**Másold le a következő hónapra.** Nyisd meg a múlt havi lakbért, és válaszd a **Kiadás másolása** lehetőséget. A felosztás vele jön."
   - heading: "Amit a kalkulátor nem csinál"
     items:

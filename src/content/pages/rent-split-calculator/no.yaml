@@ -1,8 +1,8 @@
-translatedFrom: "b8a5b1f6"
+translatedFrom: "c8852e35"
 review:
   status: checked
-  checker: "CX-review"
-  date: "2026-11-20"
+  checker: "Codex-rent-copy"
+  date: "2026-12-12"
 claims:
   - expense-splitting.equal-exact-percentage
   - expense-splitting.copy-last-months-rent
@@ -27,13 +27,13 @@ sections:
     items:
       - "**Etter romstørrelse.** En del av husleien betaler for kjøkkenet, badet og stua, som alle bruker. Du velger den andelen (40 % som utgangspunkt), og den deles likt. Resten fordeles etter soveromsareal, så det store rommet betaler mer og kottet får den rabatten det har fortjent."
       - "**Etter inntekt.** Alle betaler like stor andel av husleien som de tjener av den samlede inntekten. Legg til felles regninger, så følger de de samme andelene."
-  - heading: Slik fungerer regnestykket
+  - heading: "Etter prosent"
     body: "Hver person får en nøyaktig andel, deretter en hel prosent, fordi hele tall er lettere å skrive inn og å krangle om. Avrundingen bruker metoden med største rest: alle beholder heltallet under sin andel, og de gjenværende prosentpoengene går til dem som mistet mest. Prosentene summerer seg alltid til 100. I leiligheten nedenfor er den delte andelen på 40 % lik 13,33 % hver. Priyas rom er 16 av leilighetens 38 m², så 60 % × 16/38 er 25,26 %, og med 13,33 % blir det 38,6 %, som rundes til 39 %. Tom og Aisha kommer ut på 32 % og 29 %, og 39 + 32 + 29 er 100. Hvert beløp er den prosenten av husleien: 39 % av 1 950 £ er 760,50 £."
   - heading: Skriv det så inn i Side Badger
     body: "For hele historien, målebånd inkludert, se [hvordan du deler husleien etter romstørrelse](page:guide/how-to-split-rent-by-room-size), eller [en partner som tjener mer](page:guide/how-to-split-bills-with-a-partner-who-earns-more) for par."
     items:
       - "**Legg til husleien.** I gruppen din velger du **Legg til utgift**, velger hvem som betalte utleieren under **Hvem betalte?** og beholder alle under **Fordel mellom**."
-      - "**Velg Prosent.** Under **Hvordan fordele** velger du **Prosent** og skriver inn de hele prosentene. Skjemaet gir beskjed hvis de ikke summerer seg til 100."
+      - "Velg **Eksakte beløp** for å legge inn beløpet hver person skal betale. Bruk **Prosent** bare for det avrundede eksemplet ovenfor."
       - "**Kopier den neste måned.** Åpne forrige måneds husleie og velg **Kopier utgift**. Delingen følger med."
   - heading: Hva kalkulatoren ikke gjør
     items:

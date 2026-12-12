@@ -16,14 +16,8 @@ interface Props {
 const { pageId, locale } = Astro.props;
 ---
 
-<div class="sc-cta">
-  <p>{t('tools.split.ctaLine', locale)}</p>
-  <LaunchAppCta target="register" cta="tool-result" pageId={pageId} locale={locale}>
-    {t('home.hero.ctaPrimary', locale)}
-  </LaunchAppCta>
-</div>
-
 <div class="sc-share">
+  <p class="sc-privacy">{t('tools.split.privacy', locale)}</p>
   <button type="button" class="btn btn-secondary sc-add" data-action="copy-link">
     {t('tools.split.copyLink', locale)}
   </button>
@@ -32,4 +26,11 @@ const { pageId, locale } = Astro.props;
     <label for="sc-link">{t('tools.split.linkLabel', locale)}</label>
     <input id="sc-link" type="text" readonly dir="ltr" data-ref="link" />
   </div>
+</div>
+
+<div class="sc-cta">
+  <p>{t('tools.groupHandoff', locale)}</p>
+  <LaunchAppCta target="register" cta="tool-result" pageId={pageId} locale={locale}>
+    {t('home.hero.ctaPrimary', locale)}
+  </LaunchAppCta>
 </div>

@@ -44,6 +44,18 @@ test.describe('rent split calculator', () => {
   // The share link is read back from the clipboard, as a visitor pasting it would
   test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 
+  test('shows proportional amounts first and keeps the percentage alternative separate', async ({ page }) => {
+    const rent = await RentPage.navigateTo(page);
+    await rent.chooseMode('By income');
+    await rent.setRent('2100');
+    await rent.setFigure(1, 'Income', '2000');
+    await rent.expectNoResult();
+    await rent.setFigure(2, 'Income', '4000');
+    await rent.expectProportionalAmounts(['Ana 33.33% Rent £700.00', 'Ben 66.67% Rent £1,400.00']);
+    await rent.showPercentages();
+    await rent.expectShares(['Ana 33% Rent £693.00 33.33% exact share', 'Ben 67% Rent £1,407.00 66.67% exact share']);
+  });
+
   test('opens ready for input, by room size, with 40% for the shared rooms and nothing to show yet', async ({ page }) => {
     const rent = await RentPage.navigateTo(page);
     await rent.expectLayout();
@@ -66,8 +78,9 @@ test.describe('rent split calculator', () => {
     await rent.expectNoResult();
     await setUpTheFlat(rent);
 
+    await rent.showPercentages();
     await rent.expectShares(FLAT);
-    await rent.expectSummary('Rent £1,950.00 shared out. The whole percentages add up to 100%.');
+    await rent.expectSummary('Rent £1,950.00');
     await rent.expectAppStep('In Side Badger, choose Percentage under How to split and type Priya 39, Tom 32 and Aisha 29.');
     await rent.expectAppBillsLine(false);
     await rent.expectNoZeroNote();
@@ -76,6 +89,7 @@ test.describe('rent split calculator', () => {
   test('the share for the shared rooms moves the split: all by bedroom size, and all equal', async ({ page }) => {
     const rent = await RentPage.navigateTo(page);
     await setUpTheFlat(rent);
+    await rent.showPercentages();
     await rent.expectShares(FLAT);
 
     await rent.setShared('0');
@@ -98,6 +112,7 @@ test.describe('rent split calculator', () => {
   test('the unit of the floor area is a label: square feet give the same shares', async ({ page }) => {
     const rent = await RentPage.navigateTo(page);
     await setUpTheFlat(rent);
+    await rent.showPercentages();
     await rent.expectShares(FLAT);
     await rent.chooseUnit('m²', 'ft²');
     await rent.expectUnit('ft²');
@@ -111,8 +126,9 @@ test.describe('rent split calculator', () => {
     await rent.expectIncomeFields(2);
     await setUpTheCouple(rent);
 
+    await rent.showPercentages();
     await rent.expectShares(COUPLE);
-    await rent.expectSummary('Rent £1,400.00 and bills £180.00 shared out. The whole percentages add up to 100%.');
+    await rent.expectSummary('Rent £1,400.00 · Bills £180.00');
     await rent.expectAppStep('In Side Badger, choose Percentage under How to split and type Maya 62 and Jon 38.');
     await rent.expectAppBillsLine(true);
 
@@ -122,7 +138,7 @@ test.describe('rent split calculator', () => {
       'Maya 62% Rent £868.00 62.22% exact share',
       'Jon 38% Rent £532.00 37.78% exact share',
     ]);
-    await rent.expectSummary('Rent £1,400.00 shared out. The whole percentages add up to 100%.');
+    await rent.expectSummary('Rent £1,400.00');
     await rent.expectAppBillsLine(false);
   });
 
@@ -142,6 +158,7 @@ test.describe('rent split calculator', () => {
     await rent.chooseMode('By room size');
     await rent.expectRoomSizeFields(3);
     await rent.expectFigure(1, 'Bedroom area', '16');
+    await rent.showPercentages();
     await rent.expectShares(FLAT);
 
     await rent.chooseMode('By income');
@@ -154,6 +171,7 @@ test.describe('rent split calculator', () => {
     await rent.chooseMode('By income');
     await rent.setRent('1000');
     for (const position of [1, 2, 3]) await rent.setFigure(position, 'Income', '1000');
+    await rent.showPercentages();
     await rent.expectShares([
       'Ana 34% Rent £340.00 33.33% exact share',
       'Ben 33% Rent £330.00 33.33% exact share',
@@ -171,6 +189,7 @@ test.describe('rent split calculator', () => {
     await rent.setRent('1000');
     for (let position = 1; position <= 10; position++) await rent.setFigure(position, 'Income', '1000');
     await rent.expectShareCount(10);
+    await rent.showPercentages();
     await rent.expectShares(names.map(name => `${name} 10% Rent £100.00 10.00% exact share`));
   });
 
@@ -180,6 +199,7 @@ test.describe('rent split calculator', () => {
     await rent.setRent('1000');
     await rent.setFigure(1, 'Income', '1');
     await rent.setFigure(2, 'Income', '1000000');
+    await rent.showPercentages();
     await rent.expectShares([
       'Ana 0% Rent £0.00 0.00% exact share',
       'Ben 100% Rent £1,000.00 100.00% exact share',
@@ -200,6 +220,7 @@ test.describe('rent split calculator', () => {
     await rent.setFigure(1, 'Income', '1000');
     await rent.setFigure(2, 'Income', '1000');
     await rent.setFigure(3, 'Income', '1000');
+    await rent.showPercentages();
     await rent.expectShares([
       'Ana 34% Rent £204.00 33.33% exact share',
       'Ben 33% Rent £198.00 33.33% exact share',
@@ -277,6 +298,7 @@ test.describe('rent split calculator', () => {
     await rent.setRent('195000.5');
     await rent.expectRentError('JPY takes up to 0 decimal places.');
     await rent.setRent('195000');
+    await rent.showPercentages();
     await rent.expectShares([
       'Priya 39% Rent ¥76,050 38.60% exact share',
       'Tom 32% Rent ¥62,400 32.28% exact share',
@@ -301,6 +323,7 @@ test.describe('rent split calculator', () => {
     const rent = await RentPage.navigateTo(await context.newPage());
     await setUpTheFlat(rent);
     await rent.chooseUnit('m²', 'ft²');
+    await rent.showPercentages();
     await rent.expectShares(FLAT);
 
     const link = await rent.copyLink();
@@ -314,6 +337,7 @@ test.describe('rent split calculator', () => {
     await fresh.expectUnit('ft²');
     await fresh.expectFigure(1, 'Bedroom area', '16');
     await fresh.expectFigure(3, 'Bedroom area', '10');
+    await fresh.showPercentages();
     await fresh.expectShares(FLAT);
   });
 
@@ -321,6 +345,7 @@ test.describe('rent split calculator', () => {
     const rent = await RentPage.navigateTo(await context.newPage());
     await rent.chooseMode('By income');
     await setUpTheCouple(rent);
+    await rent.showPercentages();
     await rent.expectShares(COUPLE);
 
     const link = await rent.copyLink();
@@ -329,6 +354,7 @@ test.describe('rent split calculator', () => {
     await fresh.expectPeople(['Maya', 'Jon']);
     await fresh.expectBills('180');
     await fresh.expectFigure(2, 'Income', '1700');
+    await fresh.showPercentages();
     await fresh.expectShares(COUPLE);
     await fresh.expectAppBillsLine(true);
   });
@@ -372,6 +398,7 @@ test.describe('rent split calculator', () => {
     const rent = await RentPage.navigateTo(page);
     await setUpTheFlat(rent);
     await rent.copyLink();
+    await rent.showPercentages();
     await rent.expectShares(FLAT);
     await rent.expectNothingLeftTheBrowser();
   });
@@ -379,6 +406,7 @@ test.describe('rent split calculator', () => {
   test('axe finds nothing serious with a result showing, in both modes, and with errors showing', async ({ page }) => {
     const rent = await RentPage.navigateTo(page);
     await setUpTheFlat(rent);
+    await rent.showPercentages();
     await rent.expectShares(FLAT);
     await rent.expectNoSeriousAccessibilityViolations();
 
@@ -402,10 +430,12 @@ test.describe('without a clipboard', () => {
   test('shows the link to copy by hand, and that link opens the same calculation', async ({ context }) => {
     const rent = await RentPage.navigateToWithoutClipboard(await context.newPage());
     await setUpTheFlat(rent);
+    await rent.showPercentages();
     await rent.expectShares(FLAT);
     const link = await rent.copyLinkByHand();
 
     const fresh = await RentPage.openLink(await context.newPage(), link);
+    await fresh.showPercentages();
     await fresh.expectShares(FLAT);
   });
 });

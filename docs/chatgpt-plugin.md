@@ -105,8 +105,8 @@ The scan discovered all thirteen implemented tools. Server validation was preser
 The current plugin is `plugin_asdk_app_6b1c6fda4d148191801d0df874b62801`, App
 `asdk_app_6b1c6fda4d148191801d0df874b62801`, submission
 `appsub_6b1c6fda4d588191a3c67ff65c2d2682`. Secure reviewer details were restored
-and the skill scan passed. The domain proof is deployed and byte-verified;
-the portal's Verify Domain action and readback remain pending.
+and the skill scan passed. On 12 December, Verify Domain completed successfully:
+the saved App shows Domain verified and the overall MCP configuration is Configured.
 Production and staging now run `74c8588b4095`: the narrow receipt-upload
 annotation correction is deployed, all thirteen tools remain available, and the
 saved App's new MCP scan reports **No findings in latest MCP scan**.
@@ -354,11 +354,11 @@ static-site deployment. No shared runtime or proxy change is required. Domain
 proof deployed through Jenkins Verify #20 / Deploy #16 at `7de6c2a00f`.
 The live URL returns HTTP 200 and exactly matches the committed token file.
 The Challenge Base URL field did not persist across drawer reopens, so set it
-again when verifying. The last observed portal status remains Domain not verified:
-after deployment, Computer Use could no longer select Safari's window
-(`cgWindowNotFound`). Bring the existing portal window to the front, use Verify
-Domain and confirm the resulting status. OAuth and MCP scanning subsequently
-passed on the recreated entry; exact public-version client cases remain unproven.
+again when verifying. After the Mac was unlocked on 12 December, Verify Domain
+returned Domain verified. Closing the drawer and reading the saved App confirmed
+Configured, Authorized and Domain verified, with no MCP scan findings. Exact
+public-version client cases remain unproven: the public draft still returned
+Plugin not found in the verified publishing account after configuration completed.
 
 The secure review fields now contain the documented dedicated sample account
 and private sign-in instructions. Saving succeeded and the blocking incomplete
@@ -400,8 +400,9 @@ This draft is **not ready for public submission**:
    uses. Reachability is verified; this is not a legal adequacy review.
 4. Use the existing pomo corp / Default project and Pomocorp publishing identity
    verified above. The saved developer name and production OAuth are verified.
-   Complete the outstanding Verify Domain action and readback using the dashboard
-   value and parent origin; the matching proof file is already deployed.
+   Domain verification and saved configuration readback passed on 12 December.
+   The six publisher declarations remain unchecked, pending the owner's current
+   confirmation. Review is Not submitted; publication is Not published.
 5. Run the outstanding saved public-version cases below. The existing accounts
    and fixtures were rechecked; secure reviewer fields and the hosted walkthrough
    are supplied. Preserve those fixtures and keep credentials in secure fields.

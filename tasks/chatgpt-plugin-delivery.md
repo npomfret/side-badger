@@ -57,8 +57,10 @@ portal now has that same 0.2.5 package in the recreated company entry. Normal
 OAuth is Authorized and all thirteen tools were discovered. The receipt-tool
 annotation correction is deployed as `74c8588b4095` on staging and production;
 the saved App's latest MCP scan has no findings. The matching domain proof is
-live (Verify #20 / Deploy #16 passed); the portal verification action and final
-saved-version cases remain.
+live (Verify #20 / Deploy #16 passed). On 12 December the portal's Verify Domain
+action succeeded and saved readback shows MCP configuration Configured. Final
+saved-version client cases remain unproven; the six publisher declarations await
+the owner's current confirmation before submission.
 The private staging web rehearsal is complete: installation/OAuth, thirteen-tool
 discovery, visible skill activation, reads/search, receipt creation with an
 attachment, a recorded settlement, exact write replays and negative cases were
@@ -71,8 +73,8 @@ settlement, with no duplicates after exact replays. Thirteen production tools
 and visible shared-skill activation were verified. The eventual saved public
 package still needs its own checks. The production walkthrough has been
 recorded and cut to 3:28; export review and hosting checks passed. The saved
-0.2.5 ZIP includes its real URL. Domain verification and saved-version checks
-remain open; production OAuth has passed.
+0.2.5 ZIP includes its real URL. Domain verification and production OAuth have
+passed. Saved-version client checks and publisher declarations remain open.
 Source and deployment health do not establish those client results.
 The remaining transaction, group/member, collaboration and account/support
 implementation stays in the shared coverage task; do not implement it here.
@@ -654,17 +656,22 @@ browser shards passed 918 tests each, unit tests 1,266 and integration 187, with
 compilation and static checks also passing. The live proof URL now returns
 HTTP 200 and `cmp` confirms exact parity with the committed file. Public acceptance
 and image checks passed in the canonical deployment. The portal's parent-origin
-field was prepared as `https://sidebadger.me`, but its Verify Domain action has
-not yet been performed after deployment: Computer Use lost access to Safari's
-window (`cgWindowNotFound`). Subsequent independent read-only OS investigation
-confirmed the console session is locked; Safari and the computer-control service
-are running. The user was asked to unlock the Mac and bring the portal window
-to the front. Re-read that window and finish verification when
-control is available. No app or portal entry was deleted or recreated again.
+field was prepared as `https://sidebadger.me`. Computer Use initially lost Safari
+window access after deployment; independent read-only OS evidence confirmed a
+locked console session, with Safari and its control service running. After the
+user returned on 12 December, Verify Domain succeeded. Saved App readback shows
+MCP configuration Configured, Authentication Authorized and Domain verified,
+with no MCP findings. No app or portal entry was deleted or recreated again.
 
 The company ChatGPT account `nick-openai@snowmonkey.co.uk` was reached through the
-normal account switch. The new public draft URL currently returns Plugin not
-found even in that account; final public-draft client access/cases remain unproven.
+normal account switch. On 12 December, after configuration completed, the public
+draft URL still returned Plugin not found in that confirmed account; final
+public-draft client access/cases remain unproven. The original personal test
+account was restored and the temporary preview tab closed. The review dialog
+contains a prepared private note disclosing that limitation, the completed
+private production rehearsal, edited demo and direct published privacy-policy
+endpoint for the inconclusive non-blocking automated assessment. Its six legal
+declarations remain unchecked and Submit remains disabled; nothing was submitted.
 The earlier private production rehearsal remains distinct evidence. Do not
 create another MCP App merely to bypass an incomplete public configuration.
 

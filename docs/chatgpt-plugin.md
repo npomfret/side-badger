@@ -44,7 +44,7 @@ contains `plugin.json`, `mcp.json`, `skills/manage-shared-expenses/SKILL.md` and
 
 The ZIP contains listing metadata, connection settings, the shared skill and the
 icon. The thirteen implemented tools and their schemas are served by the MCP
-endpoint, not bundled as application code. Staging and production now run
+endpoint, not bundled as application code. At submission, staging and production ran
 shared release `74c8588b4095`. ChatGPT discovered thirteen authenticated tools in
 each environment; private web rehearsals are described below. Saved public-package
 and other client acceptance remain open. No credentials, tokens or
@@ -108,7 +108,7 @@ The current plugin is `plugin_asdk_app_6b1c6fda4d148191801d0df874b62801`, App
 `appsub_6b1c6fda4d588191a3c67ff65c2d2682`. Secure reviewer details were restored
 and the skill scan passed. On 12 December, Verify Domain completed successfully:
 the saved App shows Domain verified and the overall MCP configuration is Configured.
-Production and staging now run `74c8588b4095`: the narrow receipt-upload
+At submission, production and staging ran `74c8588b4095`: the narrow receipt-upload
 annotation correction is deployed, all thirteen tools remain available, and the
 saved App's new MCP scan reports **No findings in latest MCP scan**.
 Saved public-version client cases remain
@@ -183,7 +183,9 @@ the published ffs.guru reference while retaining strict input and ZIP/source
 checks. Side Badger's identity, assets, copy and production connection remain
 tenant-owned; no additional tenant implementation is required.
 
-The public submission uses production. The existing **Side Badger Staging**
+Side Badger ships only a production plugin. The shared project owns staging
+runtime checks. The following private rehearsal is historical evidence and
+is outside the tenant release process. The **Side Badger Staging**
 personal cloud plugin is
 [`plugin_asdk_app_6ad8c06a6eb081919651ec7f42035b29`](https://chatgpt.com/plugins/plugin_asdk_app_6ad8c06a6eb081919651ec7f42035b29),
 bound to App `asdk_app_6ad8c06a6eb081919651ec7f42035b29`. Its private version

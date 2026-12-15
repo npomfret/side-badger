@@ -12,7 +12,10 @@ pending upload, domain verification, fixture setup or submission step.
   walkthrough, tool inventory and reviewer scenarios. The listing uses Side
   Badger branding, Pomocorp as publisher and all supported countries.
 - Production at submission was `74c8588b4095` with 13 tools and the corrected
-  receipt annotation. OAuth was authorised, the domain verified and the latest
+  receipt annotation. **Since 15 December 2026 production runs `81f8969e8` with
+  117 tools**, so the submitted 0.2.5 connection now discovers all 117; calls
+  outside its `groups expenses` grant are refused. If review raises the
+  inventory, explain this rather than changing the ZIP. OAuth was authorised, the domain verified and the latest
   MCP scan had no findings. The automated privacy assessment was inconclusive.
 - The private production web connection passed five positive and three negative
   cases, including readback of the saved receipt expense and settlement and
@@ -49,8 +52,12 @@ pending upload, domain verification, fixture setup or submission step.
 ## Next version — production only
 
 Side Badger ships one ChatGPT plugin against `https://app.sidebadger.me/api/mcp`.
-The [shared project](https://github.com/npomfret/wl-bill-splitter/blob/main/tasks/chatgpt-claude-mcp-plugins.md)
-owns staging runtime checks. No staging plugin update, installation or tenant
+The shared project's part is done: production runs the 117-tool server
+(`81f8969e8`), and signed-in OAuth (consent with two and five scopes, tool
+inventory, scope refusals, refresh, revocation) passed on staging with that
+release ([record](https://github.com/npomfret/wl-bill-splitter/blob/163551ea1/tasks/chatgpt-claude-mcp-plugins.md#result-15-december-2026)).
+Production's Turnstile refuses automated browsers, so the signed-in production
+check is the QA reconnect below. No staging plugin update, installation or tenant
 sign-off is required. Leave the existing private connection untouched.
 
 - [ ] Reconcile the listing, three entry prompts, five positive and three
@@ -62,10 +69,10 @@ sign-off is required. Leave the existing private connection untouched.
   `groups_manage`, `expenses_manage` and `account` explicitly in
   `extensions["com.openai"].auth.baseScopes`. Verify the production resource,
   archive contents and checksum. Preserve the 0.2.5 archive and review entry.
-- [ ] Coordinate timing with the shared project. Before submitting the new
-  version, confirm the production revision, tool inventory and OAuth behaviour
-  against the agreed release.
+- [ ] Before submitting the new version, confirm the production revision
+  (`81f8969e8` or later), tool inventory and OAuth behaviour.
 - [ ] When the exact new version is accessible, reconnect a production QA
   account, verify the five permissions and compare installed tools with the
-  release inventory. Record client limits, skill use, reviewer case results
+  release inventory (117 tools on `81f8969e8`). This is also the shared
+  project's signed-in production check. Record client limits, skill use, reviewer case results
   and the client, package, skill and server versions separately.

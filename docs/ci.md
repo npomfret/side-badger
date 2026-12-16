@@ -2,7 +2,7 @@
 
 [Jenkins Side Badger](https://tc.snowmonkey.co.uk/jenkins/job/side-badger/)
 verifies `main` and deploys production after each green push-started Verify.
-The clean nightly runs at 22:00 Europe/London and does not deploy; neither
+The clean nightly runs at the time set in the [operations registry](https://github.com/npomfret/snowmonkey-proxy-common/blob/main/jenkins-pilot/repositories.json) and does not deploy; neither
 does a manual Verify. Polling checks every five minutes, builds the newest
 branch head and includes documentation-only changes.
 

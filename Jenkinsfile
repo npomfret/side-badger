@@ -1,7 +1,7 @@
 // CI on the estate Jenkins. The shared `snowmonkey` library (operations repository
 // npomfret/snowmonkey-proxy-common, jenkins-pilot/library/) owns how legs run:
-// one exact revision, an empty workspace per leg, branch polling and a 22:00
-// Europe/London nightly whether or not anything changed.
+// one exact revision, an empty workspace per leg, branch polling and a nightly
+// scheduled by jenkins-pilot/repositories.json whether or not anything changed.
 //
 // A green build proves the existing strict checks, the unit and output suites
 // and all three browser shards passed. Docker and actual-image nginx acceptance

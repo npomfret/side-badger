@@ -1,5 +1,27 @@
 # CI
 
+## Operating the pipeline
+
+Jenkins tracks `side-badger/verify`. Check the [pipeline](../Jenkinsfile)
+and [test coverage](testing.md) for the jobs, commands and reports.
+The [local CLI configuration](../.jenkins/cli.json) selects the folder.
+From the repository root with controller SSH access use
+`python3 scripts/jenkins.py status`, then
+`python3 scripts/jenkins.py chain --job verify --build N` and
+`python3 scripts/jenkins.py failures --job verify --build N`
+with the exact Verify number. See [troubleshooting](troubleshooting.md)
+for evidence. Use the CLI over SSH only, never the browser or public API.
+Keep the admin token in curl stdin config.
+
+Use the [CLI guide](https://github.com/npomfret/agent-standards/blob/main/docs/jenkins-builds.md)
+for queue, watch, rerun and cancellation syntax. Routine verification operations
+are authorised for the task. Check release effects before pushing or queuing.
+The [operations repository](https://github.com/npomfret/snowmonkey-proxy-common/blob/main/jenkins-pilot/README.md)
+owns the registry, controller and shared library. Follow the
+[pipeline conventions](https://github.com/npomfret/agent-standards/blob/main/docs/jenkins-reference.md).
+Follow the [release procedure](deployment.md) for any publication or deployment.
+A green push to main automatically deploys the marketing site, including documentation changes.
+
 [Jenkins Side Badger](https://tc.snowmonkey.co.uk/jenkins/job/side-badger/)
 verifies `main` and deploys production after each green push-started Verify.
 The clean nightly runs at the time set in the [operations registry](https://github.com/npomfret/snowmonkey-proxy-common/blob/main/jenkins-pilot/repositories.json) and does not deploy; neither
@@ -62,4 +84,4 @@ All nine configurations in `.teamcity/settings.kts` are paused, including
 DeployProduction. Their IDs, history, triggers and keys remain intact.
 Returning requires a coordinated reversal of the pause and Jenkins tracking,
 using the operations runbook to prevent two deployment schedulers running at
-once. The estate's TeamCity server and agents remain for other projects.
+once. Keep the estate TeamCity queue paused.

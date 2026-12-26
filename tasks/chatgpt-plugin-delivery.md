@@ -63,8 +63,10 @@ sign-off is required. Leave the existing private connection untouched.
 **Discovery, 26 December 2026.** Desktop refresh on the private 1.0.1
 connection rejected `create_group` on production `83981793f`. The connected
 session still lists 13 tools. The [shared fix](https://github.com/npomfret/wl-bill-splitter/blob/316f4d3d4/tasks/chatgpt-mcp-create-group-schema.md)
-passed local discovery with all 117 tools on both transports. After release,
-verify a fresh ChatGPT session lists all 117 including `create_group`,
+passed local discovery on both transports and shipped to production as
+`316f4d3d4`. The running API generated the exact pinned 117-tool listing and
+all 234 schemas passed Draft 2020-12 validation. Desktop refresh is pending.
+Verify a fresh ChatGPT session lists all 117 including `create_group`,
 `get_user_profile`, `update_expense` and `create_poll` without invoking writes.
 
 **Authorisation.** The private grant covers only `groups expenses`. Discovery

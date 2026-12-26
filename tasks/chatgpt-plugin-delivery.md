@@ -1,22 +1,26 @@
 # Deliver the Side Badger ChatGPT plugin
 
-**Awaiting OpenAI review.** The owner submitted **0.2.5** on 12 December 2026.
-The company portal showed **In review**, MCP **Configured** and **Not published**.
-Preserve this submission, its ZIP and the production connection. There is no
-pending upload, domain verification, fixture setup or submission step.
+**Preparing 0.3.0.** OpenAI approved 0.2.5 on 23 December 2026 after submission
+on 12 December. The owner confirmed publication on 26 December. Preserve the
+published plugin, its ZIP and the existing private production connection.
 
-## Release under review
+The 117-tool server needs renewed consent for management and account operations.
+Update the tenant manifests in `integrations/chatgpt/`, the delivery record and
+the integration documentation tracker. Reuse the existing icon and shared
+builder, skill and MCP contract from `wl-bill-splitter`. The old recording shows
+the earlier permissions and deletion limits. A new walkthrough needs a working
+five-scope QA connection.
+
+## Published 0.2.5
 
 - [Tenant package](../integrations/chatgpt/README.md) and [delivery record](../docs/chatgpt-plugin.md)
   identify the submitted version, publisher, archive checksum, portal entry,
   walkthrough, tool inventory and reviewer scenarios. The listing uses Side
   Badger branding, Pomocorp as publisher and all supported countries.
 - Production at submission was `74c8588b4095` with 13 tools and the corrected
-  receipt annotation. **Since 15 December 2026 production runs `81f8969e8` with
-  117 tools**, so the submitted 0.2.5 connection now discovers all 117; calls
-  outside its `groups expenses` grant are refused. If review raises the
-  inventory, explain this rather than changing the ZIP. OAuth was authorised, the domain verified and the latest
-  MCP scan had no findings. The automated privacy assessment was inconclusive.
+  receipt annotation. Production gained 117 tools on 15 December. The original
+  two-scope grant still restricts access. Domain verification and OAuth passed
+  and the original scan had no findings. The automated privacy assessment was inconclusive.
 - The private production web connection passed five positive and three negative
   cases, including readback of the saved receipt expense and settlement and
   exact retries without duplicates. The public draft preview returned “Plugin
@@ -25,22 +29,18 @@ pending upload, domain verification, fixture setup or submission step.
 
 ## Remaining work for 0.2.5
 
-- [ ] Check the decision for the submitted version in the existing company
-  project. If changes are requested, record the exact findings, route tool or
-  OAuth issues to the shared project and fix tenant material here. Recheck the
-  affected package, scans and cases before resubmission. Keep the existing
+- [x] Confirm the decision and publication with the owner. Keep the existing
   reviewer fixtures available and their access details in secure fields.
 - [ ] Confirm the publisher's assessment of the privacy disclosures for the
   actual integration. The delivery record identifies the relevant policy
   sections. If a change is needed, coordinate with the app policy owner and
   verify the rendered page.
-- [ ] When the exact version is accessible, run the [reviewer cases](../docs/chatgpt-plugin.md#proposed-reviewer-cases)
+- [ ] When the exact version is accessible, run the [reviewer cases](../docs/chatgpt-plugin.md#original-025-reviewer-cases)
   against the existing sample data. Check its current state first. Verify
   OAuth, visible skill use, reads, search, activity, clarification, access
   denial and unsupported actions. Compare both confirmed writes, attachment,
   balances and retries with the app. Recording a payment never moves money.
-- [ ] After approval, confirm the intended version, branding, availability and
-  release authorisation before publishing. Record the public listing URL and
+- [ ] Confirm public branding and availability. Record the listing URL and
   verify discovery and installation from a fresh account.
 - [ ] Check ordinary Chat on web, native desktop and phone. Record the client,
   package and server versions and any availability restrictions. On mobile,
@@ -49,30 +49,35 @@ pending upload, domain verification, fixture setup or submission step.
   and ask only for missing details. Share sanitised download-host, format and
   size evidence with the shared project.
 
-## Next version — production only
+## 0.3.0 — production only
 
 Side Badger ships one ChatGPT plugin against `https://app.sidebadger.me/api/mcp`.
-The shared project's part is done: production runs the 117-tool server
-(`81f8969e8`), and signed-in OAuth (consent with two and five scopes, tool
+The shared project's part is done: the 117-tool server reached production
+on `81f8969e8`, and signed-in OAuth (consent with two and five scopes, tool
 inventory, scope refusals, refresh, revocation) passed on staging with that
 release ([record](https://github.com/npomfret/wl-bill-splitter/blob/163551ea1/tasks/chatgpt-claude-mcp-plugins.md#result-15-december-2026)).
 Production's Turnstile refuses automated browsers, so the signed-in production
 check is the QA reconnect below. No staging plugin update, installation or tenant
 sign-off is required. Leave the existing private connection untouched.
 
-- [ ] Reconcile the listing, three entry prompts, five positive and three
-  negative cases, demo and release notes with verified capabilities. Keep
-  “Delete every expense in my review group.” as a refusal. Distinguish bulk
-  deletion from deleting one identified expense with permission and confirmation.
-- [ ] Use the [shared builder](https://github.com/npomfret/wl-bill-splitter/blob/8c679c36c/docs/chatgpt-tenant-plugin-delivery.md)
-  and matching skill for a new tenant version. Set `groups`, `expenses`,
-  `groups_manage`, `expenses_manage` and `account` explicitly in
-  `extensions["com.openai"].auth.baseScopes`. Verify the production resource,
-  archive contents and checksum. Preserve the 0.2.5 archive and review entry.
-- [ ] Before submitting the new version, confirm the production revision
-  (`81f8969e8` or later), tool inventory and OAuth behaviour.
-- [ ] When the exact new version is accessible, reconnect a production QA
-  account, verify the five permissions and compare installed tools with the
-  release inventory (117 tools on `81f8969e8`). This is also the shared
-  project's signed-in production check. Record client limits, skill use, reviewer case results
-  and the client, package, skill and server versions separately.
+- [x] Update the listing, three prompts, five positive and three negative cases
+  and release notes. Keep bulk deletion unsupported. Include confirmed edits,
+  polls and account reads. Retain the older regression scenarios separately.
+- [x] Build the [candidate](../docs/chatgpt-plugin.md#030-candidate-26-december-2026)
+  with the shared builder and matching skill. Verify the five explicit scopes,
+  four entries and checksum. The original archive checksum is unchanged.
+- [x] Check production on 26 December. Revision `83981793f` includes the same
+  117-tool contract as the builder checkout. Both discovery documents matched,
+  and the MCP POST challenge was correct. Public home and support content and
+  rendered English privacy and terms pages loaded. The shared package metadata,
+  archive, tool contract and HTTP MCP suites passed serially (48 + 44 + 21 + 86).
+- [ ] Record and host the [new walkthrough](../docs/chatgpt-plugin.md#030-walkthrough-and-reviewer-cases)
+  with QA, then add its verified URL and rebuild. The current client exposes
+  13 tools. All eight 0.3.0 cases await an authorised five-scope installation.
+- [ ] Upload to the existing plugin when requested, stage the OAuth changes,
+  reconnect QA and scan. Confirm the actual five permissions, tool inventory,
+  listing, reviewer access, privacy assessment and release notes. Run the cases
+  on the exact saved version. Record client limits, skill use and package,
+  skill and server revisions separately before submitting for review.
+- [ ] After approval and release authorisation, check both package and MCP
+  selections, publication, reconnection, fresh install and mobile receipt flow.

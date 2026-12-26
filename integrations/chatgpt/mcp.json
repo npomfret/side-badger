@@ -11,6 +11,7 @@
             "authorizationUrl": "https://app.sidebadger.me/api/oauth/authorize",
             "tokenUrl": "https://app.sidebadger.me/api/oauth/token",
             "resource": "https://app.sidebadger.me/api/mcp",
+            "baseScopes": ["groups", "expenses", "groups_manage", "expenses_manage", "account"],
             "client": {
               "mode": "cimd"
             }

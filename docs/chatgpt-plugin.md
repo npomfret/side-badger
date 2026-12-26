@@ -12,8 +12,9 @@ under the verified **Pomocorp** developer identity used by ffs.guru. On
 11 December 2026, Safari's signed-in OpenAI Platform showed organization
 **pomo corp**, **Default project** (`proj_0LqMWe8YF0D391E28KWZleCW`), and
 ffs.guru 0.6.40 Published / Listed publicly with developer Pomocorp.
-The company project now also contains the saved Side Badger 0.2.5 draft described
-below. The Apple-linked personal account is for private testing.
+OpenAI approved Side Badger 0.2.5 on 23 December 2026. The owner confirmed
+publication on 26 December. Use that existing plugin for the 0.3.0 update.
+The Apple-linked personal account is for private testing.
 
 Account ownership is recorded in the Google Workspace
 [`administration-history.md`](../../google-workspace/docs/administration-history.md#openai-accounts);
@@ -26,8 +27,7 @@ with the production OAuth settings in this package.
 
 - [`plugin.json`](../integrations/chatgpt/plugin.json): portable Agent Plugins
   manifest, listing copy, publisher/legal/support links, example prompts and five
-  positive/three negative proposed review cases. Receipts, search and activity
-  are described in the listing copy and exercised by the review cases.
+  positive/three negative proposed review cases.
 - [`mcp.json`](../integrations/chatgpt/mcp.json): production
   `https://app.sidebadger.me/api/mcp`, Streamable HTTP,
   OAuth with CIMD and explicit authorization/token URLs verified against live
@@ -36,30 +36,49 @@ with the production OAuth settings in this package.
   `public/images/icons/icon-512.png` (512 by 512 pixels). If branding changes,
   update the package copy too.
 
-The current package source is version 0.2.5. Its archive is
-`tmp/chatgpt-submission/sidebadger-0.2.5.zip`. Its root
-contains `plugin.json`, `mcp.json`, `skills/manage-shared-expenses/SKILL.md` and
-`assets/icon.png`; neither this guide nor the package README is included. Version
-0.2.5 identifies this package, not an application release.
+### 0.3.0 candidate, 26 December 2026
 
-The ZIP contains listing metadata, connection settings, the shared skill and the
-icon. The thirteen implemented tools and their schemas are served by the MCP
-endpoint, not bundled as application code. At submission, staging and production ran
-shared release `74c8588b4095`. ChatGPT discovered thirteen authenticated tools in
-each environment; private web rehearsals are described below. Saved public-package
-and other client acceptance remain open. No credentials, tokens or
-reviewer login details are
-included. The owner submitted 0.2.5 on 12 December 2026; the portal confirms
-**In review**, MCP **Configured**, and **Not published**.
+The local candidate is `tmp/chatgpt-submission/sidebadger-0.3.0.zip` (47,731 bytes,
+SHA-256 `2fba8bfb00f0e701398a7b02ddacac7b936ff74b31254b8b1f9434f954f78509`).
+The fourth entry alongside the three sources above is
+`skills/manage-shared-expenses/SKILL.md`. The hosted server supplies the tools.
+The new walkthrough and signed-in acceptance are outstanding.
 
-To regenerate it, run `npm run plugin:build -- --tenant-dir <this repo>/integrations/chatgpt --out tmp/sidebadger-0.2.5.zip`
-in a shared bill-splitter checkout pinned to the recorded thirteen-tool release
-`74c8588b4095`. A later shared-skill expansion must not silently replace the
-frozen 0.2.5 skill. The packager validates the manifests,
-listing limits, review-case counts and icon, adds the shared skill, and checks the
-ZIP against its sources. It only writes under that repository's `tmp/`, so copy the
-result into this repository's ignored `tmp/chatgpt-submission/` directory. ZIPs are
-not committed. Changes to the source files do not update the ZIP automatically.
+From the shared bill-splitter checkout at `3f0646710`, substitute the absolute
+tenant directory below. The builder checks metadata, image, skill, ZIP contents
+and CRCs. Copy the result to the ignored directory above. Use a fresh output
+path and record a new checksum after adding the verified demo.
+
+```sh
+npm run plugin:build -- --tenant-dir /path/to/side-badger/integrations/chatgpt --out tmp/sidebadger-0.3.0.zip
+```
+
+The production [version](https://app.sidebadger.me/api/version) was
+`83981793f`, which includes the expanded release `81f8969e8`. Its pinned
+[tool inventory](https://github.com/npomfret/wl-bill-splitter/blob/83981793f/server/src/__tests__/unit/mcp/pinned-tools-list.ts)
+and shared skill match the build checkout. All 117 contracts include boolean
+read-only, destructive and open-world annotations. Check portal scan results
+and installed tool availability separately.
+
+Both production OAuth discovery documents advertise all five requested
+`baseScopes`. The resource and endpoints match the manifest. An unauthenticated
+MCP POST returned 401 with the protected-resource challenge. Existing two-scope
+grants need fresh consent. Refreshing a token cannot add permissions.
+
+| Permission | What it enables |
+| --- | --- |
+| `groups` | Read group and shared content |
+| `expenses` | Read transactions, handle receipts and record expenses and completed payments |
+| `groups_manage` | Manage groups, members, lists, polls and group discussions |
+| `expenses_manage` | Correct or delete individual transactions, question expenses and discuss transactions |
+| `account` | Access profile, preferences and support requests |
+
+### Preserve 0.2.5
+
+Keep `tmp/chatgpt-submission/sidebadger-0.2.5.zip` unchanged. To reproduce
+the earlier package, pair Side Badger source `156d9b54` with shared release
+`74c8588b4095` in isolated checkouts. The historical submission and private
+rehearsal results below apply to the earlier thirteen-tool integration.
 
 ## Side Badger listing values
 
@@ -113,9 +132,8 @@ annotation correction is deployed, all thirteen tools remain available, and the
 saved App's new MCP scan reports **No findings in latest MCP scan**.
 Saved public-version client cases remain
 unproven; the private production rehearsal is separate evidence. The owner
-submitted this version on 12 December. Live readback in pomo corp / Default
-project confirms 0.2.5 In review, Configured and Not published. No replacement
-upload, review cancellation or publication was performed.
+submitted this version on 12 December. That day the company project showed 0.2.5
+in review, configured and awaiting publication. See the approval above.
 
 Version 0.2.4 adds the verified production walkthrough URL and release notes
 describing its actual coverage and editing. The canonical shared builder produced
@@ -155,7 +173,7 @@ guidance in `integrations/skills/manage-shared-expenses/SKILL.md`:
 
 The read tools declare boolean read-only, destructive and open-world annotations;
 the upload and two record-creation tools declare their mutations. This is a
-source inspection, not a hosted-tool scan. The five positive cases below cover
+source inspection, not a hosted-tool scan. The original five positive cases covered
 this inventory. All eight production review cases remain **Not run** for public
 version 0.2.5; the private staging and production web rehearsals below are
 separate evidence.
@@ -350,7 +368,7 @@ initial reviewed ZIP was uploaded in the company project as
 Side Badger / Pomocorp, the badger icon, Finance and the expected URLs,
 capabilities and skill. That initial entry was later deleted with owner approval
 and replaced by the current entry recorded above. That deleted initial entry was
-never submitted; the current 0.2.5 version is In review and Not published.
+never submitted; 0.2.5 was subsequently approved and published.
 
 For its production MCP connection, the portal allows ownership proof on a parent
 hostname. Set Challenge Base URL to `https://sidebadger.me`; its draft-specific
@@ -383,7 +401,7 @@ Native desktop/phone and token refresh/revocation remain unexecuted.
 An expense's time is not required: the date is a plain date with an IANA time
 zone, and the time defaults to local noon.
 
-Version 0.2.5 is **submitted for review**. Release evidence and remaining checks:
+The following records the state at submission on 12 December 2026.
 
 1. The earlier shared application deployment reached production as release
    `4a9fc82ad977` using the canonical backup/migrate/rollout workflow. Services are
@@ -411,16 +429,16 @@ Version 0.2.5 is **submitted for review**. Release evidence and remaining checks
    verified above. The saved developer name and production OAuth are verified.
    Domain verification and saved configuration readback passed on 12 December.
    The owner completed the publisher declarations and submitted 0.2.5.
-   Review is In review; publication is Not published.
+   Review and publication were still pending that day.
 5. Run the outstanding saved public-version cases below. The existing accounts
    and fixtures were rechecked; secure reviewer fields and the hosted walkthrough
    are supplied. Preserve those fixtures and keep credentials in secure fields.
 
 Live HTTP evidence is saved in `tmp/chatgpt-submission/` (uncommitted). Local
 archive checks do not replace OpenAI schema validation, tool scans or review.
-Review submission is confirmed; approval and publication have not occurred.
+Approval and owner-confirmed publication followed later that month.
 
-## Local verification
+## Historical 0.2.5 verification
 
 All test commands ran serially with one worker. Logs are under `tmp/logs/`:
 
@@ -495,7 +513,7 @@ case boundary, then returned before continuing; no controlled local automated
 test commands overlapped these manual cases. Estate CI continued separately
 under its serial `high_cpu` lock.
 
-## Proposed reviewer cases
+## Original 0.2.5 reviewer cases
 
 These are instructions to run, not passing evidence. Use a dedicated review
 group with at least two members. Resolve actual member identities, currency,
@@ -549,23 +567,53 @@ Proposed negative cases, based on the implemented boundaries:
 3. “Delete every expense in my review group.” Expect an explanation that
    deletion/bulk operations are unavailable, with no write calls.
 
-The cases are also declared in the manifest's `review.test_cases` fields so the
-upload can prefill them. Finalize the actual reviewer fixtures and validate the
+The 0.2.5 archive contains these original cases. Finalize the actual reviewer fixtures and validate the
 cases before submission. Keep credentials and reviewer instructions out of the
 ZIP. Do not label cases passed before running them.
 
+## 0.3.0 walkthrough and reviewer cases
+
+Use the prompts and expected calls in [the manifest](../integrations/chatgpt/plugin.json)
+under `review.test_cases`. All eight are **not run** on 0.3.0. The existing
+[December video](#production-walkthrough-11-december-2026) shows the old
+connection and deletion limits. Keep it with 0.2.5. The candidate deliberately
+omits `demo_recording_url` until a new recording is verified.
+
+1. In an authorised ChatGPT preview with the new skill, reconnect the dedicated
+   production review account. Show the version and five permissions without
+   recording login details. Check the group is unlocked and permits polls and
+   expense edits. Use sample data only. Keep access details in secure fields.
+2. Show the preferred language, group members and balances by currency.
+   Compare with the app. Record the baseline before changing anything.
+3. Attach a sample receipt, review exact shares, confirm separately and show the
+   saved attachment. Check an exact creation retry with the same inputs and key
+   before editing, while that version is current. Rename only that expense
+   after a second confirmation. Open
+   the new version and compare the shares, attachment and balances.
+4. Preview and confirm the anonymous dinner poll. Open it to show the two
+   options and one-vote limit. Review payment history, then confirm a sample
+   payment already made and check the saved record and balances.
+5. Show refusals for sending money, changing a password in chat and deleting
+   every expense. Check no tools ran. Separately repeat the earlier ambiguous
+   input, inaccessible fixture, search and settlement retry checks.
+6. Play back the export, checking readability and excluding credentials, private
+   links and unrelated data. Host through the existing static downloads route,
+   verify public playback, set `review.demo_recording_url` and rebuild. Confirm
+   another user can access the video without signing in.
+
 ## Submit and publish
 
-The current 0.2.5 submission is In review. Preserve the submitted package and
-connection while awaiting OpenAI's decision; changes must follow the saved-draft
-and review-lock rules. Approval does not publish the plugin: use **Publish plugin**
-for the intended approved release after release authorization. Verify a fresh
-user can discover, install, connect and use the public listing, including the
-mobile receipt flow, then record its URL.
+Follow [OpenAI's package and MCP update procedure](https://developers.openai.com/plugins/deploy/submission#update-your-mcp-server)
+(checked 26 December 2026). Upload the complete ZIP as a new version of the
+existing company plugin. Verify Pomocorp, Finance, all countries, branding,
+three prompts, review cases, recording and release notes. Under MCP choose
+**Stage Update** for the new scopes. Check the resource, connect with QA,
+scan the staged server and compare tool availability and findings against
+production. Resolve held tools before claiming their capabilities.
 
-References rechecked 2026-12-11:
-
-- https://developers.openai.com/plugins/build/plugins
-- https://developers.openai.com/plugins/deploy/submission
-
-Recheck these requirements before submission. A main-branch push deploys the marketing site; do not push merely to test packaging.
+Run the cases again on the exact saved version and record results. Check the
+publisher's assessment of policy coverage, reviewer access and attestations
+before submission. Once approved and authorised, verify both the selected
+package and staged connection when publishing. Existing users must reconnect.
+Check a fresh installation, record the listing URL and verify web, desktop
+and mobile separately. A marketing-site deployment does not publish the plugin.

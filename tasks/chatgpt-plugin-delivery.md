@@ -52,13 +52,24 @@ five-scope QA connection.
 ## 0.3.0 — production only
 
 Side Badger ships one ChatGPT plugin against `https://app.sidebadger.me/api/mcp`.
-The shared project's part is done: the 117-tool server reached production
+The 117-tool server reached production
 on `81f8969e8`, and signed-in OAuth (consent with two and five scopes, tool
 inventory, scope refusals, refresh, revocation) passed on staging with that
 release ([record](https://github.com/npomfret/wl-bill-splitter/blob/163551ea1/tasks/chatgpt-claude-mcp-plugins.md#result-15-december-2026)).
 Production's Turnstile refuses automated browsers, so the signed-in production
 check is the QA reconnect below. No staging plugin update, installation or tenant
 sign-off is required. Leave the existing private connection untouched.
+
+**Discovery, 26 December 2026.** Desktop refresh on the private 1.0.1
+connection rejected `create_group` on production `83981793f`. The connected
+session still lists 13 tools. The [shared fix](https://github.com/npomfret/wl-bill-splitter/blob/316f4d3d4/tasks/chatgpt-mcp-create-group-schema.md)
+passed local discovery with all 117 tools on both transports. After release,
+verify a fresh ChatGPT session lists all 117 including `create_group`,
+`get_user_profile`, `update_expense` and `create_poll` without invoking writes.
+
+**Authorisation.** The private grant covers only `groups expenses`. Discovery
+does not establish five-scope consent. Verify `groups_manage`, `expenses_manage`
+and `account` separately during the authorised QA reconnect below.
 
 - [x] Update the listing, three prompts, five positive and three negative cases
   and release notes. Keep bulk deletion unsupported. Include confirmed edits,

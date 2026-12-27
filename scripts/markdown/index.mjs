@@ -43,13 +43,8 @@ export function renderMarkdown(html, { url, locale, indexable }) {
   };
   const frontmatter = Object.entries(metadata).map(([key, value]) => `${key}: ${JSON.stringify(value)}`).join('\n');
   // Copy the rendered discovery metadata, just like title/description, so the formats stay in sync.
-  const agent = {
-    instructions: $('head meta[name="agent:instructions"]').attr('content'),
-    documentation: $('head meta[name="agent:documentation"]').attr('content'),
-  };
-  const agentFields = Object.entries(agent).filter(([, value]) => value !== undefined);
-  const agentFrontmatter = agentFields.length === 0 ? '' :
-    `\nagent:\n${agentFields.map(([key, value]) => `  ${key}: ${JSON.stringify(value)}`).join('\n')}`;
+  const instructions = $('head meta[name="agent:instructions"]').attr('content');
+  const agentFrontmatter = instructions === undefined ? '' : `\nagent:\n  instructions: ${JSON.stringify(instructions)}`;
   return `---\n${frontmatter}${agentFrontmatter}\n---\n\n${converter.turndown(main.html() ?? '')}\n`;
 }
 

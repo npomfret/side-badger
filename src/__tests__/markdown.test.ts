@@ -14,23 +14,13 @@ const rendered = (markdown: string) => load(marked.parse(markdown.replace(/^---\
 describe('Markdown alternate representations', () => {
   it('mirrors agent discovery metadata as nested YAML, preserving quotes and newlines', () => {
     const md = renderMarkdown(document('<h1>Settle up</h1><p>Record a payment.</p>', 'en',
-      '<meta name="agent:instructions" content="Use &quot;MCP&quot;: link your account.&#10;Then check permissions.">' +
-      '<meta name="agent:documentation" content="https://example.com/api/docs?format=json&amp;version=1">'), info);
+      '<meta name="agent:instructions" content="Use &quot;MCP&quot;: link your account.&#10;Then check permissions.">'), info);
     expect(loadYaml(md.split('\n---\n')[0].slice(4))).toMatchObject({
       agent: {
         instructions: 'Use "MCP": link your account.\nThen check permissions.',
-        documentation: 'https://example.com/api/docs?format=json&version=1',
       },
     });
     expect(rendered(md).text()).not.toContain('link your account');
-  });
-
-  it.each(['instructions', 'documentation'])('does not invent missing agent fields when only %s is supplied', field => {
-    const md = renderMarkdown(document('<h1>Settle up</h1>', 'en',
-      `<meta name="agent:${field}" content="Supplied value">`), info);
-    expect(loadYaml(md.split('\n---\n')[0].slice(4))).toMatchObject({ agent: { [field]: 'Supplied value' } });
-    expect(md).not.toContain('undefined');
-    expect(md).not.toContain(`  ${field === 'instructions' ? 'documentation' : 'instructions'}:`);
   });
 
   it('omits the agent block when the HTML has no discovery metadata', () => {

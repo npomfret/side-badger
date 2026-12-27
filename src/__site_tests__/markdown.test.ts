@@ -9,7 +9,7 @@ import { hasMarkdownAlternate } from '../site/pages';
 describe('published Markdown representations', () => {
   const site = dist();
   const published = site.pages.filter(page => hasMarkdownAlternate(page.page) && page.locale && !isPseudoLocale(page.locale));
-  const agentHint = '<!-- AI agents: This page is available as Markdown. Request this URL with Accept: text/markdown, or follow the text/markdown alternate link in the document head. This is the Side Badger marketing website; the web app is https://app.sidebadger.me/. MCP endpoint: https://app.sidebadger.me/api/mcp (Streamable HTTP; OAuth account linking required). After connecting, use tools/list for current tool descriptions and input/output schemas. REST API documentation (OpenAPI 3.1): https://app.sidebadger.me/api/docs. Use each operation\'s documented authentication and permissions. Skills: use the manage-shared-expenses workflow skill when supplied by your connected integration. No public skill download is linked here yet. -->';
+  const agentHint = '<!-- AI agents: This page is available as Markdown. Request this URL with Accept: text/markdown, or follow the text/markdown alternate link in the document head. This is the Side Badger marketing website; the web app is https://app.sidebadger.me/. MCP endpoint: https://app.sidebadger.me/api/mcp (Streamable HTTP; OAuth account linking required). Only supported connections through ChatGPT and Claude may use this endpoint. Direct API access is not offered. After connecting, use tools/list for current tool descriptions and input/output schemas. Skills: use the manage-shared-expenses workflow skill when supplied by your connected integration. No public skill download is linked here yet. -->';
 
   it('provides discoverable alternates only for built published pages', () => {
     const expected = new Set(published.map(page => page.file.replace(/index\.html$/, 'index.md')));
@@ -17,35 +17,25 @@ describe('published Markdown representations', () => {
     for (const page of site.pages) {
       const alternates = page.$('link[rel="alternate"][type="text/markdown"]');
       const instructions = page.$('head meta[name="agent:instructions"]');
-      const documentation = page.$('head meta[name="agent:documentation"]');
-      const api = page.$('head link[rel="service-desc"]');
       expect(alternates.length, page.urlPath).toBe(published.includes(page) ? 1 : 0);
       expect(instructions.length, page.urlPath).toBe(alternates.length);
-      expect(documentation.length, page.urlPath).toBe(alternates.length);
-      // A runtime reference shell advertises its source contract independently of Markdown eligibility.
-      expect(api.length, page.urlPath).toBe(page.page?.type === 'api-reference' ? 1 : alternates.length);
-      if (page.page?.type === 'api-reference') {
-        expect(api.attr('href'), page.urlPath).toBe('https://app.sidebadger.me/api/docs');
-        expect(api.attr('type'), page.urlPath).toBe('application/json');
-      }
+      expect(page.$('meta[name="agent:documentation"], link[rel~="service-desc"]').length, page.urlPath).toBe(0);
+      expect(page.html, page.urlPath).not.toContain('app.sidebadger.me/api/docs');
       expect(page.$('meta[name="agent:endpoint"], meta[name="agent:method"]').length, page.urlPath).toBe(0);
       expect(page.html.startsWith(`<!DOCTYPE html>${agentHint}`), page.urlPath).toBe(published.includes(page));
       if (alternates.length) {
         expect(alternates.attr('href'), page.urlPath).toBe(`/${page.file.replace(/index\.html$/, 'index.md')}`);
         expect(instructions.attr('content'), page.urlPath).toBe(agentHint.slice('<!-- AI agents: '.length, -' -->'.length));
-        expect(documentation.attr('content'), page.urlPath).toBe('https://app.sidebadger.me/api/docs');
-        expect(api.attr('href'), page.urlPath).toBe(documentation.attr('content'));
-        expect(api.attr('type'), page.urlPath).toBe('application/json');
       }
     }
   });
 
-  it('keeps Markdown agent instructions and documentation identical to the HTML metadata', () => {
+  it('keeps Markdown agent instructions identical to the HTML metadata', () => {
     for (const page of published) {
       const markdown = site.read(page.file.replace(/index\.html$/, 'index.md'))!.toString('utf8');
+      expect(markdown, page.urlPath).not.toContain('app.sidebadger.me/api/docs');
       expect(loadYaml(markdown.split('\n---\n')[0].slice(4)), page.urlPath).toHaveProperty('agent', {
         instructions: page.$('head meta[name="agent:instructions"]').attr('content'),
-        documentation: page.$('head meta[name="agent:documentation"]').attr('content'),
       });
     }
   });

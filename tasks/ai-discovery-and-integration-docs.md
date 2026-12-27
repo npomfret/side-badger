@@ -1,22 +1,22 @@
 # AI discovery, product copy and integration documentation
 
-Requested by the owner on 18 November 2026. Status: Markdown delivery, HTML agent metadata and matching Markdown frontmatter are implemented; the production OpenAPI contract is publicly available. An English-only runtime API reference is implemented as an unpublished preview (28 November 2026). Public integration pages, reference publication, quickstarts and entitlement verification remain open. The dated product-fact snapshots below are historical evidence, not current availability guarantees.
+Requested on 18 November 2026. Updated 27 December 2026. HTML and Markdown share agent instructions. The public OpenAPI contract is withdrawn. The app removed its route in `fff0875ea`, and this site has removed the unpublished reference and all discovery links to the contract. API pages are deferred until direct access is offered. Assistant setup guides and entitlement checks remain open.
 
 ## Aim
 
 Make Side Badger easy for AI agents to discover and use on a person's behalf. Success means an agent can find the product for a relevant task, assess its fit and account requirements, locate a supported integration, connect with the user's authorization, and complete a supported operation. Recommendations and citations are intermediate signals; successful use is the intended outcome.
 
-Improve the website's product explanations and publish practical documentation for the API, MCP server, and ChatGPT and Claude plugins.
+Improve the website's product explanations and publish practical setup guides for supported ChatGPT and Claude connections as each becomes available.
 
 This file records the research discussed on 17 November and the owner's subsequent product direction. It does not authorize publishing unreleased capabilities or imply that marketplace listings are live.
 
 ## Confirmed direction and existing work
 
-- **The API will be a Pro account feature.** Document this requirement clearly in pricing, integration overviews, the API quickstart and access/error guidance. The Pro price, quotas and exact entitlement rules are not specified yet.
-- **Integration status recorded 26 December 2026.** A hosted MCP connection is available. OpenAI approved ChatGPT 0.2.5 and the owner confirmed publication. Verify the public link and fresh installation before linking it. The expanded 0.3.0 package is a local candidate. Claude plugin delivery is planned. Explain each route separately so readers can distinguish a custom connection from an installable listing.
+- **The API will be a Pro account feature.** Keep Pro out of public copy until announced. Defer API documentation, links, pricing and access guidance until direct API access is offered. The price, quotas and entitlement rules remain open.
+- **Assistant access (27 December 2026).** Only ChatGPT and Claude may use MCP through connections or plugins we support. Do not invite standalone clients or direct API calls. ChatGPT 0.2.5 was published. Verify a fresh installation before linking it. Claude plugin delivery is planned.
 - **MCP/plugin entitlement is not decided by this task.** Do not infer that they require Pro merely because the API does. Confirm how their underlying access is licensed before writing pricing claims.
 - **API ownership — owner clarification, 19 November 2026.** Side Badger is a tenant of the base white-label bill splitter project (`wl-bill-splitter`). The base project owns API implementation and the creation, maintenance and serving of API documentation, including its reference, contract, quickstarts and examples. Carry out that work in the base project. This repository owns the tenant marketing site and tenant-specific package/listing material; its API-documentation responsibility is to render the documentation supplied by the base project.
-- **Render upstream documentation dynamically.** Follow the same source-owned approach used for the policies ([restructure D10](../docs/marketing-site-design.md#restructure-decision-index); `AGENTS.md` External Dependencies): load API documentation from the base project's supported source at runtime, without committing copies, adding a sync/PR workflow or fetching it during the marketing build. Static page shells must build independently of that source. If it is unavailable, omit the documentation body and show an appropriate unavailable state. Confirm the delivery endpoint/format with the base project rather than inventing one here. Shared API/MCP implementation and skills also remain owned by the base project.
+- **When direct API access is offered, render upstream documentation dynamically.** Follow the same source-owned approach used for the policies ([restructure D10](../docs/marketing-site-design.md#restructure-decision-index); `AGENTS.md` External Dependencies): load API documentation from the base project's supported source at runtime, without committing copies, adding a sync/PR workflow or fetching it during the marketing build. Static page shells must build independently of that source. If it is unavailable, omit the documentation body and show an appropriate unavailable state. Confirm the delivery endpoint/format with the base project rather than inventing one here. Shared API/MCP implementation and skills also remain owned by the base project.
 - Reuse [the ChatGPT delivery record](../docs/chatgpt-plugin.md) and [package source](../integrations/chatgpt/README.md). Check the release and installation evidence there before updating public copy.
 - This direction reopens the historical assumptions about there being no Pro tier in [the site design decisions](../docs/marketing-site-design.md#decision-index), particularly D2 and D12. Reconcile affected claims when the offering ships; this task does not establish a public launch date.
 
@@ -47,10 +47,10 @@ Research consulted on 17 November 2026; recheck changing platform guidance durin
 ### 1. Establish current product facts
 
 - [x] Obtain the API contract and supported MCP tool/skill inventory. Record the source version and distinguish available, preview and planned functionality.
-  - Authenticated discovery confirmed 13 tools on shared release `74c8588b4095`. The 117 tools in shared source (`fb32640dc` with consent changes in `c0e0f7ace`) belong to a future release. Use only verified deployed capabilities for current copy. The production API contract is now available at `https://app.sidebadger.me/api/docs`; OpenAPI 3.1.0, API version 1.0.0. Current delivery evidence and remaining release/entitlement checks are below.
+  - The November contract and tool counts are historical. The shared app has withdrawn the contract. Use the [ChatGPT delivery record](../docs/chatgpt-plugin.md) and verify current tool discovery for each supported connection before describing capabilities.
 - [ ] Confirm Pro activation, API authentication, access revocation, quotas/rate limits, account and group permissions, and behaviour when Pro expires or is downgraded. Document supported behaviour rather than designing it in marketing copy.
-  - The 19 November application review is a historical baseline. The published OpenAPI contract now describes authentication per operation; that no longer waits for an upstream contract. Pro entitlements, billing, quotas and downgrade/expiry behaviour still need current upstream verification and must not be inferred from the contract's availability.
-- [ ] Confirm the entitlement decision for MCP and each plugin, supported clients and any public installation links before publishing setup instructions. The November source review found no MCP Pro check. The owner confirmed custom connections separately from public listings.
+  - Deferred until direct access is offered. Recheck the upstream terms and contract at that point.
+- [ ] Confirm entitlements and verify each supported ChatGPT and Claude connection before publishing installation links or instructions.
 - [ ] Audit blanket claims such as "everything is free", "no daily limits" and "no subscriptions" against the new offering. State the scope of free-app claims and Pro API limits precisely; check policies as well as pricing.
   - Current-copy audit and rewording have progressed: no-ads/no-paid-tier promises were removed on 22 November; pricing metadata now describes included free features, and "totally free"/"completely free" are banned by the existing substitutions gate (25 November). Verify plan-specific limits and policies when the paid offering is implemented; its price/scope cannot be invented here.
 
@@ -67,19 +67,17 @@ Draft direction for the homepage, to verify and reconcile with Pro messaging bef
 
 > Side Badger is a bill-splitting app for housemates, couples and group trips. Track shared expenses in 133 currencies, split costs equally, by exact amounts or by percentage, and see who owes whom. Use it in your browser.
 
-Explain the free offering and Pro API separately using the confirmed pricing model. This is a writing example, not final approved copy.
+Keep plan-specific claims out of the draft until the offer is announced and verified.
 
 ### 3. Publish usable integration documentation
 
-API documentation creation and delivery in this section belong to `wl-bill-splitter`. This tenant renders the supplied documentation and provides tenant navigation, branding and links. Shared documentation corrections go back to the base project; do not author a second API reference or quickstart here.
+Use only supported ChatGPT and Claude connections in current integration guidance. All three API documentation items below are deferred until direct API access is offered. The shared project owns the contract and documentation. This tenant will render its source when available.
 
-- [ ] Choose the documentation location and page structure. Provide a public, indexable integration overview linking to API, MCP, ChatGPT and Claude setup guides; final paths are to be settled during implementation.
+- [ ] Choose the documentation location and provide a public integration overview linking to verified assistant setup guides as they ship.
 - [ ] **API overview and quickstart (base project):** create and serve documentation stating the Pro requirement before setup, showing how to obtain access, identifying the verified production base URL/version, and providing a working request/response example and troubleshooting for missing entitlement or authentication. Render that source in the tenant site.
-- [ ] **API reference (base project):** extend the published OpenAPI contract with documentation covering authentication, scopes/permissions, endpoint inputs/outputs, amounts/currencies/dates, pagination, errors, rate limits, retries/idempotency where supported, and version/deprecation guidance. Keep executable examples aligned with that contract upstream; the tenant consumes and renders it.
-  - Machine-readable contract delivered at `/api/docs` (25 November); its tenant viewer is now implemented as an unpublished preview. Full authored documentation coverage and examples remain upstream work.
-- [x] **Tenant renderer:** consume the base project's documentation delivery contract at runtime, with safe rendering, accessible loading/error states and verified browser/CSP access. Confirm that upstream documentation updates appear without rebuilding this site, and that an unavailable source does not block the build. Do not bundle a documentation snapshot as a fallback.
-  - Implemented and verified as the unpublished English-only `/developers/api/` preview on 28 November; publication remains open. See the implementation slice below for source ownership, supported rendering and acceptance evidence.
-- [ ] **MCP setup:** document the verified endpoint, transport, supported clients, authentication/account linking, entitlements, tool capabilities and limits, reconnect/revoke steps, and an end-to-end example.
+- [ ] **API reference (base project):** provide an authoritative contract with documentation covering authentication, scopes/permissions, endpoint inputs/outputs, amounts/currencies/dates, pagination, errors, rate limits, retries/idempotency where supported, and version/deprecation guidance. Keep executable examples aligned with that contract upstream; the tenant consumes and renders it.
+- [ ] **Tenant renderer (deferred):** recheck the new upstream contract before designing a viewer. The former preview is available in Git history if useful.
+- [ ] **MCP setup:** document the verified endpoint, transport, supported ChatGPT and Claude connections, authentication/account linking, entitlements, tool capabilities and limits, reconnect/revoke steps, and an end-to-end example.
 - [ ] **ChatGPT plugin:** link the verified public installation/listing when available. Explain MCP plus skills, account linking, prerequisites, example prompts, supported actions and troubleshooting. Reuse the existing delivery record and package.
 - [ ] **Claude plugin:** document its actual installation/distribution route, MCP plus skills, supported clients, account linking, prerequisites, example prompts, supported actions and troubleshooting. Do not assume ChatGPT's packaging or listing process applies.
 - [ ] Describe agent tasks explicitly: when to use Side Badger, required information, expected result, permission boundaries and any confirmation steps required by the integration. Verify reads, expense creation, receipt handling and payment recording individually; do not imply all app features have tools.
@@ -89,9 +87,9 @@ API documentation creation and delivery in this section belong to `wl-bill-split
 
 ### 4. Serve Markdown to agents
 
-Owner requested on 18 November 2026. Include Markdown representations of public product and documentation pages, prioritising the product overview, pricing and API/MCP/plugin guides. This helps agents consume the information after finding it; HTML discovery and usable integrations remain necessary.
+Include Markdown representations of public product and documentation pages, prioritising the product overview, pricing and supported assistant guides.
 
-The 19 November ownership clarification applies to API documentation: the existing HTML-to-Markdown build covers locally maintained marketing content. For runtime API documentation, use or link the base project's supplied machine-readable representation; do not copy its documentation into this repository or introduce build-time API fetches to generate tenant Markdown assets. Reconcile discovery links and checks with that delivery model.
+Keep the HTML-to-Markdown build independent of the app. If direct access launches, confirm the upstream machine-readable format before adding any discovery links.
 
 - [x] Generate Markdown at build time from the same maintained content as HTML. Preserve meaningful headings, factual copy, plan requirements, limits, examples and links; omit decorative scenes and repeated site chrome. Do not maintain a second set of marketing claims.
 - [x] Serve a page's Markdown representation at its existing canonical URL when the request explicitly prefers `Accept: text/markdown`. Respect media-type quality values and exclusions (`q=0`); define and test tie handling. Missing headers, `*/*` alone and normal browser requests should continue to receive HTML. Do not use User-Agent detection.
@@ -105,8 +103,8 @@ The 19 November ownership clarification applies to API documentation: the existi
 
 ### 5. Validate and release
 
-- [ ] Verify setup and quickstarts from a fresh account/client against the released implementation, including Pro access and relevant refusal/error cases. Distinguish observed results from assumptions.
-- [ ] Register new site pages as unpublished first. Follow the site's URL helpers, launch-link component, content schemas, translation/review rules and strict-mode deployment gate. Decide API-reference localisation deliberately within those rules rather than adding English fallback at localized URLs.
+- [ ] Verify setup and quickstarts from a fresh account/client against the released implementation, including relevant refusal/error cases. Distinguish observed results from assumptions.
+- [ ] Register new site pages as unpublished first. Follow the site's URL helpers, launch-link component, content schemas, translation/review rules and strict-mode deployment gate.
 - [ ] Run the appropriate site checks for the eventual changes and browser checks where layout/navigation changes. Run all tests serially with one worker and ensure no other controlled test run is active first.
 - [ ] Publish only links and capabilities whose release status has been verified. Keep upcoming integration drafts in preview until ready.
 - [ ] Repeat the existing fixed evaluation set across assistants. Record assistant/model/date, recommendations, factual errors, cited URLs, successful setup and task completion before and after changes. Repeat observations to account for variation; distinguish citations from actual use.
@@ -171,78 +169,30 @@ screen-reader markers from launch and comparison links.
 
 These are hypotheses under principle 7, not evidence that wording will improve ranking or recommendations. **This is a single run of one assistant.** A human, or tools for the respective assistants, must repeat the unchanged prompts with **ChatGPT, Claude, Gemini and Perplexity**, preferably in fresh sessions, before and after copy changes. Record their actual model/version, date, search queries, answers, citations, ranks, factual omissions/errors and integration/setup/task outcomes; do not treat this Codex run as results for those products. Repeat runs to capture variation and complete the blocked Markdown observations. No checklist item has been newly ticked.
 
-## Current implementation slice: runtime API reference preview
+## API reference withdrawal — 27 December 2026
 
-Scope inventory: the English-only `api-reference` registry entry at `/developers/api/`, its
-`sitePages` YAML shell, `ApiReference` component, reference source/loader/view/page modules,
-the existing safe DOM tree's native disclosure tags, and the launch-link rule's exact source-contract
-exception. No integration guide, pricing claim, app operation or translated route is added.
-The page is registered unpublished and cannot ship in a normal strict build.
-
-Reuse checks: source and importer searches in this repository and `wl-bill-splitter` found no
-OpenAPI viewer. `policy-source.boundedRequest` remains the sole existing bounded-request owner;
-the new composition root reuses it and injects its request factory into `ReferenceLoader`.
-`policy-tree.toDom` builds the reference with the same safe text/element boundary used by policies.
-`page-content.layoutPaths/loadPageContent`, `tool-dom.ref`, `IconButton` and `Tooltip` are reused.
-`ReferenceApi` is the shared network stub for the focused tests and whole-site `SiteAudit`;
-both launch-link checks use `agent-guidance.isDocumentationSourceLink` for the same exact exception.
-Browser waits reuse the existing audited
-wait function from `e2e/pages/animations` (its legacy annotation name remains `animation-wait`).
-
-The source validates the supported OpenAPI envelope and operation structure, retaining contract
-fields as literal JSON. Native disclosures expose operations and their schemas; a filter searches
-the operation text. Descriptions remain literal text, including any Markdown or HTML. This is a
-read-only contract viewer: no copied quickstart, executable request form, credentials or external
-description links. Root settings (including servers, security and components), path parameters,
-operation overrides and extensions remain visible rather than being flattened into invented rules.
-Path-reference-only items are refused rather than silently omitted; the verified current source
-uses inline operations and contains no `$ref` values. This slice does not resolve external references.
-
-Localization decision: the source contract is English, and only an English route exists. All shell
-copy lives in the schema-validated English content entry; other locales have no fallback page or
-new catalogue keys. Source ownership and release/entitlement checks remain upstream. The public
-source is linked directly because it is documentation, not an app launch; rule 15 permits exactly
-that URL on this page type and continues to reject dashboard, staging and query variants.
-
-Browser diagnostics deliberately use JSON event metadata plus the original `Error` argument in
-the native console, retaining its stack and causes without another serializer or external telemetry.
-Review found `formatLogLine` in the sibling `@billsplit-wl/shared` workspace package; that package
-is not an available dependency in this independent repository, so no sibling source import or
-copied serializer is added. This is a stated browser diagnostic-format departure from the
-single serialized server-log line. Migrating the older policy page's silent error handler to a
-supported shared browser audit package is separate work.
-
-Verification: 248 targeted source/loader/content/structure/registry/policy checks and 23 browser
-checks passed serially with one worker. Browser coverage includes phone/desktop filtering and
-keyboard disclosures, accessible loading/failure/retry, timeout, hostile text, no-JS source access,
-upstream replacement on reload, ten existing whole-site audits, and two actual live contract/CORS
-reads (143 operations at 375 and 1280 pixels). The current production site's CSP contains no
-connection restriction that blocks this source; its CORS response also explicitly permits
-`https://sidebadger.me`. The built page's scripts, including static imports, total 9,609 bytes
-gzipped against the 10,240-byte budget. Independent UI/code review found three issues (content
-loader bypass, structural interaction locators and a duplicate serializer); all were resolved,
-and the final review found no substantive findings. No source snapshot, extra dependency or
-build-time API fetch is introduced. Normal strict builds omit the preview entirely. Publication
-and real client/account workflows remain separate work; delivery is through the accompanying commit.
-Final `npm run verify:site` passed: Astro check reported zero errors and warnings; the strict
-build produced 1,249 pages and 1,131 Markdown representations, and all 187 output checks passed.
+The November preview loaded the shared OpenAPI document in the browser. The shared project
+removed that source in `fff0875ea`. The tenant removed the preview, its tests and the exception
+for direct source links. The shared policy renderer and request timeout remain in use.
+The [agent instructions](../docs/markdown-representations.md) retain MCP discovery for supported
+ChatGPT and Claude connections and explicitly exclude direct API access.
 
 ## Acceptance criteria
 
 - A visitor or assistant can determine what Side Badger does, when it fits, its relevant limits, and how to start without guessing from slogans.
-- API access is clearly labelled as a Pro feature wherever it is offered or documented. MCP/plugin eligibility is stated accurately once decided.
-- The API, standalone MCP route, ChatGPT plugin and Claude plugin each have an accurate status, setup route and practical example when released.
+- Public copy omits Pro until announced. When API access is offered, explain its Pro requirement and verify assistant entitlements separately.
+- Supported ChatGPT and Claude connections each have an accurate status, setup route and practical example when released.
 - An agent can follow a discover → assess fit → choose integration → connect → complete a supported task journey. Evaluation records where it succeeds or fails rather than counting mentions as completed use.
 - Public Markdown representations agree with HTML, are discoverable, and are served correctly for `Accept: text/markdown` without mixing HTML and Markdown in caches or exposing unpublished content.
 - Documentation examples match the shipped contracts, and website, pricing, policies and integration materials make consistent claims.
-- API implementation and authoritative API documentation are created and maintained in `wl-bill-splitter`. This tenant renders the upstream documentation dynamically, without committed copies or sync machinery; its build succeeds when the documentation source is unavailable.
+- API implementation and authoritative API documentation are created and maintained in `wl-bill-splitter`. When direct access is offered, this tenant will render the upstream documentation dynamically, without committed copies or sync machinery; its build succeeds when the documentation source is unavailable.
 - Outstanding upstream decisions or release dependencies are explicit; unsupported capabilities and unpublished marketplace availability are never presented as live.
 
 ## Dependencies to resolve during implementation
 
 Use the current checklist above for release status. The November snapshots below preserve the research baseline.
 
-- **Base project:** the OpenAPI contract and runtime delivery endpoint now exist at `/api/docs` (25 November). Confirm Pro access/entitlements, full documentation and examples. The tenant viewer is an unpublished preview; documentation availability does not prove a Pro offering has launched.
+- **Base project:** the OpenAPI contract has been withdrawn. A new supported contract, full documentation, examples and confirmed entitlements are prerequisites to resuming the API pages.
 - **Base project:** Pro implementation (entitlements, billing, quotas, downgrade and expiry behaviour) and the matching terms and privacy changes (terms section 7 currently forbids direct API use).
 - **Owner:** Pro price and what Pro includes.
 - **Owner** — decide whether MCP and packaged integrations require Pro.
@@ -252,108 +202,17 @@ Use the current checklist above for release status. The November snapshots below
 - **Shared proxy follow-up:** compress `text/markdown` (and keep `Vary: Accept-Encoding`).
 - Final documentation hosting, public URLs and localisation approach.
 
-## Production API documentation — 25 November 2026
+## Historical discovery checks — November 2026
 
-Public `GET https://app.sidebadger.me/api/docs` returned HTTP 200 with
-`application/json; charset=utf-8`, without authentication. The parsed contract is
-OpenAPI 3.1.0, titled "Billsplit public API", API version 1.0.0, with 115 paths
-and a tenant-relative `/api` server URL. The response SHA-256 was
-`faabe1458455fb2e75599e5645db7a1e8af0facb163c875ca952d55e9793eb87`.
-This supersedes the initial observations that `/api/docs` and an OpenAPI
-contract do not exist. Do not copy the contract into this repository or fetch it
-during the marketing build; the endpoint remains the upstream source.
-
-The security schemes distinguish tenant ID tokens, browser sessions and OAuth
-access tokens. OAuth is accepted only where an operation explicitly lists it;
-unsafe cookie-authenticated requests require a same-origin Origin header.
-The raw contract does not establish a released Pro tier, its price/quotas,
-authenticated workflow acceptance, or a finished quickstart. Those checks remain
-open. The shared source-only AI guidance now links the contract and tells agents
-to follow each operation's documented authentication and permissions, retaining
-MCP and supplied-skill discovery. No visible page copy or translations change.
-
-Source-comment verification: strict compile/build passed with zero errors and
-warnings (1,249 pages, 1,131 Markdown representations); all five existing
-Markdown output checks passed serially with one worker, including the eligible
-page inventory and exclusions. Independent review found no substantive findings.
-No contract snapshot or network build dependency was added. Delivery is through
-the accompanying commit; the remaining integration work above stays open.
-
-## Agent discovery metadata — 26 November 2026
-
-The owner requested the HTML convention demonstrated in
-[Cloudflare Search for Agents](https://blog.cloudflare.com/search-for-agents/#discoverability),
-matching Markdown frontmatter and the proposed OpenAPI `service-desc` link.
-Scope inventory: existing `BaseLayout` comment; `SeoHead`'s Markdown-alternate
-block; `renderMarkdown` in `scripts/markdown/index.mjs`; the existing Markdown
-unit and output suites; and `docs/markdown-representations.md`. Eligible pages
-are exactly the built published page/locale pairs selected by
-`hasMarkdownAlternate`, excluding legal pages, previews, pseudo-locales and 404s.
-The output suite inventories the entire built page set against that predicate.
-
-Reuse search: the site and all local project workspaces were searched for
-`agent:instructions`, `agentGuidance`, `agent-guidance` and `service-desc`; no
-existing metadata implementation was found. The source comment is the current
-guidance owner, so migrate that data into one immutable
-`src/seo/agent-guidance.ts` value and delete the inline production copy. Both HTML
-surfaces read it. Preserve the existing fixed production URLs; the app-launch
-helper is for dashboard navigation, not the API contract. `renderMarkdown`
-already derives title and description from HTML, so extend it to derive the
-agent fields too rather than importing a second guidance source into the script.
-
-Acceptance: HTML comment and meta instructions agree; `agent:documentation` and
-the `service-desc` link point to the verified production contract; Markdown
-contains a nested `agent` mapping with the same decoded strings. Serialization
-preserves quotes, newlines and URL query characters. Excluded pages receive no
-agent tags/service link. No search endpoint/method tags, visible UI text, new
-translations, dependencies or network build calls. The metadata is a discovery
-convention, not an authentication or universal-client-support claim.
-
-Verification: 12 existing/extended Markdown tests passed, including nested YAML
-round trips for quotes, newlines, query characters and missing fields. The
-existing `verify:site` command passed serially with one worker: strict
-compile/build with zero errors and warnings, 1,249 pages, 1,131 Markdown
-representations and all 186 production-output checks. The six Markdown output
-checks cover the full eligible/excluded inventory and exact HTML/frontmatter
-agreement; the generated homepage frontmatter was also inspected. The production
-contract returned HTTP 200 with JSON on 26 November. Independent review found no
-substantive findings. Delivery is through the accompanying commit; the broader
-integration work above remains open.
-
-## Production verification and renderer readiness — 28 November 2026
-
-The existing `scripts/check-markdown.mjs` passed all 145 HTTP assertions against
-`https://sidebadger.me`, sequentially. It exercised content negotiation, explicit
-alternates, canonical/noindex headers, representation-specific validators, HEAD,
-redirects, missing pages and legal-page exclusions through the deployed proxy.
-This is production HTTP evidence, not just another local build check.
-
-Manual homepage inspection also found `agent:instructions`,
-`agent:documentation` and the OpenAPI `service-desc` link in the live HTML, with
-the same instruction/documentation values in negotiated Markdown's nested
-`agent` frontmatter. The discovery metadata slice is deployed; the integration
-overview and documentation pages themselves are still absent.
-
-The API documentation source returned HTTP 200 with
-`Content-Type: application/json; charset=utf-8` and
-`Access-Control-Allow-Origin: https://sidebadger.me` for a request carrying that
-Origin. These HTTP observations established the source and cross-origin allowance.
-The subsequent runtime-preview slice above adds actual browser rendering, failure/retry,
-and upstream-update checks; the HTTP observations alone did not prove those behaviours.
-No source snapshot or build-time API fetch is used. The reference remains unpublished.
-
-Current source cross-checks also confirm the earlier count/conversion/limit
-corrections, available custom-connection AI registry entry, and narrowed pricing
-metadata. The older blanket "edits not done" and "no API contract" notes above
-have been reconciled. Pro activation, policies, quotas and completed client
-workflows remain distinct upstream/release checks. Independent review found no
-substantive findings in this readiness update.
+On 25–28 November the app served an OpenAPI 3.1 document and the website advertised it
+in HTML and Markdown. Browser tests exercised a local, unpublished reference preview.
+The December withdrawal supersedes those checks. The API reference never shipped.
 
 ## Product facts — 19 November 2026 (historical baseline)
 
 The initial source inspection used shared revision `e2b559e2b2`. The November
 probes predated the public OpenAPI document and found a live, unlisted MCP
-endpoint with ten tools in source. The later production API checks and the
+endpoint with ten tools in source. The December withdrawal and the
 [tenant delivery evidence](../docs/chatgpt-plugin.md) supersede those results.
 The review found no Pro implementation. Existing upload and mutation limits
 are separate from any future plan quotas.
@@ -404,10 +263,6 @@ The first implementation slice is Markdown delivery. It is local work, not a dep
 
 ### Upstream documentation inventory
 
-The initial review used shared application revision `cd8b175525`. The later
-production API checks above supersede that snapshot. Use the deployed OpenAPI
-contract for API behaviour and the matching release of `server/src/mcp/tool-contracts.ts`
-and `integrations/skills/manage-shared-expenses/SKILL.md` for MCP workflows.
-Describe observable retry behaviour, confirmation and file limits for each client.
-A published contract alone does not establish pricing, entitlement or a public
-plugin listing.
+For current MCP workflows, check the matching release of `server/src/mcp/tool-contracts.ts`
+and `integrations/skills/manage-shared-expenses/SKILL.md`. Verify each supported client's
+retry behaviour, confirmation and file limits.

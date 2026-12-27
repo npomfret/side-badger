@@ -12,30 +12,19 @@ the doctype, so clients inspecting raw HTML discover both options before parsing
 the document head. The same source-only comment distinguishes the marketing site
 from `https://app.sidebadger.me/`, gives the production MCP endpoint and its OAuth
 account-linking requirement, and points connected clients to `tools/list` for
-current schemas. It links the upstream OpenAPI 3.1 contract at
-`https://app.sidebadger.me/api/docs`, with authentication and permissions taken
-from each operation. It names the shared `manage-shared-expenses` workflow skill
+current schemas. Only supported connections through ChatGPT and Claude may use
+the endpoint. Direct API access is not offered. The guidance names the shared `manage-shared-expenses` workflow skill
 when an integration supplies it; no public skill download is linked yet. This
 machine-facing instruction stays in English and adds no visible or accessible
 page copy.
 
-The same eligible pages advertise `agent:instructions` and `agent:documentation`
-meta tags in the document head, following the convention demonstrated by
-[Cloudflare Search for Agents](https://blog.cloudflare.com/search-for-agents/#discoverability).
-`src/seo/agent-guidance.ts` owns the existing guidance and production documentation
-URL for both the source comment and `SeoHead`. A `service-desc` link with
-`type="application/json"` points to the OpenAPI contract using the registered
-[service-description relation](https://www.rfc-editor.org/rfc/rfc8631.html).
-No `agent:endpoint` or `agent:method` is advertised: the Cloudflare example uses
-those fields for website search, which this site does not provide.
-
-The Markdown converter reads the two rendered meta tags into a nested frontmatter
-mapping, so it cannot drift from the HTML:
+The HTML comment and the `agent:instructions` meta tag in `SeoHead` share one
+source in `src/seo/agent-guidance.ts`. The Markdown converter copies the rendered
+instructions into the frontmatter so the two formats stay in sync.
 
 ```yaml
 agent:
   instructions: "The same guidance as the HTML meta tag"
-  documentation: "https://app.sidebadger.me/api/docs"
 ```
 
 These are discovery hints; client support varies. They neither perform account
@@ -110,5 +99,5 @@ node scripts/check-markdown.mjs http://127.0.0.1:18200
 ```
 
 After deployment, run that check against the public origin as well to detect
-proxy differences. Markdown supports consumption of product information; API,
-MCP and plugin setup documentation is still required for agents to act.
+proxy differences. Markdown explains the product. To act on a user's behalf,
+an assistant needs a supported connection and the user's approval.

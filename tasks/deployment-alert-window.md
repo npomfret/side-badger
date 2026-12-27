@@ -29,3 +29,22 @@ only one caller owns the window for a given operation.
   target isolation, denied start, failed acceptance, recovery and failed end.
   Check that dry runs leave monitoring and services untouched. Record evidence
   and update the operator procedure before closing.
+
+## Progress, 27 December 2026
+
+The wrapper, its tests and the operator procedure are done and independently
+reviewed. Only the first real deploy's window is left to confirm.
+
+- `scripts/alert-window.sh` holds the unit mapping for Jenkins and operators.
+  `scripts/deploy.sh` owns the window for every deploy and fallback. The only
+  earlier callers were ad hoc release watchers in `tmp/`, which must not be
+  reused: their `end` would lift the deploy's window.
+- 30 minutes: deploys took 6m55s and 8m09s on 26 December, and a fallback adds
+  at most two one-minute health waits.
+- `tests/test_deploy.py` runs both real deployment scripts against fake SSH,
+  Docker and curl: ordering, target isolation, refused and lost starts, failed
+  acceptance, fallback, failed end, interruption and dry runs.
+- [x] Operations commit `99c3715` grants Jenkins' key this one unit. On tools it
+  ran a real `start` and `end`. A shell, `id`, `list`, `billsplit production`,
+  this unit in staging and an appended command were all refused with exit 2.
+- [ ] Check the first deploy's window in its log and on tools, then delete this task.

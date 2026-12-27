@@ -28,11 +28,13 @@ restore() {
 if ! compose up -d --no-build --wait --wait-timeout 60 --remove-orphans; then
   echo 'New container failed health acceptance; restoring previous image'
   restore
+  echo 'Previous image restored and healthy'
   exit 1
 fi
 if ! curl -fsS --max-time 15 -o /dev/null "https://$DOMAIN/"; then
   echo 'Public acceptance failed; restoring previous image'
   restore
+  echo 'Previous image restored and healthy'
   exit 1
 fi
 # Fixed owned tags retain exactly the current and previous images for rollback;

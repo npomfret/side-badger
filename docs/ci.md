@@ -57,7 +57,8 @@ selecting only the dedicated SSH identity and pinned host key. The host builds
 and tests the actual nginx image before replacing the existing container.
 Compose waits for health; failed container or public acceptance restores the
 previous immutable image. The successful revision is recorded in
-`/opt/side-badger-website/DEPLOYED_SHA`. No volume is pruned. GitHub Actions
+`/opt/side-badger-website/DEPLOYED_SHA`. The deploy mutes the site's alerts
+for its duration through its own [alert window](deployment.md#alert-window). No volume is pruned. GitHub Actions
 does not test or deploy this repository.
 
 ## Diagnosing failures

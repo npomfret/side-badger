@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "CX-review"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: "Limites"
   items:
-    - "Só imagens. JPEG, PNG e WebP, e HEIC depois de convertido. Os PDF podem ser anexados a uma despesa, mas não são lidos."
+    - "Só imagens e PDF de uma página. As imagens podem ser JPEG, PNG ou WebP, ou HEIC depois de convertido. Um PDF com mais de uma página pode ser anexado a uma despesa e fica guardado, mas não é lido."
     - "A digitalização é só para despesas novas. Numa despesa existente podes anexar recibos, mas nada é lido."
     - "Só preenche os campos em que ainda não mexeste, e a moeda apenas se o teu grupo o permitir."
     - "Não divide por item nem atribui itens a pessoas. Preenche uma despesa e tu divide-la como de costume."
@@ -63,7 +63,7 @@ faq:
     - q: "Consegue dividir um recibo por item?"
       a: "Não. Preenche a despesa, incluindo o total, e tu divide-la em partes iguais, por valores exatos ou por percentagem. Para uma conta em que cada pessoa pediu coisas diferentes, introduz o que cada uma deve como valores exatos. [Dividir despesas](page:feature/split-expenses) tem os detalhes."
     - q: "Consegue ler um PDF?"
-      a: "Não. Podes anexar um PDF a uma despesa para ele viajar com os números, mas só as imagens são lidas."
+      a: "Sim, se tiver apenas uma página. Um PDF com mais de uma página pode ser anexado a uma despesa e fica guardado com ela, mas não é lido."
     - q: "Há limite de digitalizações?"
       a: "Não há créditos de digitalização que se esgotem, e a digitalização é grátis. Os ficheiros têm limites, que são até três anexos por despesa e 10 MB cada. [O que o grátis inclui](page:pricing) tem o resto."
     - q: "Quem pode ver o meu recibo?"

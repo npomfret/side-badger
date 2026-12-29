@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Segðu okkur frá því inni í appinu með endurgjafareyðublaðinu og þar getur þú líka lesið svarið okkar.',
   'pricing.faq.q6.question': 'Hvað ef ég finn villu?',
   'pricing.faq.title': 'Spurningar',
-  'pricing.free.description': 'Allir eiginleikar, fyrir alla hópa.',
+  'pricing.free.description': 'Allt sem þarf til að deila kostnaði, fyrir alla hópa.',
   'pricing.free.feature1': 'Hópar með allt að 50 manns, sem fólk gengur í með tengli eða QR-kóða',
   'pricing.free.feature2': 'Útgjöldum skipt jafnt, eftir nákvæmum upphæðum eða í prósentum',
   'pricing.free.feature3': 'Staða í 133 gjaldmiðlum',

@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "R2-check"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: "Sınırlar"
   items:
-    - "Yalnızca görseller. JPEG, PNG ve WebP, bir de dönüştürüldükten sonra HEIC. PDF'ler bir harcamaya eklenebilir ama okunmaz."
+    - "Yalnızca görseller ve tek sayfalık PDF'ler. Görseller JPEG, PNG veya WebP olabilir, dönüştürüldükten sonra HEIC de olur. Birden fazla sayfalı bir PDF bir harcamaya eklenebilir ve saklanır ama okunmaz."
     - "Tarama yalnızca yeni harcamalar içindir. Var olan bir harcamaya fiş ekleyebilirsiniz ama hiçbir şey okunmaz."
     - "Yalnızca dokunmadığınız alanları doldurur; para birimini de yalnızca grubunuz izin veriyorsa."
     - "Kalemlere göre bölmez ve kalemleri kişilere atamaz. Tek bir harcamayı doldurur ve onu her zamanki gibi siz bölüştürürsünüz."
@@ -63,7 +63,7 @@ faq:
     - q: "Bir fişi kalemlere göre bölebilir mi?"
       a: "Hayır. Toplam dahil harcamayı doldurur; onu eşit olarak, tam tutarlarla ya da yüzdeyle siz bölüştürürsünüz. Herkesin farklı sipariş verdiği bir hesap için, her kişinin borçlu olduğunu tam tutarlar olarak girin. Ayrıntılar [harcamaları bölüşme](page:feature/split-expenses) sayfasında."
     - q: "Bir PDF'yi okuyabilir mi?"
-      a: "Hayır. Bir PDF'yi rakamlarla birlikte gitsin diye harcamaya ekleyebilirsiniz ama yalnızca görseller okunur."
+      a: "Evet, tek sayfaysa. Birden fazla sayfalı bir PDF'yi harcamaya ekleyebilirsiniz; harcamayla birlikte saklanır ama okunmaz."
     - q: "Tarama için bir sınır var mı?"
       a: "Bitecek tarama kredisi yoktur ve tarama ücretsizdir. Dosyaların sınırları vardır: harcama başına en fazla üç ek ve her biri 10 MB. Gerisi için [ücretsiz olanlar](page:pricing) sayfasına bakın."
     - q: "Fişimi kimler görebilir?"

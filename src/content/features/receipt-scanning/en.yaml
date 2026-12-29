@@ -47,7 +47,7 @@ sections:
 limits:
   heading: Limits
   items:
-    - Images only. JPEG, PNG and WebP, and HEIC once converted. PDFs can be attached to an expense but are not read.
+    - Images and single-page PDFs only. Images can be JPEG, PNG or WebP, or HEIC once converted. A PDF with more than one page can be attached to an expense and is kept, but is not read.
     - Scanning is for new expenses only. On an existing expense you can attach receipts, but nothing gets read.
     - It fills only the fields you haven't touched, and the currency only if your group allows it.
     - It does not split by item or assign line items to people. It fills in one expense and you split that as usual.
@@ -60,7 +60,7 @@ faq:
     - q: Can it split a receipt by item?
       a: No. It fills in the expense, including the total, and you split that equally, by exact amounts or by percentage. For a bill where everyone ordered differently, enter what each person owes as exact amounts. [Split expenses](page:feature/split-expenses) has the details.
     - q: Can it read a PDF?
-      a: No. You can attach a PDF to an expense so it travels with the numbers, but only images are read.
+      a: Yes, if it has one page. A PDF with more than one page can be attached to an expense and is kept with it, but is not read.
     - q: Is there a limit on scans?
       a: There are no scan credits to run out of, and scanning is free. Files do have limits, which are up to three attachments per expense and 10 MB each. [What free covers](page:pricing) has the rest.
     - q: Who can see my receipt?

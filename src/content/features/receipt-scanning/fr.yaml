@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "CX-review"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: Limites
   items:
-    - "Images uniquement. JPEG, PNG et WebP, et HEIC une fois converti. Les PDF peuvent être joints à une dépense mais ne sont pas lus."
+    - "Images et PDF d'une seule page uniquement. Les images peuvent être en JPEG, PNG ou WebP, ou en HEIC une fois converties. Un PDF de plus d'une page peut être joint à une dépense et il est conservé, mais il n'est pas lu."
     - "Le scan est réservé aux nouvelles dépenses. Sur une dépense existante, vous pouvez joindre des reçus, mais rien n'est lu."
     - "Il ne remplit que les champs que vous n'avez pas touchés, et la devise seulement si votre groupe l'autorise."
     - "Il ne partage pas par article et n'attribue pas de lignes à des personnes. Il remplit une seule dépense, que vous partagez comme d'habitude."
@@ -63,7 +63,7 @@ faq:
     - q: "Peut-il partager un reçu article par article ?"
       a: "Non. Il remplit la dépense, total compris, et vous la partagez à parts égales, par montants exacts ou par pourcentage. Pour une addition où chacun a commandé autre chose, saisissez ce que chaque personne doit en montants exacts. [Partager les dépenses](page:feature/split-expenses) donne les détails."
     - q: "Peut-il lire un PDF ?"
-      a: "Non. Vous pouvez joindre un PDF à une dépense pour qu'il voyage avec les chiffres, mais seules les images sont lues."
+      a: "Oui, s'il ne fait qu'une page. Un PDF de plus d'une page peut être joint à une dépense et il est conservé avec elle, mais il n'est pas lu."
     - q: "Y a-t-il une limite de scans ?"
       a: "Il n'y a pas de crédits de scan à épuiser, et le scan est gratuit. Les fichiers, eux, ont des limites : jusqu'à trois pièces jointes par dépense et 10 Mo chacune. [Ce que couvre la gratuité](page:pricing) donne le reste."
     - q: "Qui peut voir mon reçu ?"

@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Tell us from inside di app with di feedback form, and you fit read our reply there too.',
   'pricing.faq.q6.question': 'Wetin if I see bug?',
   'pricing.faq.title': 'Questions',
-  'pricing.free.description': 'Every feature, for every group.',
+  'pricing.free.description': 'Everything wey you need to share cost, for every group.',
   'pricing.free.feature1': 'Groups of up to 50 people, wey dem join with link or QR code',
   'pricing.free.feature2': 'Expenses wey you fit share equal-equal, by exact amount or by percentage',
   'pricing.free.feature3': 'Balances for 133 currencies',

@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "R2-check"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: "Limity"
   items:
-    - "Tylko obrazy. JPEG, PNG i WebP oraz HEIC po konwersji. Pliki PDF można załączyć do wydatku, ale nie są odczytywane."
+    - "Tylko obrazy i jednostronicowe pliki PDF. Obrazy mogą być w formacie JPEG, PNG lub WebP albo HEIC po konwersji. Plik PDF mający więcej niż jedną stronę można załączyć do wydatku i zostaje zachowany, ale nie jest odczytywany."
     - "Skanowanie dotyczy tylko nowych wydatków. Przy istniejącym wydatku możesz załączać paragony, ale nic nie jest odczytywane."
     - "Uzupełnia tylko pola, których jeszcze nie ruszono, a walutę tylko wtedy, gdy twoja grupa na to pozwala."
     - "Nie dzieli według pozycji ani nie przypisuje pozycji z paragonu osobom. Uzupełnia jeden wydatek, a ty dzielisz go jak zwykle."
@@ -63,7 +63,7 @@ faq:
     - q: "Czy potrafi podzielić paragon według pozycji?"
       a: "Nie. Uzupełnia wydatek, w tym sumę, a ty dzielisz go po równo, według dokładnych kwot albo procentowo. Przy rachunku, w którym każdy zamówił co innego, wpisz, ile jest winna każda osoba, jako dokładne kwoty. Szczegóły są w [dzieleniu wydatków](page:feature/split-expenses)."
     - q: "Czy potrafi odczytać plik PDF?"
-      a: "Nie. Plik PDF możesz załączyć do wydatku, żeby podróżował razem z liczbami, ale odczytywane są tylko obrazy."
+      a: "Tak, jeśli ma jedną stronę. Plik PDF mający więcej niż jedną stronę możesz załączyć do wydatku i zostaje przy nim zachowany, ale nie jest odczytywany."
     - q: "Czy jest limit skanów?"
       a: "Nie ma kredytów na skany, które mogłyby się skończyć, a skanowanie jest darmowe. Pliki mają jednak limity: do trzech załączników na wydatek i do 10 MB każdy. Resztę znajdziesz w [co obejmuje darmowy plan](page:pricing)."
     - q: "Kto widzi mój paragon?"

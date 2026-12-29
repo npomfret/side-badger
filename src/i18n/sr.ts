@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Јави нам из апликације преко обрасца за повратне информације, а тамо можеш прочитати и наш одговор.',
   'pricing.faq.q6.question': 'Шта ако нађем грешку?',
   'pricing.faq.title': 'Питања',
-  'pricing.free.description': 'Свака функција, за сваку групу.',
+  'pricing.free.description': 'Све што ти треба за дељење трошкова, за сваку групу.',
   'pricing.free.feature1': 'Групе до 50 особа, придруживање везом или QR кодом',
   'pricing.free.feature2': 'Трошкови подељени једнако, по тачним износима или по процентима',
   'pricing.free.feature3': 'Стања у 133 валуте',

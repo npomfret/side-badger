@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "R2-check"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: "Batasan"
   items:
-    - "Hanya gambar. JPEG, PNG, dan WebP, serta HEIC setelah dikonversi. PDF bisa dilampirkan ke pengeluaran tetapi tidak dibaca."
+    - "Hanya gambar dan PDF satu halaman. Gambar bisa berupa JPEG, PNG, atau WebP, atau HEIC setelah dikonversi. PDF yang lebih dari satu halaman bisa dilampirkan ke pengeluaran dan tetap disimpan, tetapi tidak dibaca."
     - "Pemindaian hanya untuk pengeluaran baru. Pada pengeluaran yang sudah ada Anda bisa melampirkan struk, tetapi tidak ada yang dibaca."
     - "Ia hanya mengisi kolom yang belum Anda sentuh, dan mata uangnya hanya jika grup Anda mengizinkan."
     - "Ia tidak membagi per item atau menetapkan item baris kepada orang. Ia mengisi satu pengeluaran dan Anda membaginya seperti biasa."
@@ -63,7 +63,7 @@ faq:
     - q: "Bisakah ia membagi struk per item?"
       a: "Tidak. Ia mengisi pengeluaran, termasuk totalnya, dan Anda membaginya secara merata, berdasarkan jumlah pasti, atau persentase. Untuk tagihan yang pesanan tiap orangnya berbeda, masukkan apa yang diutang tiap orang sebagai jumlah pasti. [Bagi pengeluaran](page:feature/split-expenses) punya rinciannya."
     - q: "Bisakah ia membaca PDF?"
-      a: "Tidak. Anda bisa melampirkan PDF ke pengeluaran agar ikut bersama angkanya, tetapi hanya gambar yang dibaca."
+      a: "Bisa, jika hanya satu halaman. PDF yang lebih dari satu halaman bisa dilampirkan ke pengeluaran dan disimpan bersamanya, tetapi tidak dibaca."
     - q: "Apakah ada batas pemindaian?"
       a: "Tidak ada kredit pindai yang bisa habis, dan pemindaian gratis. Berkas memang punya batas, yaitu hingga tiga lampiran per pengeluaran dan masing-masing 10 MB. [Apa saja yang gratis](page:pricing) membahas sisanya."
     - q: "Siapa yang bisa melihat struk saya?"

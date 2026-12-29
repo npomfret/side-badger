@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Tuambie ukiwa ndani ya programu kupitia fomu ya maoni, na unaweza kusoma jibu letu huko pia.',
   'pricing.faq.q6.question': 'Nikikuta hitilafu je?',
   'pricing.faq.title': 'Maswali',
-  'pricing.free.description': 'Kila kipengele, kwa kila kikundi.',
+  'pricing.free.description': 'Kila unachohitaji kugawana gharama, kwa kila kikundi.',
   'pricing.free.feature1': 'Vikundi vya hadi watu 50, wanaojiunga kwa kiungo au msimbo wa QR',
   'pricing.free.feature2': 'Gharama zinazogawanywa kwa usawa, kwa kiasi halisi au kwa asilimia',
   'pricing.free.feature3': 'Salio kwa sarafu 133',

@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'অ্যাপের ভেতর থেকেই ফিডব্যাক ফর্মে আমাদের জানান, আর আমাদের উত্তরটাও সেখানেই পড়তে পারবেন।',
   'pricing.faq.q6.question': 'কোনো বাগ পেলে কী করব?',
   'pricing.faq.title': 'প্রশ্ন',
-  'pricing.free.description': 'প্রতিটি গ্রুপের জন্য প্রতিটি ফিচার।',
+  'pricing.free.description': 'খরচ ভাগ করতে যা যা লাগে, প্রতিটি গ্রুপের জন্য।',
   'pricing.free.feature1': '50 জন পর্যন্ত গ্রুপ, লিঙ্ক বা QR কোড দিয়ে যোগ দেওয়া',
   'pricing.free.feature2': 'খরচ সমান ভাগে, নির্দিষ্ট পরিমাণে বা শতাংশে ভাগ করা',
   'pricing.free.feature3': '133টি মুদ্রায় ব্যালেন্স',

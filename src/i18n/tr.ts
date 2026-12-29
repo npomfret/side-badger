@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Uygulamanın içinden geri bildirim formuyla bize söyleyin; yanıtımızı da orada okuyabilirsiniz.',
   'pricing.faq.q6.question': 'Bir hata bulursam ne olur?',
   'pricing.faq.title': 'Sorular',
-  'pricing.free.description': 'Her özellik, her grup için.',
+  'pricing.free.description': 'Masrafları paylaşmak için gereken her şey, her grup için.',
   'pricing.free.feature1': 'En fazla 50 kişilik gruplar, bağlantı veya QR koduyla katılım',
   'pricing.free.feature2': 'Eşit, tam tutarlarla veya yüzdelerle bölüştürülen harcamalar',
   'pricing.free.feature3': '133 para biriminde bakiyeler',

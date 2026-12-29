@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "R2-check"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: Grenser
   items:
-    - Bare bilder. JPEG, PNG og WebP, og HEIC når det er konvertert. PDF-er kan legges ved en utgift, men leses ikke.
+    - Bare bilder og PDF-er på én side. Bilder kan være JPEG, PNG eller WebP, eller HEIC når det er konvertert. En PDF på mer enn én side kan legges ved en utgift og blir tatt vare på, men leses ikke.
     - Skanning er bare for nye utgifter. På en eksisterende utgift kan du legge ved kvitteringer, men ingenting blir lest.
     - Den fyller bare inn feltene du ikke har rørt, og valutaen bare hvis gruppen din tillater det.
     - Den deler ikke per vare og knytter ikke varelinjer til personer. Den fyller inn én utgift, og den deler du som vanlig.
@@ -63,7 +63,7 @@ faq:
     - q: Kan den dele en kvittering per vare?
       a: Nei. Den fyller inn utgiften, inkludert summen, og du deler den likt, etter nøyaktige beløp eller etter prosent. For en regning der alle bestilte forskjellig, legg inn hva hver person skylder som nøyaktige beløp. [Dele utgifter](page:feature/split-expenses) har detaljene.
     - q: Kan den lese en PDF?
-      a: Nei. Du kan legge ved en PDF på en utgift så den følger tallene, men bare bilder leses.
+      a: Ja, hvis den bare har én side. En PDF på mer enn én side kan legges ved en utgift og blir tatt vare på sammen med den, men leses ikke.
     - q: Er det en grense for skanninger?
       a: Det finnes ingen skannekreditter som kan gå tomme, og skanning er gratis. Filer har grenser, som er opptil tre vedlegg per utgift og 10 MB hver. [Hva gratis dekker](page:pricing) har resten.
     - q: Hvem kan se kvitteringen min?

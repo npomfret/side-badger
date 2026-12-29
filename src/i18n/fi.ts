@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Kerro meille sovelluksen sisällä palautelomakkeella, ja voit lukea vastauksemme myös siellä.',
   'pricing.faq.q6.question': 'Mitä jos löydän virheen?',
   'pricing.faq.title': 'Kysymyksiä',
-  'pricing.free.description': 'Kaikki ominaisuudet jokaiselle ryhmälle.',
+  'pricing.free.description': 'Kaikki, mitä kulujen jakamiseen tarvitaan, jokaiselle ryhmälle.',
   'pricing.free.feature1': 'Enintään 50 hengen ryhmät, liittyminen linkillä tai QR-koodilla',
   'pricing.free.feature2': 'Kulut tasan, tarkoilla summilla tai prosenteilla jaettuna',
   'pricing.free.feature3': 'Saldot 133 valuutassa',

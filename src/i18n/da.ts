@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Fortæl os det inde fra appen med feedbackformularen, så kan du også læse vores svar dér.',
   'pricing.faq.q6.question': 'Hvad hvis jeg finder en fejl?',
   'pricing.faq.title': 'Spørgsmål',
-  'pricing.free.description': 'Alle funktioner til alle grupper.',
+  'pricing.free.description': 'Alt, hvad I skal bruge for at dele udgifter, til alle grupper.',
   'pricing.free.feature1': 'Grupper på op til 50 personer, hvor man deltager via et link eller en QR-kode',
   'pricing.free.feature2': 'Udgifter delt ligeligt, efter nøjagtige beløb eller i procent',
   'pricing.free.feature3': 'Saldi i 133 valutaer',

@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Berätta för oss inifrån appen med feedbackformuläret, så kan du läsa vårt svar där också.',
   'pricing.faq.q6.question': 'Vad gör jag om jag hittar en bugg?',
   'pricing.faq.title': 'Frågor',
-  'pricing.free.description': 'Alla funktioner, för alla grupper.',
+  'pricing.free.description': 'Allt ni behöver för att dela på kostnader, för alla grupper.',
   'pricing.free.feature1': 'Grupper med upp till 50 personer, som går med via länk eller QR-kod',
   'pricing.free.feature2': 'Utgifter delade lika, efter exakta belopp eller i procent',
   'pricing.free.feature3': 'Saldon i 133 valutor',

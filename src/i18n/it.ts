@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Faccelo sapere dall\'interno dell\'app con il modulo di feedback, e lì potrai leggere anche la nostra risposta.',
   'pricing.faq.q6.question': 'E se trovo un bug?',
   'pricing.faq.title': 'Domande',
-  'pricing.free.description': 'Ogni funzionalità, per ogni gruppo.',
+  'pricing.free.description': 'Tutto quello che serve per dividere le spese, per ogni gruppo.',
   'pricing.free.feature1': 'Gruppi fino a 50 persone, con link o codice QR',
   'pricing.free.feature2': 'Spese divise in parti uguali, per importi esatti o per percentuale',
   'pricing.free.feature3': 'Saldi in 133 valute',

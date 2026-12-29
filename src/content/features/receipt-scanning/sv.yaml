@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "R2-check"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: Begränsningar
   items:
-    - Bara bilder. JPEG, PNG och WebP, och HEIC när den har konverterats. PDF-filer kan bifogas till en utgift men läses inte.
+    - Bara bilder och PDF-filer på en sida. Bilder kan vara JPEG, PNG eller WebP, eller HEIC när den har konverterats. En PDF-fil på mer än en sida kan bifogas till en utgift och sparas, men läses inte.
     - Skanning är bara för nya utgifter. På en befintlig utgift kan du bifoga kvitton, men inget läses.
     - Den fyller bara i de fält du inte har rört, och valutan bara om din grupp tillåter det.
     - Den delar inte per vara och tilldelar inte kvittorader till personer. Den fyller i en utgift och du delar den som vanligt.
@@ -63,7 +63,7 @@ faq:
     - q: Kan den dela ett kvitto per vara?
       a: Nej. Den fyller i utgiften, inklusive summan, och du delar den lika, med exakta belopp eller i procent. För en nota där alla beställde olika, ange vad var och en är skyldig som exakta belopp. [Dela utgifter](page:feature/split-expenses) har detaljerna.
     - q: Kan den läsa en PDF?
-      a: Nej. Du kan bifoga en PDF till en utgift så att den följer med siffrorna, men bara bilder läses.
+      a: Ja, om den bara har en sida. En PDF-fil på mer än en sida kan bifogas till en utgift och sparas tillsammans med den, men läses inte.
     - q: Finns det en gräns för skanningar?
       a: Det finns inga skanningskrediter som kan ta slut, och skanning är gratis. Filer har däremot gränser, som är upp till tre bilagor per utgift och 10 MB var. [Vad gratis omfattar](page:pricing) har resten.
     - q: Vem kan se mitt kvitto?

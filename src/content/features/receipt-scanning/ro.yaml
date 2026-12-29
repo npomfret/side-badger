@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "R2-check"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: "Limite"
   items:
-    - "Doar imagini. JPEG, PNG și WebP, iar HEIC după conversie. PDF-urile pot fi atașate la o cheltuială, dar nu sunt citite."
+    - "Doar imagini și PDF-uri de o singură pagină. Imaginile pot fi JPEG, PNG sau WebP, ori HEIC după conversie. Un PDF cu mai mult de o pagină poate fi atașat la o cheltuială și este păstrat, dar nu este citit."
     - "Scanarea este doar pentru cheltuieli noi. La o cheltuială existentă poți atașa chitanțe, dar nu se citește nimic."
     - "Completează doar câmpurile pe care nu le-ai atins, iar valuta doar dacă grupul tău o permite."
     - "Nu împarte pe articole și nu atribuie rânduri din chitanță unor persoane. Completează o singură cheltuială, iar tu o împarți ca de obicei."
@@ -63,7 +63,7 @@ faq:
     - q: "Poate Side Badger să împartă o chitanță pe articole?"
       a: "Nu. Completează cheltuiala, inclusiv totalul, iar tu o împarți egal, pe sume exacte sau procentual. Pentru o notă la care fiecare a comandat altceva, introdu ce datorează fiecare persoană ca sume exacte. [Împărțirea cheltuielilor](page:feature/split-expenses) are detaliile."
     - q: "Poate Side Badger să citească un PDF?"
-      a: "Nu. Poți atașa un PDF la o cheltuială ca să călătorească împreună cu cifrele, dar sunt citite doar imaginile."
+      a: "Da, dacă are o singură pagină. Un PDF cu mai mult de o pagină poate fi atașat la o cheltuială și este păstrat împreună cu ea, dar nu este citit."
     - q: "Există o limită de scanări?"
       a: "Nu există credite de scanare care să se epuizeze, iar scanarea este gratuită. Fișierele au însă limite: până la trei atașamente pe cheltuială și 10 MB fiecare. [Ce acoperă gratuitul](page:pricing) are restul."
     - q: "Cine îmi poate vedea chitanța?"

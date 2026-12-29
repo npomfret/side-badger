@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Beri tahu kami dari dalam aplikasi lewat formulir umpan balik, dan Anda juga bisa membaca balasan kami di sana.',
   'pricing.faq.q6.question': 'Bagaimana jika saya menemukan bug?',
   'pricing.faq.title': 'Pertanyaan',
-  'pricing.free.description': 'Setiap fitur, untuk setiap grup.',
+  'pricing.free.description': 'Semua yang Anda butuhkan untuk berbagi biaya, untuk setiap grup.',
   'pricing.free.feature1': 'Grup hingga 50 orang, bergabung lewat tautan atau kode QR',
   'pricing.free.feature2': 'Pengeluaran dibagi rata, berdasarkan jumlah pasti, atau persentase',
   'pricing.free.feature3': 'Saldo dalam 133 mata uang',

@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Sag es uns in der App über das Feedback-Formular, und unsere Antwort kannst du dort ebenfalls lesen.',
   'pricing.faq.q6.question': 'Was, wenn ich einen Fehler finde?',
   'pricing.faq.title': 'Fragen',
-  'pricing.free.description': 'Alle Funktionen, für jede Gruppe.',
+  'pricing.free.description': 'Alles, was ihr zum Teilen von Kosten braucht, für jede Gruppe.',
   'pricing.free.feature1': 'Gruppen mit bis zu 50 Personen, Beitritt per Link oder QR-Code',
   'pricing.free.feature2': 'Ausgaben gleichmäßig, nach genauen Beträgen oder in Prozent aufgeteilt',
   'pricing.free.feature3': 'Salden in 133 Währungen',

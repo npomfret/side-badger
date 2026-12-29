@@ -347,7 +347,7 @@ export const features: readonly FeatureRecord[] = [
     ],
     verifiedAt: APP_COMMIT,
     limits: [
-      'Records only: Side Badger never moves money and has no payment links or requests.',
+      'Records only: Side Badger never moves money.',
       'Dates cannot be in the future; notes up to 500 characters.',
       'Only the person who recorded a payment can edit it; they or an admin can delete it.',
       'A payment involving someone who has left is locked.',
@@ -515,7 +515,7 @@ export const features: readonly FeatureRecord[] = [
     ],
     verifiedAt: APP_COMMIT,
     limits: [
-      'Images only: JPEG, PNG, WebP, and HEIC once converted. PDFs are stored but not read.',
+      'Images (JPEG, PNG, WebP, and HEIC once converted) and single-page PDFs. A PDF with more than one page is stored but not read.',
       "New expenses only. It fills only fields you haven't touched, and the currency only if the group allows it.",
       'A result took about 6 seconds in the production smoke test; the app waits up to 2 minutes.',
       'Images are read by Google Vertex AI (Gemini) in the US multi-region.',
@@ -544,7 +544,7 @@ export const features: readonly FeatureRecord[] = [
     notApproved: [
       'any accuracy claim',
       'split by item',
-      'works with PDFs',
+      'reads PDFs of more than one page',
       '"on-device" or "private" processing',
       'naming the AI provider or where images are processed',
     ],
@@ -985,7 +985,7 @@ export const features: readonly FeatureRecord[] = [
       'Works with ChatGPT and Claude in production (owner confirmation, 22 November 2026). A full plugin is in progress; claim nothing about it until it is public.',
       "It uses the account's existing group permissions. Writes need a verified email.",
       'Recording a settlement records a payment that already happened; no money moves.',
-      'Receipts: JPEG, PNG and WebP are scanned; PDFs are stored but not scanned; HEIC is refused.',
+      'Receipts: JPEG, PNG, WebP and single-page PDFs are scanned; a PDF with more than one page is stored but not scanned; HEIC is refused.',
       'No editing or deleting records, no group management, invitations, lists or polls.',
     ],
     prerequisites: ['A Side Badger account with a verified email (to add expenses or payments)', 'ChatGPT or Claude, with Side Badger added as a connection'],
@@ -1015,9 +1015,9 @@ export const features: readonly FeatureRecord[] = [
   // -------------------------------------------------------------------------------------------
   notOffered({
     id: 'payments',
-    status: 'planned',
-    capability: 'Moving money, payment requests, payment-app links (payment requests only are planned).',
-    evidence: ['tasks/deferred/payment-requests.md', 'terms section 3.5'],
+    status: 'not-offered',
+    capability: 'Moving money.',
+    evidence: ['terms section 3.5'],
     copy: 'Side Badger never touches your money. Pay each other however you like.',
   }),
   notOffered({

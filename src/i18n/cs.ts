@@ -242,7 +242,7 @@ export default {
   'pricing.faq.q6.answer': 'Napište nám přímo z aplikace přes formulář zpětné vazby a naši odpověď si tam také přečtete.',
   'pricing.faq.q6.question': 'Co když najdu chybu?',
   'pricing.faq.title': 'Otázky',
-  'pricing.free.description': 'Každá funkce, pro každou skupinu.',
+  'pricing.free.description': 'Všechno, co potřebujete ke sdílení nákladů, pro každou skupinu.',
   'pricing.free.feature1': 'Skupiny až o 50 lidech, připojení odkazem nebo QR kódem',
   'pricing.free.feature2': 'Výdaje dělené rovnoměrně, podle přesných částek nebo procentuálně',
   'pricing.free.feature3': 'Zůstatky ve 133 měnách',

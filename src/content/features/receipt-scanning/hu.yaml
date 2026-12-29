@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "R2-check"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: "Korlátok"
   items:
-    - "Csak képek. JPEG, PNG és WebP, valamint HEIC átalakítás után. PDF-et csatolhatsz egy költséghez, de azt nem olvassa be."
+    - "Csak képek és egyoldalas PDF-ek. A kép lehet JPEG, PNG vagy WebP, illetve átalakítás után HEIC. Az egynél több oldalas PDF-et csatolhatod egy költséghez, és megmarad, de az alkalmazás nem olvassa be."
     - "A beolvasás csak új költségekhez van. Egy létező költségnél csatolhatsz nyugtát, de semmit nem olvas be."
     - "Csak azokat a mezőket tölti ki, amelyekhez nem nyúltál, a pénznemet pedig csak akkor, ha a csoportod engedi."
     - "Nem oszt fel tételenként, és nem rendel tételsorokat emberekhez. Egy költséget tölt ki, és te azt osztod fel, a szokásos módon."
@@ -63,7 +63,7 @@ faq:
     - q: "Fel tud osztani egy nyugtát tételenként?"
       a: "Nem. A költséget tölti ki, a végösszeggel együtt, te pedig egyenlően, pontos összegek szerint vagy százalékosan osztod fel. Olyan számlánál, ahol mindenki mást rendelt, add meg pontos összegként, hogy ki mennyivel tartozik. A [költségek felosztása](page:feature/split-expenses) oldalon vannak a részletek."
     - q: "El tud olvasni egy PDF-et?"
-      a: "Nem. Csatolhatsz PDF-et egy költséghez, hogy a számok mellett utazzon, de csak a képeket olvassa be."
+      a: "Igen, ha egyoldalas. Az egynél több oldalas PDF-et csatolhatod egy költséghez, és ott megmarad, de az alkalmazás nem olvassa be."
     - q: "Van korlát a beolvasásokra?"
       a: "Nincsenek beolvasási kreditek, amelyek kifogyhatnának, és a beolvasás ingyenes. A fájloknak vannak korlátai: költségenként legfeljebb három melléklet, egyenként legfeljebb 10 MB. A többit [mit fed le az ingyenes csomag](page:pricing) tartalmazza."
     - q: "Ki láthatja a nyugtámat?"

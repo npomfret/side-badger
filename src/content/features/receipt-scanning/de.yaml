@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "R2-check"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: Grenzen
   items:
-    - Nur Bilder. JPEG, PNG und WebP, und HEIC, sobald es konvertiert ist. PDFs können an eine Ausgabe angehängt werden, werden aber nicht gelesen.
+    - Nur Bilder und einseitige PDFs. Bilder können JPEG, PNG oder WebP sein, oder HEIC, sobald es konvertiert ist. Ein PDF mit mehr als einer Seite kann an eine Ausgabe angehängt werden und bleibt gespeichert, wird aber nicht gelesen.
     - Gescannt wird nur bei neuen Ausgaben. An einer bestehenden Ausgabe kannst du Belege anhängen, aber nichts wird gelesen.
     - Es füllt nur die Felder, die du nicht angefasst hast, und die Währung nur, wenn deine Gruppe es erlaubt.
     - Es teilt nicht nach Posten und weist Personen keine einzelnen Positionen zu. Es füllt eine Ausgabe aus, und die teilst du wie gewohnt.
@@ -63,7 +63,7 @@ faq:
     - q: Kann es einen Beleg nach Posten teilen?
       a: Nein. Es füllt die Ausgabe aus, einschließlich der Summe, und die teilst du gleichmäßig, nach genauen Beträgen oder in Prozent. Bei einer Rechnung, auf der alle etwas anderes bestellt haben, gib als genaue Beträge ein, was jede Person schuldet. [Ausgaben teilen](page:feature/split-expenses) hat die Details.
     - q: Kann es ein PDF lesen?
-      a: Nein. Du kannst ein PDF an eine Ausgabe anhängen, damit es bei den Zahlen bleibt, aber gelesen werden nur Bilder.
+      a: Ja, wenn es nur eine Seite hat. Ein PDF mit mehr als einer Seite kannst du an eine Ausgabe anhängen, und es bleibt dort gespeichert, wird aber nicht gelesen.
     - q: Gibt es ein Limit für Scans?
       a: Es gibt kein Scan-Guthaben, das sich aufbrauchen kann, und das Scannen ist kostenlos. Dateien haben allerdings Grenzen, nämlich bis zu drei Anhänge pro Ausgabe und je 10 MB. Den Rest findest du unter [was kostenlos abgedeckt ist](page:pricing).
     - q: Wer kann meinen Beleg sehen?

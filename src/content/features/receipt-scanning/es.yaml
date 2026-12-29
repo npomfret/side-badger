@@ -1,4 +1,4 @@
-translatedFrom: "6a208498"
+translatedFrom: "da7d0eb7"
 review:
   status: checked
   checker: "CX-review"
@@ -50,7 +50,7 @@ sections:
 limits:
   heading: Límites
   items:
-    - Solo imágenes. JPEG, PNG y WebP, y HEIC una vez convertido. Los PDF se pueden adjuntar a un gasto, pero no se leen.
+    - Solo imágenes y PDF de una página. Las imágenes pueden ser JPEG, PNG o WebP, o HEIC una vez convertido. Un PDF de más de una página se puede adjuntar a un gasto y se guarda, pero no se lee.
     - Escanear es solo para gastos nuevos. En un gasto que ya existe puedes adjuntar recibos, pero no se lee nada.
     - Solo rellena los campos que no has tocado, y la moneda solo si tu grupo lo permite.
     - No divide por artículo ni asigna líneas del recibo a personas. Rellena un solo gasto y tú lo divides como siempre.
@@ -63,7 +63,7 @@ faq:
     - q: ¿Puede dividir un recibo por artículos?
       a: No. Rellena el gasto, incluido el total, y tú lo divides a partes iguales, por importes exactos o por porcentaje. Para una cuenta en la que cada uno pidió cosas distintas, introduce lo que debe cada persona como importes exactos. [Dividir gastos](page:feature/split-expenses) tiene los detalles.
     - q: ¿Puede leer un PDF?
-      a: No. Puedes adjuntar un PDF a un gasto para que viaje con los números, pero solo se leen imágenes.
+      a: Sí, si tiene una sola página. Un PDF de más de una página se puede adjuntar a un gasto y se guarda con él, pero no se lee.
     - q: ¿Hay un límite de escaneos?
       a: No hay créditos de escaneo que se agoten, y escanear es gratis. Los archivos sí tienen límites, que son hasta tres adjuntos por gasto y 10 MB cada uno. [Qué cubre lo gratis](page:pricing) tiene el resto.
     - q: ¿Quién puede ver mi recibo?

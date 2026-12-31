@@ -710,7 +710,7 @@ export const features: readonly FeatureRecord[] = [
         text: 'Turn on push notifications to get a notification when there is new activity in your groups.',
       },
     ],
-    notApproved: ['email alerts', 'payment reminders', 'you will never miss an update'],
+    notApproved: ['email alerts for activity', 'payment reminders', 'you will never miss an update'],
     release: 1,
   },
   {

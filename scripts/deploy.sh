@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Ships a revision Jenkins has verified. It owns the alert window for the whole
+# Ships a revision Buildboard has passed, which the operator checks first
+# (docs/deployment.md). It owns the alert window for the whole
 # operation, including the host's fallback to the previous image.
 # Exit 4: the release is live and healthy, but its alert window could not be ended.
 set -euo pipefail
@@ -70,7 +71,7 @@ source "$CONFIG"
 IDENTITY="$ROOT/$DEPLOY_IDENTITY" KNOWN="$ROOT/$DEPLOY_KNOWN_HOSTS"
 [ "$(ssh-keygen -lf "$IDENTITY" -E sha256 | awk '{print $2}')" = "$DEPLOY_FINGERPRINT" ] || { echo "Deployment public key fingerprint mismatch; expected $DEPLOY_FINGERPRINT"; exit 1; }
 [ "$(ssh-keygen -lf "$KNOWN" -E sha256 | awk '{print $2}')" = 'SHA256:BC+iVb0Dg/eVNJX1OFB5psoK5dSRMMaA5WREYdlhshM' ] || { echo 'Production host key fingerprint mismatch'; exit 1; }
-ssh-add -l -E sha256 | awk '{print $2}' | grep -qxF "$DEPLOY_FINGERPRINT" || { echo "Required TeamCity deployment identity is not loaded: $DEPLOY_FINGERPRINT"; exit 1; }
+ssh-add -l -E sha256 | awk '{print $2}' | grep -qxF "$DEPLOY_FINGERPRINT" || { echo "Required deployment identity is not loaded: $DEPLOY_FINGERPRINT"; exit 1; }
 event INFO deploy-validated ",\"revision\":\"$REVISION\",\"identity\":\"$DEPLOY_FINGERPRINT\""
 window_start=(bash scripts/alert-window.sh start --identity "$IDENTITY" --minutes "$WINDOW_MINUTES" --reason "release $REVISION")
 if [ "$DRY_RUN" -eq 1 ]; then

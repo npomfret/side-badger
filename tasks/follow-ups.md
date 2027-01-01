@@ -60,11 +60,6 @@ review input in [fluent-review-notes.md](../docs/fluent-review-notes.md).
 - [ ] Recheck the Splitwise comparison against its primary sources by
   **22 February 2027**, then update its `asOf` and evidence. The page promises a
   quarterly review; do not infer features absent from a competitor's own pages.
-- [ ] Verify Jenkins commit-status publication and the current `main` branch
-  protection requirements. Require the current full verification status once
-  available, rather than obsolete TeamCity checks. Shared CI administration
-  belongs to the infrastructure project; [docs/ci.md](../docs/ci.md) describes
-  the current deployment gate.
 
 ## Related work and dependencies
 

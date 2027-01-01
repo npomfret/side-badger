@@ -1,10 +1,10 @@
 # Side Badger agent guide
 
-This repository is the Astro marketing site; the application is hosted separately at `app.sidebadger.me`. A push to `main` deploys after Jenkins verification.
+This repository is the Astro marketing site; the application is hosted separately at `app.sidebadger.me`. Buildboard verifies each push to `main`; nothing deploys by itself, and a release is [run by hand](docs/deployment.md).
 
 - Read [project guidance](docs/project-guide.md) before changing site structure, URLs, content, tests or deployment; it records project-specific rules and domain decisions.
 - Read [localization](docs/localization.md), [site structure](docs/site-structure.md), and [CI operations](docs/ci.md) for their respective work.
-- Run the relevant checks locally; CI runs the full verification chain. `python3 scripts/jenkins.py` operates Jenkins.
+- Run the relevant checks locally; Buildboard runs the full verification chain on each push.
 
 <!-- agent-standards:begin -->
 ## Operating contract

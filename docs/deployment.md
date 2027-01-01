@@ -1,15 +1,61 @@
 # Deployment
 
-[CI operations](ci.md#deployment) owns deployment of the marketing site.
-A green push-started Verify on `main` deploys automatically, including
-documentation changes. Check `python3 scripts/jenkins.py status` before
-considering another deployment. A manual Verify or nightly never deploys.
+Nothing deploys the marketing site by itself. [Buildboard](ci.md) has no deploy
+jobs yet, so a push to `main` is verified and stays unreleased until somebody
+runs the release below. The application at `app.sidebadger.me` is separate.
 
-For a requested redeploy or a rollback select an already verified revision
-through the documented Jenkins Deploy job. Check the deployed SHA and public
-acceptance. On failure inspect the [job evidence](troubleshooting.md)
-and confirm the previous image was restored. The application at
-`app.sidebadger.me` is separate.
+## Release, redeploy or rollback
+
+1. Choose a full commit SHA on `main` and check that Buildboard
+   [passed every job](ci.md#is-a-commit-green) for it. Nothing else checks this:
+   `deploy.sh` cannot tell whether a commit was verified or is on `main`.
+   - A rollback target often has no build: Buildboard started on 31 December 2026
+     and keeps builds for 30 days. Ask for one with `trigger_build`, the full SHA
+     and no job list. Its browser shards wait for the owner's laptop; only the
+     owner can decide to release without them.
+   - **Never use this procedure for a commit before `37ec5b9a` (23 November
+     2026).** Its `deploy.sh` ignores every option, `--dry-run` included, and
+     changes production at once. For older content, revert on `main` and release
+     that.
+2. Make sure nobody else is deploying. Nothing queues two deploys.
+3. From the repository root run the scripts of that exact commit in a clean
+   worktree. The chain stops before the release if the commit is older than
+   `37ec5b9a` or not on `main`. Put the production key in an agent of its own, which ends with the
+   command:
+
+   ```sh
+   git fetch origin &&
+   git merge-base --is-ancestor 37ec5b9a FULL_SHA &&
+   git merge-base --is-ancestor FULL_SHA origin/main &&
+   git worktree add --detach tmp/worktrees/release FULL_SHA &&
+   cd tmp/worktrees/release &&
+   ssh-agent bash -c 'ssh-add "$1" && bash scripts/deploy.sh --config deploy/production.conf --revision "$2"' \
+     release "/path/to/production-key" FULL_SHA
+   ```
+
+   Add `--dry-run` after `"$2"` to check the key, host pins and checkout without
+   contacting production.
+4. The command prints only its log path, `tmp/logs/deploy-*.log` in that worktree.
+   Exit 0 means the release is live and verified; exit 4 means it is live but its
+   alert window is still open. On any other failure read the log and confirm that
+   the previous image was restored.
+5. Copy a log worth keeping, then `git worktree remove` the worktree.
+
+The production key is the private half of
+[`deploy/production.pub`](../deploy/production.pub), fingerprint
+`SHA256:ENOOD3VjgiKU9T1VWaJdIwnoeraF56zYLwvpcoQYqbU`. It is in the `side-badger`
+folder of the iCloud Drive `projects` folder; find it by fingerprint with
+`ssh-keygen -lf`. Never copy it into the repository. `deploy.sh` refuses any other
+key.
+
+## What a release does
+
+The deploy transports a Git archive of the exact revision to production, selecting
+only the dedicated SSH identity and pinned host key. The host builds and tests the
+actual nginx image before replacing the existing container. Compose waits for
+health; failed container or public acceptance restores the previous immutable
+image. The successful revision is recorded in
+`/opt/side-badger-website/DEPLOYED_SHA`. No volume is pruned.
 
 ## Alert window
 
@@ -19,9 +65,8 @@ Planned interruptions follow the
 `side-badger-website` in production. The site has no alert sender of its own,
 stored data or migrations, so nothing else needs muting.
 
-**Jenkins deploys manage their own window.** This covers pushes, `npm run deploy`,
-rollbacks and the automatic fallback to the previous
-image. Do not open another around them: starting replaces any window
+**`deploy.sh` manages its own window.** This covers releases, rollbacks and the
+automatic fallback to the previous image. Do not open another around them: starting replaces any window
 already open, and the first `end` lifts it.
 
 - [`scripts/deploy.sh`](../scripts/deploy.sh) opens 30 minutes after its
@@ -50,5 +95,5 @@ scripts/alert-window.sh end --identity ~/.ssh/id_rsa
 ```
 
 Stop if `start` fails. If the work fails, end the window early or let it expire;
-never extend it. Jenkins' key can only start and end this one window on tools,
+never extend it. The deployment key can only start and end this one window on tools,
 through a forced command owned by the operations repository.

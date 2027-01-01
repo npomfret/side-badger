@@ -236,7 +236,7 @@ class DeploymentTests(unittest.TestCase):
 
     def test_failed_preflight_never_connects(self):
         for mode, message in (('wrong-host', 'Production host key fingerprint mismatch'),
-                              ('missing-key', 'Required TeamCity deployment identity is not loaded')):
+                              ('missing-key', 'Required deployment identity is not loaded')):
             with self.subTest(mode=mode):
                 self.assertNotEqual(self.deploy(mode), 0)
                 self.assertEqual(self.calls, [])

@@ -8,4 +8,4 @@ npm run docker:stop
 npm run docker:logs
 ```
 
-A push to `main` triggers Jenkins verification and a gated production deployment. The nightly verifies without deploying. See [CI operations](docs/ci.md) for status, credentials and rollback, [project guidance](docs/project-guide.md) for white-label setup and policy pages, and [site structure](docs/site-structure.md) for the code layout.
+Buildboard verifies each push to `main` and every night. It does not deploy: a release is run by hand. See [CI operations](docs/ci.md) for build status, [deployment](docs/deployment.md) for releases, credentials and rollback, [project guidance](docs/project-guide.md) for white-label setup and policy pages, and [site structure](docs/site-structure.md) for the code layout.

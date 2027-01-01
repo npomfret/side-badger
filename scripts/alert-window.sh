@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Mutes this site's production alerts for a planned interruption, through the
-# estate's deploy-mute.py on tools. deploy.sh calls it for every Jenkins deploy;
+# estate's deploy-mute.py on tools. deploy.sh calls it for every deploy;
 # an operator calls it for manual work on the container.
 #
 # The unit is fixed: a caller can never mute another application or environment.
-# The command sent is the same for both callers. Jenkins' deployment key reaches
+# The command sent is the same for both callers. The deployment key reaches
 # only this unit through a forced command on tools; an operator uses their own key.
 set -euo pipefail
 

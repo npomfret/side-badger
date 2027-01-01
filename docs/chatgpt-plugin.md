@@ -344,10 +344,8 @@ issues. QuickTime playback and seeking work; its inspector reports H.264,
 1920 × 1184. The final export is 10,221,513 bytes, SHA-256
 `b97a8817bbd14b53cb0d7734d1461681d16f6aba60dba92b16cfc4c936a8f1db`.
 It is included as `public/downloads/sidebadger-chatgpt-demo-2026-12-11.mp4`
-for normal static-site deployment. Jenkins
-[Verify #18](https://tc.snowmonkey.co.uk/jenkins/job/side-badger/job/verify/18/)
-and [Deploy #15](https://tc.snowmonkey.co.uk/jenkins/job/side-badger/job/deploy/15/)
-passed for `6a0cd2c9244bf2fb6077116735781638933d17d8`. All three browser shards
+for normal static-site deployment. The CI
+verification and deployment of that time passed for `6a0cd2c9244bf2fb6077116735781638933d17d8`. All three browser shards
 passed 918 tests each, unit tests passed 1,266 and integration tests passed 187;
 compilation and static checks also passed.
 
@@ -375,7 +373,7 @@ hostname. Set Challenge Base URL to `https://sidebadger.me`; its draft-specific
 public token is maintained at `public/.well-known/openai-apps-challenge` and
 served at `https://sidebadger.me/.well-known/openai-apps-challenge` by the existing
 static-site deployment. No shared runtime or proxy change is required. Domain
-proof deployed through Jenkins Verify #20 / Deploy #16 at `7de6c2a00f`.
+proof deployed at `7de6c2a00f`.
 The live URL returns HTTP 200 and exactly matches the committed token file.
 The Challenge Base URL field did not persist across drawer reopens, so set it
 again when verifying. After the Mac was unlocked on 12 December, Verify Domain

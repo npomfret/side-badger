@@ -3,13 +3,13 @@
 Marketing website for a white-label bill splitting app. The actual app is hosted externally at `app.sidebadger.me` (staging at `staging.sidebadger.me`); this repo is just the marketing site.
 
 - **Tech**: Astro 7 static site, TypeScript, YAML content validated with zod, Vitest, Playwright, nginx in Docker; many locales including RTL.
-- **Lifecycle**: production. A push to `main` builds and deploys the site through Jenkins once the complete verification chain passes. Verification gates and the output rules below are the change constraints.
+- **Lifecycle**: production. Buildboard verifies each push to `main`; a release is a separate step, [run by hand](deployment.md). Verification gates and the output rules below are the change constraints.
 
 ## Architecture
 
 - **Framework**: Astro 7 (static site generation)
 - **Deployment**: Docker container on `sidebadger.me` (behind shared nginx proxy)
-- **CI/CD**: Jenkins on the estate Mac agent. A push to `main` runs the verification chain and deploys only if every leg passes; the nightly verifies without deploying (see Verify gate).
+- **CI/CD**: Buildboard runs the verification chain on each push to `main` and every night (see Verify gate). It never deploys.
 
 ## Internationalization (i18n)
 
@@ -53,8 +53,8 @@ Rules that hold across the site (full structure, shell, layouts, components and 
 `npm run verify` is the full gate: unit tests, `i18n:audit`, `astro check` (0 errors), `build`, then `check:site`.
 - `check:site` (`vitest.site.config.ts`, rules in `src/__site_tests__/`) reads `dist/` and enforces 15 output rules: files, canonicals, noindex, h1, title/description, lang/dir, hreflang, sitemap, links, social image, JSON-LD, leaks, English fallback, image dimensions and alt, launch links. Run `npm run build` first; `SITE_DIST` points it at another directory.
 - `scripts/check-nginx.sh` (`npm run check:nginx`) builds the image (or takes `--image`), runs it and checks redirects, 404s, `/go/`, headers. It needs Docker and a strict build.
-- CI (`Jenkinsfile`): Compile, Static Checks, Unit Tests, Integration Tests and three serial Browser Tests legs feed Verify. Deploy ships only a revision a green Verify or Verify commit passed. All agent legs take the estate `high_cpu` lock and use one test worker. The production host builds and smoke-tests the image; the Mac agent does not need Docker.
-- Operate CI with `python3 scripts/jenkins.py status|queue|failures|chain`; `npm run deploy` queues the gated production job. The shared CLI is canonical and is never locally edited. TeamCity's nine configurations are paused with history kept. See `docs/ci.md` for credentials and deployment.
+- CI (Buildboard): Compile, Static Checks, Unit Tests, Integration Tests and three Browser Tests shards. Ship only a revision whose every job passed. The production host builds and smoke-tests the image; no CI job needs Docker.
+- Read builds with the Buildboard MCP tools (`docs/ci.md`). `docs/deployment.md` has the release command and its key.
 - In English-first mode the unused-key test lets keys listed under `pending/keys.json` `added` stay unused (their code lands in a later wave) and prints them; strict mode fails on any unused key.
 - The Dockerfile `builder` stage runs `check:site` after the build, so a manual `scripts/deploy.sh` build is gated too.
 

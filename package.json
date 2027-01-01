@@ -24,10 +24,6 @@
     "verify:checks": "npm run audit:deps && npm run i18n:audit",
     "verify:site": "npm run compile && npm run check:site",
     "verify": "npm run verify:checks && npm test -- --run && npm run verify:integration",
-    "deploy": "python3 scripts/jenkins.py trigger --job deploy",
-    "ci:status": "python3 scripts/jenkins.py status",
-    "ci:failures": "python3 scripts/jenkins.py failures",
-    "ci:queue": "python3 scripts/jenkins.py queue",
     "compile": "astro check && npm run build",
     "verify:integration": "npm run verify:site && python3 tests/test_deploy.py"
   },
